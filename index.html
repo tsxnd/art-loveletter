@@ -97,7 +97,6 @@ button{position:relative}button:disabled{cursor:default;outline:none}
 .hands{justify-content:center;gap:15px;min-height:clamp(190px,26vh,258px);align-items:center}
 .hands .face{--w:clamp(190px,24vh,247px);min-height:clamp(190px,26vh,258px)}
 .hands .art{height:clamp(90px,12vh,132px)}
-.hands .face:hover,.face.chosen{outline:3px solid #f8d590}
 .rule{font-size:12px;display:block;border-top:1px solid #cfb992;margin:3px 4px 2px;padding-top:4px;text-align:left}
 .result .flow+p,.cardView .sub+p{margin-top:7px}
 .listItem small:empty{display:none}
@@ -507,7 +506,23 @@ nav button:hover,nav select:hover{background:var(--wash)}
 .face .traits b.scope{background:#eee1c7;border-color:#c5a977}
 .result .traits b.scope{background:#d9b97517;border-color:#e3c08085}
 .traits svg.abilityIcon+svg{margin-left:6px}
-.hands .face.chosen{outline:2px solid #ffe19a;outline-offset:2px;box-shadow:0 0 18px #eeb95c75,inset 0 0 0 3px #c99b51}
+.hands{--lift:12px;--trim:9px;column-gap:24px}
+.hands .face{overflow:visible;transition:translate .23s ease,filter .25s ease}
+.hands .face::after{
+ content:"";position:absolute;inset:calc(-1 * var(--trim));pointer-events:none;
+ border:32px solid transparent;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%23fff5ce%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M1%2034V2H34%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M5%2024V6H24M2%2016L16%202%22%2F%3E%3Cpath%20d%3D%22M2%200L7%203L2%208L0%203Z%22%20fill%3D%22%23fff5ce%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(80%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M1%2034V2H34%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M5%2024V6H24M2%2016L16%202%22%2F%3E%3Cpath%20d%3D%22M2%200L7%203L2%208L0%203Z%22%20fill%3D%22%23fff5ce%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(0%2080)%20scale(1%20-1)%22%3E%3Cpath%20d%3D%22M1%2034V2H34%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M5%2024V6H24M2%2016L16%202%22%2F%3E%3Cpath%20d%3D%22M2%200L7%203L2%208L0%203Z%22%20fill%3D%22%23fff5ce%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(80%2080)%20scale(-1%20-1)%22%3E%3Cpath%20d%3D%22M1%2034V2H34%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M5%2024V6H24M2%2016L16%202%22%2F%3E%3Cpath%20d%3D%22M2%200L7%203L2%208L0%203Z%22%20fill%3D%22%23fff5ce%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 36;
+ opacity:0;transition:opacity .18s;filter:drop-shadow(0 1px 2px #08221d)
+}
+.hands .face.chosen{translate:0 calc(-1 * var(--lift));filter:drop-shadow(0 12px 6px #00100ec7)}
+.hands .face.chosen::after{opacity:1}
+.hands:has(.chosen) .face:not(.chosen){filter:brightness(.75)}
+.hands .face:hover:not(:focus-visible){outline:none}
+.hands .face:focus-visible{outline:2px dashed white;outline-offset:3px}
+@media(hover:hover){.hands .face[aria-pressed=false]:hover{translate:0 -4px}}
+@media(max-width:650px){
+ .hands{--lift:8px;--trim:6px;column-gap:14px;grid-auto-columns:calc(50% - 9px)}
+ .hands .face::after{border-width:23px}
+}
 aside,dialog{border-radius:10px;border:1px solid var(--rim);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--rim),0 4px 14px #1c100811}
 aside .row:after{content:"";height:1px;background:var(--rim);flex:1;order:1}
 aside .row button,aside .row small{order:2}
@@ -1185,6 +1200,9 @@ html.tallying .work:not(.spent) .wState{visibility:hidden}
  #players:has(#seat3) .bust:after{width:13px;height:13px;right:-6px}
 }
 @media(max-width:960px){#players .bust{grid-area:1/1}.bust:after{width:13px;height:13px}}
+/* Reserve the lift and corner trim even before selection. */
+.topline{margin-bottom:24px}
+@media(max-width:650px){.topline{margin-bottom:17px}}
 </style>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><symbol id="engraving" viewBox="0 0 90 120" preserveAspectRatio="none">
 <g fill="none" stroke="currentColor" stroke-width=".85">
@@ -2444,7 +2462,7 @@ function card(c,center=false){
  const mark=center?'':handMark(c)
  const role=center?'':forced&&!actor?(forced===c?'強制展示':'引いた札　'+c.n):sel&&desc[sel.type].includes('もう1枚の手札')?(sel===c?'展示する札':'もう1枚の手札　'+c.n):''
  const canPlay=!locked&&!center&&!actor&&!ending&&!pending&&!forced&&phase!=='wait'
- return '<button id="'+(center?'played':'hand'+c.id)+'" class="face '+(locked?'restricted ':'')+(sel===c?'chosen ':'')+(isCounter(c)?readyCounter(c)?'reversible':'disarmed':c.id===47||c.id===49?'danger':'')+'" onclick="'+(canPlay?'choose':'show')+'('+c.id+')" aria-label="'+role+' '+label(c)+' '+scopeOf(c)+' '+effects[c.id].map(i=>iconNames[i]).join(' ')+' '+desc[c.type]+' '+hint+' '+mark.replace(/<[^>]*>/g,'')+'">'+art(c)+(center?'':'<span class="labels">'+mark+'</span>')+'<span class="rank">'+c.n+'</span><span class="caption"><strong class="'+(c.name.length>10?'long':'')+'">'+c.caption+'</strong><small>'+(role?'<span class="artistHidden" aria-hidden="true">'+c.signature+'</span><span class="handRole">'+role+'</span>':c.signature)+'</small></span>'+(center?'':'<span class="rule">'+traits(c)+'<span>'+rule+'</span></span>')+'</button>'
+ return '<button id="'+(center?'played':'hand'+c.id)+'" class="face '+(locked?'restricted ':'')+(sel===c?'chosen ':'')+(isCounter(c)?readyCounter(c)?'reversible':'disarmed':c.id===47||c.id===49?'danger':'')+'" '+(canPlay?'aria-pressed="'+(sel===c)+'" ':'')+'onclick="'+(canPlay?'choose':'show')+'('+c.id+')" aria-label="'+role+' '+label(c)+' '+scopeOf(c)+' '+effects[c.id].map(i=>iconNames[i]).join(' ')+' '+desc[c.type]+' '+hint+' '+mark.replace(/<[^>]*>/g,'')+'">'+art(c)+(center?'':'<span class="labels">'+mark+'</span>')+'<span class="rank">'+c.n+'</span><span class="caption"><strong class="'+(c.name.length>10?'long':'')+'">'+c.caption+'</strong><small>'+(role?'<span class="artistHidden" aria-hidden="true">'+c.signature+'</span><span class="handRole">'+role+'</span>':c.signature)+'</small></span>'+(center?'':'<span class="rule">'+traits(c)+'<span>'+rule+'</span></span>')+'</button>'
 }
 // Capture before a list item's click handler switches this same dialog to a card.
 $('detail').addEventListener('click',e=>{
@@ -3003,6 +3021,28 @@ function restoreFocus(){
   if(document.activeElement===el){focusBack=null;return}
  }
 }
+// Keep the hand buttons in place so CSS can animate a change of selection.
+function renderHand(cards){
+ const hand=$('hand')
+ if(!cards.length){hand.innerHTML='<p>'+mine()+'は脱落しました</p>';return}
+ const next=document.createElement('template')
+ next.innerHTML=cards.map(c=>card(c)).join('')
+ const buttons=[...next.content.children]
+ if(hand.children.length!==buttons.length||buttons.some((b,i)=>b.id!==hand.children[i].id)){
+  hand.replaceChildren(next.content)
+  return
+ }
+ buttons.forEach((b,i)=>{
+  const current=hand.children[i]
+  current.className=b.className
+  for(const attr of ['aria-pressed','aria-label','onclick']){
+   if(b.hasAttribute(attr))current.setAttribute(attr,b.getAttribute(attr))
+   else current.removeAttribute(attr)
+  }
+  // Preserve the loaded artwork; labels and conditions can change with the target.
+  current.replaceChildren(current.firstElementChild,...[...b.children].slice(1))
+ })
+}
 function render(played=false,drew=false){
  if(fast||phase==='cpu')return
  stopMotion()
@@ -3021,7 +3061,7 @@ function render(played=false,drew=false){
  $('stock').classList.toggle('empty',!deck.length)
  $('stage').innerHTML=board(e)
  $('actions').innerHTML=actions()
- $('hand').innerHTML=h.map(c=>card(c)).join('')||'<p>'+mine()+'は脱落しました</p>'
+ renderHand(h)
  $('cards').innerHTML=all.map(c=>{
   const u=used.find(z=>z.c===c)
   const status=(ending||P[0].aside===asideCard)&&c===asideCard?'伏せ札':u?.excluded?'除外':u?(u.out?'脱落 ':e?.c===c?'直前 ':'展示 ')+who(u.by):h.includes(c)?'手札':''
