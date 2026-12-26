@@ -2,6 +2,7 @@
 <html lang="ja" class="inMenu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Art Love Letter</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffeaba%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cf9444%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2261%22%20height%3D%2261%22%20rx%3D%2213%22%20fill%3D%22%2310352f%22%20stroke%3D%22%23d7ac63%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M7%2024%2032%207l25%2017v28H7Z%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M8%2024l24%2017%2024-17M9%2051l18-15m28%2015L37%2036%22%20fill%3D%22none%22%20stroke%3D%22%23123a32%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%2378251c%22%2F%3E%3Cpath%20d%3D%22M32%2022l3.5%208.5L44%2034l-8.5%203.5L32%2046l-3.5-8.5L20%2034l8.5-3.5Z%22%20fill%3D%22%23fff0b7%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
 :root{--serif:Georgia,"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Sans","Yu Gothic Medium",Meiryo,system-ui,sans-serif;--gold:#ffdb94}
@@ -551,7 +552,8 @@ body.dark .toDark,body:not(.dark) .toLight{display:none!important}
 .cueStamp{font:bold clamp(14px,1.2vw,20px)/1.2 var(--serif);text-align:center;background:#103732ed;color:#ffdf94;border:1px solid currentColor;outline:1px solid #ffdf94aa;outline-offset:3px;padding:7px;border-radius:3px;min-width:50%}
 .cueStamp b{display:block;font-size:1.35em}
 .cueStamp.miss{background:#57291dee;color:#ffceb2}
-.cueCrack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;filter:drop-shadow(0 1px 1px #000)}
+.cueCrack{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden;border-radius:inherit}
+.cueCrack svg{display:block;width:100%;height:100%}
 .cueSpark{position:absolute;width:4px;height:4px;background:#ffe6a1;border-radius:50%;box-shadow:0 0 6px #fff1a4;z-index:5;pointer-events:none}
 
 .hands .check{color:#105738;background:#cde9d3;box-shadow:inset 0 -1px #499060;font-weight:inherit}
@@ -873,7 +875,7 @@ nav button:disabled,nav select:disabled{opacity:.5}
 @media(max-width:560px){#lab .labSeat{grid-template-columns:1fr 80px 60px}#lab .labSeat>select{grid-row:2;grid-column:1/-1}#labStock{grid-template-columns:1fr}#labTabs button{font-size:12px}#lab .labBar{gap:4px}}
 html.inMenu{overflow:hidden}
 #menu{display:none;position:fixed;inset:0;z-index:90;overflow:auto;padding:clamp(12px,3vh,42px) clamp(12px,3vw,48px);font-size:16px;color:var(--text);
- background:radial-gradient(ellipse at 24% 32%,var(--alt),var(--bg) 78%);--foil:linear-gradient(120deg,#d2a25a,#ffe9ae 40%,#ebc17a 82%,#f5d595)}
+ background:radial-gradient(ellipse at 24% 32%,var(--alt),var(--bg) 78%);--foil:linear-gradient(115deg,#ba995f,#ceaf76 42%,#c1a067 85%,#c6a76f)}
 body.dark #menu{--alt:#244a3e;--bg:#0c1c1b;--paper:#142927;--dim:#c9c9b9}
 html.inMenu #menu{display:flex;flex-direction:column}
 .menuBox{width:min(1160px,100%);margin:auto}
@@ -917,7 +919,7 @@ html.inMenu #menu{display:flex;flex-direction:column}
 .menuMode,.seg,.styles{display:grid;gap:8px}
 .menuMode{grid-template-columns:1fr 1fr;margin-bottom:18px}
 #menu .menuMode button{padding:11px;font:700 19px/1.3 var(--serif);letter-spacing:.1em}
-#menu [aria-pressed=true]{background:var(--foil);color:#382710;border-color:#cfaa65;box-shadow:inset 0 0 0 2px #ffe5aa,inset 0 0 0 3px #a97333}
+#menu [aria-pressed=true]{background:var(--foil);color:#2b2111;border-color:#a3844e;box-shadow:inset 0 0 0 2px #d3b77f,inset 0 0 0 3px #8b6b38}
 .menuCols{display:grid;gap:20px}
 #menu .panel{min-width:0}
 #menu .panel:first-child{display:grid;grid-template-columns:1fr 1.2fr;gap:18px 20px}
@@ -933,10 +935,10 @@ html.inMenu #menu{display:flex;flex-direction:column}
 .styles svg{width:22px;height:22px;color:var(--brass);flex:none}
 .styles small{font-size:13px;line-height:1.55;color:var(--dim)}
 .styles small span{display:inline-block;max-width:100%}
-.styles [aria-pressed=true] :is(small,svg){color:#523b19}
+.styles [aria-pressed=true] :is(small,svg){color:#362811}
 #menu .wide{width:100%;margin-top:10px;font-weight:600;padding:11px}
 #menu .panel>.wide:first-child{margin-top:0}
-#menu .go:not(:disabled){background:var(--foil);color:#39240e;border:1px solid #b78943;box-shadow:inset 0 0 0 3px #f7d598,inset 0 0 0 4px #996125,0 4px 0 #6b421b,0 7px 12px #0002;font:700 21px/1.5 var(--serif);letter-spacing:.14em}
+#menu .go:not(:disabled){background:var(--foil);color:#2b2111;border:1px solid #9b793f;box-shadow:inset 0 0 0 3px #d3b77f,inset 0 0 0 4px #856433,0 4px 0 #594122,0 7px 12px #0002;font:700 21px/1.5 var(--serif);letter-spacing:.14em}
 #menu .go:not(:disabled):active{transform:translateY(2px)}
 #menu .room{border-top:1px solid var(--rim);padding-top:15px}
 #menu .room:only-child{border:0;padding:0}
@@ -3194,6 +3196,82 @@ function playChance(host,fx,time){
  running.at(-1).effect.updateTiming({easing:'linear',fill:'both'})
  temporary(layer,[{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.82},{opacity:0}],1270,time,'linear')
 }
+// Fracture in the seat's own coordinates, so even the short player plate
+// gets fine, undistorted cracks. Local noise keeps replays independent of the deck.
+function breakGlass(seat,impact){
+ const w=seat.clientWidth,h=seat.clientHeight
+ if(!w||!h)return
+ const layer=ornament(seat,'cueCrack')
+ const glass=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ glass.setAttribute('viewBox','0 0 '+w+' '+h)
+ layer.append(glass)
+ let seed=71+w*13+h*31+Number(seat.id.slice(4))*97
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const face=seat.querySelector('.portrait')?.getBoundingClientRect()
+ const frame=seat.getBoundingClientRect()
+ const cx=face?.width?Math.round(face.left+face.width*.57-frame.left):w*.43
+ const cy=face?.height?Math.round(face.top+face.height*.47-frame.top):h*.46
+ const r=Math.min(w,h)
+ const point=(a,d)=>[cx+d*Math.cos(a),cy+d*Math.sin(a)]
+ const xy=p=>p.map(x=>x.toFixed(1)).join(',')
+ const path=ps=>'M'+ps.map(xy).join('L')
+ const lines=[],web=[],pieces=[]
+ const count=12
+ for(let i=0;i<count;i++){
+  const a=(i+rand()*.65)*2*Math.PI/count
+  const edge=Math.min((Math.cos(a)>0?w-cx:-cx)/Math.cos(a),(Math.sin(a)>0?h-cy:-cy)/Math.sin(a))
+  const points=[[cx,cy]]
+  for(let d=r*(.055+rand()*.05);d<edge;d+=r*(.09+rand()*.15)){
+   points.push(point(a+(rand()-.5)*Math.min(.29,r*.13/d),d))
+  }
+  points.push(point(a,edge))
+  lines.push(points)
+  for(let k=2;k<points.length-1;k++){
+   if(rand()<.46)continue
+   const [x,y]=points[k],b=a+(rand()<.5?-1:1)*(.5+rand()*.7),len=r*(.08+rand()*.19)
+   web.push(path([[x,y],[x+len*.5*Math.cos(b),y+len*.5*Math.sin(b)],[x+len*Math.cos(b+.29),y+len*Math.sin(b+.29)]]))
+  }
+ }
+ lines.forEach((ray,i)=>{
+  const next=lines[(i+1)%count]
+  for(let k=1;k<Math.min(ray.length,next.length,4);k++){
+   const p=ray[k],q=next[k]
+   if(k===1||rand()<.54)web.push(path([p,q]))
+   if(k===1||rand()<.72)pieces.push([ray[k-1],p,q])
+   if(k===2&&rand()<.6)pieces.push([ray[k-1],q,next[k-1]])
+  }
+ })
+ const rays=lines.map(path).join('')
+ const id='fracture-'+seat.id
+ glass.innerHTML='<defs><radialGradient id="'+id+'" gradientUnits="userSpaceOnUse" cx="'+cx+'" cy="'+cy+'" r="'+r*.92+'"><stop stop-color="#fffbe4" stop-opacity=".94"/><stop offset=".28" stop-color="#ffda9a" stop-opacity=".26"/><stop offset="1" stop-color="#d5f6ff" stop-opacity="0"/></radialGradient></defs>'+
+  '<rect width="100%" height="100%" fill="url(#'+id+')"/>'+
+  '<g fill="none" stroke-linejoin="round"><path d="'+rays+'" transform="translate(0 1)" stroke="#071819" stroke-width="1.7"/>'+
+  '<path d="'+rays+'" stroke="#f5fffa" stroke-width="1.05"/><path d="'+web.join('')+'" stroke="#d7f3ef" stroke-width=".65"/></g>'
+ const [light,cracks]=glass.querySelectorAll('rect,g')
+ move(light,[{opacity:0},{opacity:1,offset:.18},{opacity:0}],285,impact,{fill:'both'})
+ const reveal=radius=>'circle('+radius+'px at '+cx+'px '+cy+'px)'
+ const full=reveal(Math.ceil(Math.hypot(w,h)))
+ move(cracks,[{clipPath:reveal(0),opacity:1},{clipPath:full,opacity:.95,offset:.37},{clipPath:full,opacity:0}],440,impact,{fill:'both',easing:'linear'})
+ for(const tri of pieces){
+  const [x,y]=tri[1],dx=x-cx,dy=y-cy
+  const chip=document.createElementNS(glass.namespaceURI,'path')
+  chip.setAttribute('d',path(tri)+'Z')
+  chip.setAttribute('fill',rand()<.25?'#ffe1a9':'#c4e4ed')
+  chip.setAttribute('fill-opacity',.09+rand()*.24)
+  chip.setAttribute('stroke','#fff9e8')
+  chip.setAttribute('stroke-width','.65')
+  chip.style.transformBox='fill-box';chip.style.transformOrigin='center'
+  glass.append(chip)
+  const vx=dx*.68+(rand()-.5)*r*.58,vy=dy*.6-r*(.16+rand()*.35)
+  const spin=rand()*220-110,flip=85+rand()*220
+  const frames=[0,.12,.29,.47,.7,1].map(t=>({
+   offset:t,opacity:t===0?0:t<.47?.9:(1-t)*1.6,
+   transform:'translate('+vx*t+'px,'+(vy*t+r*.98*t*t)+'px) rotate('+spin*t+'deg) rotateY('+flip*t+'deg)'
+  }))
+  move(chip,frames,430+rand()*205,impact+72+rand()*85,{easing:'linear',fill:'both'})
+ }
+ temporary(layer,[{opacity:0},{opacity:1,offset:.035},{opacity:1,offset:.68},{opacity:0}],805,impact,'linear')
+}
 function flourish(e,el,start,impact,verdictTime,at){
  const art=el.querySelector('.art'),fx=e.fx
  if(fx.die||fx.coin)playChance(art,fx,start)
@@ -3222,11 +3300,7 @@ function flourish(e,el,start,impact,verdictTime,at){
   if(e.hp[j]===0||e.hp[j]+d!==0)return
   const seat=$('seat'+j)
   const impact=at(e.fx.outAt[j])
-  const crack=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  crack.setAttribute('viewBox','0 0 200 90');crack.setAttribute('preserveAspectRatio','none');crack.setAttribute('class','cueCrack');crack.setAttribute('aria-hidden','true')
-  crack.innerHTML='<path stroke="#f7e4be" stroke-width="1.3" fill="none" d="M72 0l18 23-4 8 19 13-11 17 7 8-19 21M105 44l24-11 14 3 35-15M94 61l-24-5-22 9-33-7M105 44l21 13-4 7 31 26"/>'
-  seat.append(crack)
-  temporary(crack,[{opacity:0},{opacity:1,offset:.08},{opacity:.7,offset:.49},{opacity:0}],900,impact,'linear')
+  breakGlass(seat,impact)
   move(seat,[{opacity:1,backgroundColor:'#163b33'},{opacity:.76,backgroundColor:'#101715'}],560,impact)
   move(seat.querySelector('.portrait'),[{filter:'none'},{filter:'grayscale(1) brightness(.57)'}],600,impact)
   move(seat.querySelector('.status'),[{opacity:0},{opacity:1}],240,impact+230)
