@@ -1102,7 +1102,9 @@ life-mark i:after{inset:20%;background:linear-gradient(125deg,#fffada 15%,#ffd66
   clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%)}
  .work.mine:before{z-index:1;top:5px;right:calc(3px + clamp(5px,4cqw,7.5px));width:6px;height:6px;
   background:#ffdf98;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
- .work.spent:not(.latest){filter:grayscale(1) brightness(.67)}
+ /* 出た作品は札だけを白黒にし、出した人の顔と宝石は色を残して上に重ねる */
+ .work.spent:not(.latest){border-color:#545454;isolation:isolate}
+ .work.spent:not(.latest):after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:grayscale(1) brightness(.67);backdrop-filter:grayscale(1) brightness(.67)}
  .work.spent.latest{outline:2px solid #ffe09c;outline-offset:0;background:linear-gradient(115deg,#ffe4a1,#f4bf64)}
  .work .wName.rewrap br{display:none}
  .work.tight .wMeta{gap:1px}
