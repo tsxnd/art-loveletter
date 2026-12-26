@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja" class="inMenu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Art Love Letter</title>
 <style>
@@ -40,9 +40,6 @@ button{position:relative}button:disabled{cursor:default;outline:none}
 
 
 .status{display:block;font-size:11px;color:#f5e5ca;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
-
-
-
 
 
 .back,.mini,.face{border-radius:7px;box-shadow:0 4px 8px #071a1b52;display:block;position:relative;flex:none;overflow:hidden}
@@ -179,7 +176,6 @@ footer{font-size:11px}.result .win{font-size:16px}.tableInfo{letter-spacing:0}
 @media(max-width:370px){nav button,nav select{padding:5px 4px}}
 
 .person{position:relative}
-
 
 
 .sight{color:#ffdd91;display:inline-flex;gap:4px;align-items:center;font-weight:600}
@@ -760,7 +756,7 @@ nav{flex-wrap:wrap}
 @media(max-width:700px){
  #museum article{display:block}
  #museum article .art{height:36dvh;margin-bottom:16px}
- .controls button[onclick^="restartGame"]{font-size:12px;min-width:0;padding:6px}
+ .controls button.again{font-size:12px;min-width:0;padding:6px}
  header{height:auto;flex-wrap:wrap;justify-content:center}
 }
 
@@ -826,29 +822,125 @@ html.tallying #cards .listItem:not(.spent) small{visibility:hidden}
  .outcome{margin-top:6px;padding-top:6px}
  .result h2.win{margin:0 0 2px}
 }
-#room{width:min(440px,calc(100vw - 24px));font-size:16px}
-#room h2{font-size:20px}
-#room button,#room input,#room select{font-size:16px}
-#room label,#room li,.roomKey{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-#room input,#room select{width:220px;max-width:62%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:inherit;font-family:inherit}
-#room input:focus-visible{outline:2px solid #d8a656;outline-offset:1px}
-#room input::placeholder{color:var(--dim);opacity:.65}
-#room .wide{width:100%;margin-top:14px;font-weight:600}
-#room .go:not(:disabled){background:linear-gradient(#ffe3a8,#e9be77);color:#302414;border-color:#c79a55}
-#room button:disabled,#room input:disabled{opacity:.5}
-#room form{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
-#room ul{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-#room li{margin:0;padding:6px 2px;min-height:52px;border-bottom:1px solid var(--line)}
-#room .cpu,#room .roomNote{color:var(--dim)}
-#room .roomNote{min-height:24px;margin-top:12px;text-align:center}
+#menu .room li,.roomKey{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+#menu .room ul{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+#menu .room li{margin:0;padding:6px 2px;min-height:52px;border-bottom:1px solid var(--line)}
+#menu .room .cpu,#menu .room .roomNote{color:var(--dim)}
+#menu .room .roomNote{min-height:24px;margin-top:12px;text-align:center}
 #roomKey{font:700 27px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.12em;user-select:all}
-#roomBtn.live{border-color:#d8a656;color:var(--warm)}
 nav button:disabled,nav select:disabled{opacity:.5}
 .seat>.drawn{margin-left:-36px;transform:rotate(7deg)}
 .person .portrait{width:36px;aspect-ratio:6/7;object-fit:cover;border:1px solid #e0bd80;border-radius:50%;box-shadow:0 0 0 2px #ac804c;flex:none;margin-left:2px}
 @media(max-width:960px){.person .portrait{width:24px}}
 @media(min-width:961px) and (max-width:1279px){.topline:has(#self .portrait) #self{position:static;flex:none}.topline:has(#self .portrait) .controls{flex:1;max-width:none}}
 .waiting{color:#f5e5ca;font-size:16px;padding:7px 12px}
+.brand{user-select:none;touch-action:manipulation}
+#lab{width:min(690px,96vw);padding:clamp(10px,2vw,20px);overscroll-behavior:contain}
+#lab h2{margin:0;font:700 19px var(--serif)}
+#lab [hidden]{display:none!important}
+#lab .labBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#lab .labBar label{white-space:nowrap}
+#lab button,#lab select,#lab textarea{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:6px;padding:7px;font-size:13px;max-width:100%;min-width:0}
+#lab button:hover{border-color:var(--brass);background:var(--wash)}
+#lab .labPrimary,#lab [aria-pressed=true]{background:#eed49e;color:#312a1e;border-color:#b99351}
+#labTabs{padding-bottom:9px;border-bottom:1px solid var(--line)}
+#labTabs button{flex:1;white-space:nowrap;padding-inline:3px}
+#labCases button{display:grid;width:100%;grid-template-columns:40px 1fr;align-items:center;text-align:left;line-height:1.6;margin-top:7px;padding:10px}
+#labCases b{grid-row:span 2;color:var(--warm);font:700 16px Georgia}
+#labCases small{font-size:12px;color:var(--dim);white-space:normal}
+#labCode{width:100%;resize:vertical;font:12px/1.5 monospace}
+#lab .labSeat{display:grid;grid-template-columns:90px minmax(0,1fr) 90px 70px;align-items:center;gap:6px;margin:6px 0;font-size:13px}
+#lab .labSeat label{white-space:nowrap}
+#lab .labSeat input{vertical-align:middle}
+#labStock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+#labStock label{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;font-size:12px}
+#labStock .rest{opacity:.6}
+#lab .labBottom{position:sticky;bottom:0;background:var(--paper);padding:8px 0;justify-content:space-between}
+#labMsg{color:var(--warm);font-size:13px;overflow-wrap:anywhere}
+#turn .labBadge{background:#e9cf97;color:#322110;border:0;padding:3px 6px;font-size:11px;margin-left:5px}
+@media(max-width:560px){#lab .labSeat{grid-template-columns:1fr 80px 60px}#lab .labSeat>select{grid-row:2;grid-column:1/-1}#labStock{grid-template-columns:1fr}#labTabs button{font-size:12px}#lab .labBar{gap:4px}}
+html.inMenu{overflow:hidden}
+#menu{display:none;position:fixed;inset:0;z-index:90;overflow:auto;padding:clamp(10px,2vh,34px) 16px;font-size:16px;color:var(--text);background:radial-gradient(ellipse at 50% 0,var(--alt),var(--bg) 62%)}
+html.inMenu #menu{display:block}
+.menuBox{width:min(980px,100%);margin:auto}
+.menuTop{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.menuTop svg{width:46px;height:46px;color:var(--brass)}
+.menuTop h1{flex:1;margin:0;font:700 30px/1.2 var(--serif)}
+#menu button,#menu input{font-size:16px}
+#menu button:disabled,#menu input:disabled{opacity:.5}
+.menuWall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px;padding:9px;border:1px solid var(--rim);border-radius:8px;background:var(--paper)}
+.menuWall .art{height:clamp(48px,calc(100vh - 735px),118px);border-radius:3px}
+.menuMode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.menuMode button{padding:14px;font:700 20px/1.3 var(--serif)!important}
+#menu [aria-pressed=true]{background:linear-gradient(#ffe9b7,#e9c178);color:#302414;border-color:#c79a55}
+.menuCols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{border:1px solid var(--rim);border-radius:10px;background:var(--paper);padding:16px 18px}
+.field+.field{margin-top:14px}
+.field>span{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--dim)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg button{padding:9px 6px;font-weight:600}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.styles button{text-align:left;padding:9px 11px;align-content:start;display:grid}
+.styles strong{font:700 17px/1.4 var(--serif)}
+.styles small{font-size:14px;line-height:1.45;color:var(--dim)}
+.styles [aria-pressed=true] small{color:#574425}
+#menu .wide{width:100%;margin-top:14px;font-weight:600;padding:11px}
+#menu .panel>.wide:first-child{margin-top:0}
+#menu .go:not(:disabled){background:linear-gradient(#ffe3a8,#e9be77);color:#302414;border-color:#c79a55}
+#menu label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--dim)}
+#menu input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text);font-family:inherit}
+#menu input:focus-visible,#draft input:focus-visible{outline:2px solid #d8a656;outline-offset:1px}
+#menu input::placeholder{color:var(--dim);opacity:.65}
+#menu form{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+#menu .room .roomKey{margin-top:0}
+.setupLine{margin:14px 0 0;line-height:1.7}
+@media(max-width:760px){.menuCols{grid-template-columns:1fr}.menuWall{grid-template-columns:repeat(3,1fr)}.menuWall .art{height:60px}.styles{grid-template-columns:1fr 1fr}.menuTop h1{font-size:23px}}
+@media(max-height:760px){.menuWall{display:none}}
+.turnLine{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#theme{font-size:14px;letter-spacing:0;color:#eadcc1}
+.wins{font:700 14px/1.2 var(--serif);font-variant-numeric:lining-nums;margin-left:5px;color:#ffe0a1;border:1px solid #d8a56290;border-radius:9px;padding:1px 7px;white-space:nowrap}
+.table[data-style="4"]{background:radial-gradient(ellipse at 49% 42%,#6a5338,#463625 62%,#2b2118)}
+#draft{display:none;font-size:16px;padding-bottom:12px}
+html.drafting #draft{display:block}
+html.drafting .layout,html.drafting footer{display:none}
+.draftHead{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:4px 0 12px}
+.draftHead h2{margin:0;font:700 22px var(--serif);color:var(--brass)}
+#draftTurn{font-size:17px}
+#draftOrder{display:flex;gap:4px;margin-left:auto}
+#draftOrder img{width:30px;height:36px;object-fit:cover;border-radius:50%;border:2px solid transparent;opacity:.75}
+#draftOrder .done{opacity:.25}
+#draftOrder .now{border-color:#e9be77;opacity:1;box-shadow:0 0 9px #e9be77}
+#draftSlots{display:grid;grid-template-columns:4fr 3fr 2fr 2fr 2fr 1fr 1fr 1fr;gap:8px;padding:10px;border:1px solid var(--rim);border-radius:9px;background:var(--paper)}
+.slotGroup>b{display:block;text-align:center;font:700 17px var(--serif);color:var(--warm);margin-bottom:4px}
+.slotGroup>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.slot{height:104px;border:1px dashed var(--rim);border-radius:5px;overflow:hidden;display:flex;flex-direction:column;padding:0;background:transparent;font-size:14px;color:var(--text);min-width:0}
+button.slot{border-style:solid}
+.slot .art{flex:1;min-height:0;height:auto}
+.slot small{font-size:14px;line-height:1.5;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+#draftBar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+#draftBar[hidden]{display:none}
+#draft .traits b{font-size:14px}
+#draftRanks{display:flex;gap:6px;flex-wrap:wrap}
+#draftRanks button{padding:7px 12px}
+#draftRanks button small{font-size:14px;color:var(--dim);margin-left:5px}
+#draftRanks button:disabled{opacity:.35}
+#draft [aria-pressed=true]{border-color:#d8a656;box-shadow:0 0 0 2px #d8a656;background:var(--alt)}
+#draftFind{flex:1;min-width:190px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--text)}
+#draftCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:12px}
+#draftCards.three{grid-template-columns:repeat(3,minmax(0,330px));justify-content:center;margin-top:18px}
+#draftCards>button{display:flex;flex-direction:column;text-align:left;padding:9px;gap:5px;font-size:15px;line-height:1.5}
+#draftCards .art{height:138px;border-radius:4px}
+#draftCards.three .art{height:clamp(150px,30vh,260px)}
+#draftCards strong{font:700 17px/1.4 var(--serif)}
+#draftCards strong i{font-style:normal;color:var(--warm);margin-right:7px;font-size:20px}
+#draftCards small{font-size:14px;color:var(--dim)}
+#draftCards .art img{object-fit:contain;background:#162421}
+.draftFoot{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:12px;padding:10px 12px;border:1px solid var(--rim);border-radius:9px;background:var(--paper)}
+#draftChosen{flex:1;font-weight:600}
+.draftFoot button{font-size:16px;font-weight:600;padding:10px 18px}
+.draftFoot .go:not(:disabled){background:linear-gradient(#ffe3a8,#e9be77);color:#302414;border-color:#c79a55}
+.draftFoot button:disabled{opacity:.45}
+@media(max-width:760px){#draftSlots{grid-template-columns:repeat(4,1fr)}.slot{height:76px}#draftOrder{margin-left:0}#draftOrder img{width:20px;height:24px;border-width:1px}#draftCards{grid-template-columns:repeat(2,minmax(0,1fr))}#draftCards.three{grid-template-columns:1fr}}
 </style>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><symbol id="engraving" viewBox="0 0 90 120" preserveAspectRatio="none">
 <g fill="none" stroke="currentColor" stroke-width=".85">
@@ -869,11 +961,19 @@ nav button:disabled,nav select:disabled{opacity:.5}
 <symbol id="s60" viewBox="0 0 512 512"><path fill="currentColor" d="M105 25v462h302V25zm30 30h242v402H135zm121 34c-23.3 0-44.6 12.5-60.7 33.9c-16 21.4-26.3 51.6-26.3 85.1s10.3 63.7 26.3 85.1c16.1 21.4 37.4 33.9 60.7 33.9s44.6-12.5 60.7-33.9c16-21.4 26.3-51.6 26.3-85.1s-10.3-63.7-26.3-85.1C300.6 101.5 279.3 89 256 89m-64 110h128v18H192zm48 48h32v18h-32zm-39.7 77.2c-5.1 1.9-10 3.9-14.6 6c-10.5 4.8-19.5 10-25.4 14.7c-5.9 4.6-7.3 9.1-7.3 7.1v87h206v-87c0 2-1.4-2.5-7.3-7.1c-5.9-4.7-14.9-9.9-25.4-14.7c-4.6-2.1-9.5-4.1-14.6-6c-16 13.1-35.1 20.8-55.7 20.8s-39.7-7.7-55.7-20.8"/></symbol>
 <symbol id="s70" viewBox="0 0 512 512"><path fill="currentColor" d="M255.76 44.764c-6.176 0-12.353 1.384-17.137 4.152L85.87 137.276c-9.57 5.536-9.57 14.29 0 19.826l152.753 88.36c9.57 5.536 24.703 5.536 34.272 0l152.753-88.36c9.57-5.535 9.57-14.29 0-19.825l-152.753-88.36c-4.785-2.77-10.96-4.153-17.135-4.153m1.86 12.423a31.953 18.96 0 0 1 21.194 5.536a31.953 18.96 0 0 1-45.187 26.812a31.953 18.96 0 0 1 23.992-32.347zm58.43 35.208a31.953 18.96 0 0 1 22.13 32.363a31.953 18.96 0 0 1-45.19-26.813a31.953 18.96 0 0 1 23.06-5.55m-177.603 34.98a31.953 18.96 0 0 1 .002 0a31.953 18.96 0 0 1 21.195 5.535a31.953 18.96 0 0 1-45.19 26.813a31.953 18.96 0 0 1 23.992-32.348zm237.903.26a31.953 18.96 0 0 1 .002 0a31.953 18.96 0 0 1 21.195 5.535a31.953 18.96 0 0 1-45.19 26.812a31.953 18.96 0 0 1 23.993-32.347m-179.03 35.21a31.953 18.96 0 0 1 22.127 32.362a31.953 18.96 0 1 1-45.187-26.812a31.953 18.96 0 0 1 23.06-5.55M75.67 173.84c-5.753-.155-9.664 4.336-9.664 12.28v157.696c0 11.052 7.57 24.163 17.14 29.69l146.93 84.848c9.57 5.526 17.14 1.156 17.14-9.895V290.76c0-11.052-7.57-24.16-17.14-29.688l-146.93-84.847c-2.69-1.555-5.225-2.327-7.476-2.387zm360.773.002c-2.25.06-4.783.83-7.474 2.385l-146.935 84.847c-9.57 5.527-17.14 18.638-17.14 29.69v157.7c0 11.05 7.57 15.418 17.14 9.89L428.97 373.51c9.57-5.527 17.137-18.636 17.137-29.688v-157.7c0-7.942-3.91-12.432-9.664-12.278zM89.297 195.77a31.236 18.008 58.094 0 1 33.818 41.183a31.236 18.008 58.094 1 1-45-25.98a31.236 18.008 58.094 0 1 11.182-15.203m333.52 0A18.008 31.236 31.906 0 1 434 210.973a18.008 31.236 31.906 0 1-45 25.98a18.008 31.236 31.906 0 1 33.818-41.183zm-165.198 2.314a31.953 18.96 0 0 1 21.194 5.535a31.953 18.96 0 0 1-45.187 26.812a31.953 18.96 0 0 1 23.992-32.348zm-56.323 62.35a31.236 18.008 58.094 0 1 33.818 41.183a31.236 18.008 58.094 1 1-45-25.98a31.236 18.008 58.094 0 1 11.182-15.203m109.52 0A18.008 31.236 31.906 0 1 322 275.637a18.008 31.236 31.906 0 1-45 25.98a18.008 31.236 31.906 0 1 33.818-41.183zM145.296 289.1a31.236 18.008 58.094 0 1 33.818 41.183a31.236 18.008 58.094 0 1-45-25.98a31.236 18.008 58.094 0 1 11.182-15.203m-55.998 29.38a31.236 18.008 58.094 0 1 33.818 41.184a31.236 18.008 58.094 1 1-45-25.98a31.236 18.008 58.094 0 1 11.182-15.204m333.52 0A18.008 31.236 31.906 0 1 434 333.684a18.008 31.236 31.906 0 1-45 25.98a18.008 31.236 31.906 0 1 33.818-41.184m-221.52 64.663a31.236 18.008 58.094 0 1 33.818 41.183a31.236 18.008 58.094 1 1-45-25.98a31.236 18.008 58.094 0 1 11.182-15.203m109.52 0A18.008 31.236 31.906 0 1 322 398.346a18.008 31.236 31.906 0 1-45 25.98a18.008 31.236 31.906 0 1 33.818-41.183"/></symbol>
 <symbol id="s80" viewBox="0 0 512 512"><path fill="currentColor" d="M255.997 16.004c-120 0-239.997 60-239.997 149.998C16 226.002 61 256 61 316c0 45-15 45-15 75c0 14.998 48.01 32.002 89.998 44.998v60h239.997v-60s90.567-27.957 90-45c-.933-27.947-15-30-15-74.998c0-30 45.642-91.42 44.998-149.998c0-90-119.998-149.998-239.996-149.998m-90 179.997c33.137 0 60 26.864 60 60s-26.863 60-60 60C132.863 316 106 289.136 106 256s26.862-60 59.998-60zm179.998 0c33.136 0 60 26.864 60 60s-26.864 60-60 60s-60-26.864-60-60s26.864-60 60-60m-89.998 105c15 0 45 60 45 75c0 29.998 0 29.998-15 29.998h-60c-15 0-15 0-15-30c0-15 30-74.998 45-74.998"/></symbol></svg>
+<section id="menu" aria-label="メニュー"></section>
 <main>
 <header><div class="brand"><svg><use href="#seal"/></svg><h1>Art Love Letter</h1></div>
-<nav><button id="pool" onclick="pools()" aria-label="展示の構成"></button><select aria-label="参加人数" id="count" onchange="change(+this.value)"><option value="2">2人戦</option><option value="3">3人戦</option><option value="4">4人戦</option></select><button id="mobile" onclick="overview()">16枚</button><button hidden onclick="openMuseum()">美術館</button><button onclick="journal()">履歴</button><button id="restartBtn" onclick="restartMenu()">再戦</button><button id="roomBtn" onclick="openRoom()">対人戦</button><button id="avMute" class="icon" aria-label="消音" onclick="toggleSound()"><svg class="lucide waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><svg class="lucide silent" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg></button><button onclick="$('avPanel').showModal()">演出</button><button class="icon" onclick="theme()" aria-label="配色切替"><svg class="lucide toLight" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="lucide toDark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button></nav></header>
+<nav><button id="mobile" onclick="overview()">16枚</button><button onclick="journal()">履歴</button><button id="avMute" class="icon" aria-label="消音" onclick="toggleSound()"><svg class="lucide waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><svg class="lucide silent" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg></button><button onclick="openSettings()">設定</button><button onclick="openMenu()">メニューへ</button></nav></header>
+<section id="draft" aria-label="ドラフト">
+<div class="draftHead"><h2>ドラフト</h2><b id="draftTurn" role="status"></b><div id="draftOrder"></div></div>
+<div id="draftSlots"></div>
+<div id="draftBar"><div id="draftRanks"></div><input type="search" id="draftFind" aria-label="作品名・作者・能力" placeholder="作品名・作者・能力" oninput="drawDraftCards()"></div>
+<div id="draftCards"></div>
+<div class="draftFoot"><span id="draftChosen"></span><button id="draftAuto" onclick="pickDraft(autoDraft())">おまかせ</button><button id="draftGo" class="go" onclick="pickDraft(draftSel)">この作品を選ぶ</button></div>
+</section>
 <div class="layout"><div class="table" id="table">
-<div class="tableInfo"><b id="turn"></b><div class="supply"><span id="left"></span><span id="compactStock"></span><div id="reserve"></div></div></div>
+<div class="tableInfo"><div class="turnLine"><b id="turn"></b><span id="theme"></span></div><div class="supply"><span id="left"></span><span id="compactStock"></span><div id="reserve"></div></div></div>
 <div id="players"></div>
 <div id="gallery" role="region" aria-label="展示済みの作品"></div>
 <div class="center"><div class="stackArea" id="stock"></div><div id="stage" aria-live="polite"></div></div>
@@ -882,7 +982,8 @@ nav button:disabled,nav select:disabled{opacity:.5}
 </div><aside><div class="row"><h2>今回の16作品</h2><button class="moreWorks" onclick="allWorks()">全60作品</button></div><div id="cards"></div></aside></div>
 <footer><button class="footBtn" onclick="rules()">対戦ルール</button>　初手前の通常ダメージは計1まで　｜　山札切れは手札 ＋ ◆ × 2 ＋ 加点</footer></main>
 <dialog id="avPanel" aria-labelledby="avTitle">
-<div class="row"><h2 id="avTitle">音と演出</h2><button onclick="$('avPanel').close()">閉じる</button></div>
+<div class="row"><h2 id="avTitle">設定</h2><button onclick="$('avPanel').close()">閉じる</button></div>
+<label>配色<button onclick="theme()"><span class="toLight">ライトにする</span><span class="toDark">ダークにする</span></button></label>
 <label>効果音<input id="avSound" type="checkbox" onchange="setAV('sound',this.checked)"></label>
 <label>音量<input type="range" id="avVol" min="0" max="100" step="5" oninput="setAV('volume',+this.value)" onchange="audition()"><output id="avLevel" for="avVol"></output></label>
 <label>勝利のファンファーレ<input id="avFanfare" type="checkbox" onchange="setAV('fanfare',this.checked)"></label>
@@ -894,8 +995,24 @@ nav button:disabled,nav select:disabled{opacity:.5}
 <div class="museumBar"><strong>美術館</strong><button onclick="$('museum').close()">対戦に戻る</button></div>
 <div id="collection"><div class="museumBar"><select aria-label="作品の範囲" id="rangeWorks" onchange="populateMuseum()"><option>全60作品</option><option>今回の16作品</option></select><input type="search" id="findWorks" aria-label="作品名・作者・様式" placeholder="作品名・作者・様式" oninput="populateMuseum()"></div><div id="wall"></div></div>
 <div id="viewWork" hidden></div></dialog>
-<dialog id="room" aria-labelledby="roomTitle"><div class="row"><h2 id="roomTitle">対人戦</h2><button onclick="$('room').close()">閉じる</button></div><div id="roomBody"></div></dialog>
 <dialog id="tally" aria-label="最終得点"></dialog>
+<dialog id="lab" aria-labelledby="labTitle">
+<div class="row"><h2 id="labTitle">開発者モード</h2><button onclick="$('lab').close()">閉じる</button></div>
+<div class="labBar" id="labReturn"><button onclick="runLab(testOrigin)">テストをやり直す</button><button onclick="runLab(parked,true)">元の対戦に戻る</button></div>
+<div class="labBar" id="labTabs"><button onclick="labTab(0)">テスト場面</button><button onclick="labTab(1)">盤面を作る</button><button onclick="labTab(2)">コピー・復元</button></div>
+<div id="labCases"></div>
+<div id="labEditor" hidden>
+<div class="labBar"><label>人数 <select id="labN" onchange="resizeLab(+this.value)"><option>2</option><option>3</option><option>4</option></select></label><label>先手 <select id="labLead" onchange="draft.lead=+this.value;drawEditor()"></select></label><label>山札 <select id="labCount" onchange="draft.count=+this.value;drawEditor()"></select></label></div>
+<div id="labSeats"></div><div id="labStock"></div>
+<div class="labBar labBottom"><button onclick="editLab()">現在の札を取り込む</button><button class="labPrimary" onclick="runLab(draft)">テスト開始</button></div>
+</div>
+<div id="labTransfer" hidden>
+<div class="labBar"><button onclick="copyLab()" class="labPrimary">現在の盤面をコピー</button><button onclick="exportLab()">ファイル保存</button></div>
+<textarea id="labCode" rows="5" spellcheck="false" maxlength="16000" aria-label="盤面コード" placeholder="盤面コードを貼り付け"></textarea>
+<div class="labBar"><button onclick="$('labFile').click()">ファイル選択</button><input hidden type="file" id="labFile" accept=".json,application/json" onchange="readLab(this)"><button onclick="importLab()" class="labPrimary">復元してテスト</button></div>
+</div>
+<output id="labMsg" role="status"></output>
+</dialog>
 <dialog id="decision" aria-labelledby="pickTitle"><h2 id="pickTitle"></h2><div id="pickCards"></div></dialog>
 <dialog id="detail" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button onclick="$('detail').close()">閉じる</button></div><div id="info"></div></dialog>
 <script>
@@ -969,7 +1086,7 @@ const lucidePaths={'copy':'<rect width="14" height="14" x="8" y="8" rx="2" ry="2
 const lucide=name=>'<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">'+lucidePaths[name]+'</svg>'
 function theme(){document.body.classList.toggle('dark');try{localStorage.artTheme=document.body.className}catch{}}
 try{document.body.className=localStorage.artTheme??'dark'}catch{document.body.className='dark'}
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffle(a,roll=Math.random){for(let i=a.length-1;i>0;i--){let j=Math.floor(roll()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // id is the artwork index. Mode: one rival, all rivals, self, number or parity.
 // The three weights affect selection only, never the rules printed on a card.
 const works=[
@@ -1068,7 +1185,8 @@ const exhibitions=[
  ['名品展','高い数字を残しやすく、防御も多い。'],
  ['激戦展','攻撃が多く、信用を削り合う。'],
  ['奇想展','交換、強制展示、運試しが多い。'],
- ['自由展','60作品から幅広く選出。']
+ ['自由展','60作品から幅広く選出。'],
+ ['ドラフト','全員で選んだ16作品で対戦。']
 ]
 const byRank=[4,3,2,2,2,1,1,1].map((count,k)=>({count,cards:deckpool.filter(c=>c.n===k+1)}))
 const strike=new Set([0,1,4,5,9,12,14,15,16,19,20,21,24,25,29,32,34,36,37,38,39])
@@ -1138,12 +1256,13 @@ const portraits=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgM
 const painters=['あなた','ゴッホ','レンブラント','デューラー']
 function portrait(i){return '<img class="portrait" alt="" src="'+portraits[(P[i].face||i)-1]+'">'}
 function gems(hp){return Array.from({length:limit},(_,j)=>'<i class="jewel'+(j<hp?'':' spent')+'"></i>').join('')}
-let preference=-1
 // A chain borrows the acting seat, never the regular turn or its protection timer.
 let turnOwner,pending,forced
 // 人の番では、引く動きを番の始めに見せ終えている（CPUは出すときにまとめて見せる）
 let drawShown=false
-let N,P,deck,all,asideCard,used,logs,actor,round,phase,sel,target,limit,ending,style,winners,finish,opener
+let N,P=[],deck,all,asideCard,used,logs=[],actor,round,phase,sel,target,limit,ending,style,winners,finish,opener
+// マッチ戦の進み具合と、ドラフトの状態。どちらも席の番号で持つ
+let match=null,drafting=null,draftTimer=0
 const who=i=>P[i].name,mine=()=>net.role?who(0)+' ':'あなた',label=c=>c.n+'《'+c.name+'》',brief=c=>c.n+'《'+c.caption+'》',alive=()=>P.filter(x=>x.hp>0)
 const needs=c=>!['all','self'].includes(c.mode)
 const targets=(c=null)=>{
@@ -1151,26 +1270,68 @@ const targets=(c=null)=>{
  return c?.mode==='any'?(deck.length?[actor,...rivals]:[]):rivals
 }
 const face=i=>P[i].hand[0],random=a=>a[Math.floor(Math.random()*a.length)]
-function change(n,pref=preference){
- if(!ending&&(logs.length||sel)&&!confirm('今の対戦を終了して、新しい対戦を始めますか？')){$('count').value=N;return}
- preference=pref;start(n)
-}
-function start(n,mode=preference,lead=null,reuse=false){
- n=seatMembers(n)
- if(lead===null)lead=Math.floor(Math.random()*n)
+// 席の名前と顔。対人戦で抜けた人の席は、同じ顔のままCPUが引き継ぐ
+const seatOwner=i=>net.role==='host'?net.members.find(m=>m.seat===i):undefined
+function seating(n){
  // 1人用の自分の顔。ページを開いている間は同じ顔にする
  net.face||=introduce(net.typed,[]).face
- N=n;$('count').value=n;limit=n===2?3:2;used=[];logs=[];ending='';round=0;finish=null;winners=[]
- style=mode===-1?Math.floor(Math.random()*exhibitions.length):mode
- deck=reuse?shuffle(all.slice()):drawSet(style,n)
+ return Array.from({length:n},(_,i)=>{
+  const m=seatOwner(i)
+  return {name:m?m.name+(m.conn?'':'（CPU）'):i?painters[i]:net.role==='host'?net.name:painters[0],face:i?m?.face||i:net.face}
+ })
+}
+// 1試合を始める。cardsを渡すと、その16作品を使う
+function start(n,mode=-1,lead=null,cards=null){
+ if(lead===null)lead=Math.floor(Math.random()*n)
+ N=n;limit=n===2?3:2;used=[];logs=[];ending='';round=0;finish=null;winners=[]
+ style=mode===-1?Math.floor(Math.random()*4):mode
+ deck=cards?shuffle(cards.map(id=>deckpool[id])):drawSet(style,n)
  all=[...deck].sort((a,b)=>a.n-b.n||a.id-b.id)
  triggered.clear()
  asideCard=deck.pop()
- P=Array.from({length:N},(_,i)=>({name:i?memberAt(i)?.name||painters[i]:net.role==='host'?net.name:painters[0],face:i?memberAt(i)?.face||i:net.face,hand:[deck.pop()],moved:false,shield:false,hp:limit,seen:{},next:null}))
+ P=seating(n).map(who=>({...who,hand:[deck.pop()],moved:false,shield:false,hp:limit,seen:{},next:null}))
  turnOwner=actor=opener=lead;sel=target=pending=forced=null
+ if(!net.role)rememberDeal()
  if(isHuman(actor))begin()
  else{phase='ready';render();sync()}
 }
+// 1本勝負もマッチ戦も、ここから始める。cardsを渡すと同じ16作品で遊ぶ
+function beginMatch(cards=null){
+ clearTimeout(net.timer);clearTimeout(draftTimer)
+ parked=testOrigin=drafting=null
+ const n=seatMembers(net.role==='host'?net.seats:setup.n)
+ match={goal:setup.goal,wins:Array(n).fill(0),game:0,lead:Math.floor(Math.random()*n),style:cards?style:setup.style,cards,champions:[],waiting:[]}
+ closeMenu()
+ if(match.style===4&&!cards)startDraft(n)
+ else nextGame()
+}
+function nextGame(){
+ const n=match.wins.length
+ match.game++;match.waiting=[];net.offer=null
+ start(n,match.style,(match.lead+match.game-1)%n,match.cards)
+}
+// 試合が終わったら本数を足す。同点なら全員に入り、同時に届けば共同優勝
+function scoreMatch(){
+ for(const i of winners)match.wins[i]++
+ match.champions=match.wins.flatMap((w,i)=>w>=match.goal?[i]:[])
+ match.waiting=match.champions.length?[]:P.flatMap((_,i)=>isHuman(i)?[i]:[])
+}
+// 対人戦では、人が全員「準備完了」を押したら次の試合へ進む
+function readySeat(i){
+ if(!match||!ending||match.champions.length)return
+ match.waiting=match.waiting.filter(j=>j!==i)
+ if(!match.waiting.length)return nextGame()
+ for(const m of connected())if(m.seat)post(m.conn,{type:'ready',waiting:match.waiting.map(j=>(j-m.seat+N)%N)})
+ $('actions').innerHTML=actions()
+}
+function readyUp(){
+ if(net.role==='host')return readySeat(0)
+ post(net.conn,{type:'ready'})
+ match.waiting=match.waiting.filter(j=>j)
+ $('actions').innerHTML=actions()
+}
+// 開発者モードのテスト中は、マッチの本数を出さない
+const shownMatch=()=>parked||!match||match.goal<2?null:match
 function draw(i){
  const c=deck.pop()
  P.forEach(a=>a.beforeDraw={...a.beforeDraw,[i]:a.seen[i]})
@@ -1287,6 +1448,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
  if(isHuman(i)&&!trial&&choice===null&&((c.id===30&&deck.length>=2)||(c.id===53&&deck.length))){
   return askChoice(i,c,c.id===30?[deck.at(-1),deck.at(-2)]:[a.hand.find(z=>z!==c),deck.at(-1)])
  }
+ if(!trial&&!net.role)historyInputs.push([c.id,t,g,choice,matchSeed])
  const constrained=!forced&&a.must
  if(!forced)a.must=false
  const b=P[t],y=b&&face(t)
@@ -1363,7 +1525,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   r.push((parity?['偶数','奇数'][g]:g)+' と予想 → '+(ok?'的中':'外れ'))
   return ok
  }
- const coin=()=>{const heads=trial?trial.roll===1:Math.random()<.5;fx.coin=heads?'表':'裏';r.push(heads?'表':'裏');return heads}
+ const coin=()=>{const heads=trial?trial.roll===1:gameRoll()<.5;fx.coin=heads?'表':'裏';r.push(heads?'表':'裏');return heads}
  const miss=()=>r.push('効果なし')
  // Resolve only primary effects here. A reaction cannot itself set off another one.
  const holder=id=>P.findIndex((p,j)=>j!==i&&p.hp&&face(j)?.id===id&&!triggered.has(id))
@@ -1392,7 +1554,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 1:if(predicted())hit(t,2);break
   case 2:peek(t);shield();break
   case 3:{
-   const die=trial?trial.roll:1+Math.floor(Math.random()*8);fx.die=die;fx.sides=8
+   const die=trial?trial.roll:1+Math.floor(gameRoll()*8);fx.die=die;fx.sides=8
    r.push('出目 '+die+(die===8?'！ 即勝利':'。外れ'))
    if(die===8)setWinner('star',[i])
    break
@@ -1495,7 +1657,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 45:if(!deck.length){r.push('山札なし');break}forget(i,x);a.hand=[];draw(i);P.forEach(p=>{p.second=p.next;p.next=null});deck.push(x);a.next=x;fx.replaced=45;r.push(privately({[i]:'山札から '+brief(face(i))+' を受け取った'},'山札の一番上と交換'));break
   case 46:forget(i,x);a.hand=[asideCard];asideCard=x;P.forEach(p=>p.aside=null);a.aside=x;fx.replaced=46;r.push(privately({[i]:'伏せ札から '+brief(face(i))+' を受け取った'},'伏せ札と交換'));fx.cards.push({owner:i,card:face(i),public:false,to:[i]});break
   case 47:hit(i,a.hp,true);break
-  case 48:{const roll=trial?trial.roll:1+Math.floor(Math.random()*6);fx.die=roll;fx.sides=6;r.push('出目 '+roll);if(roll===6){r.push('夢の中で優勝！');setWinner('dream',[i])}else if(roll<=3){r.push('永遠の眠り');hit(i,a.hp,true)}else r.push('よく眠れた');break}
+  case 48:{const roll=trial?trial.roll:1+Math.floor(gameRoll()*6);fx.die=roll;fx.sides=6;r.push('出目 '+roll);if(roll===6){r.push('夢の中で優勝！');setWinner('dream',[i])}else if(roll<=3){r.push('永遠の眠り');hit(i,a.hp,true)}else r.push('よく眠れた');break}
   case 49:top();break
   case 53:{
    if(!deck.length){r.push('山札なし');break}
@@ -1510,7 +1672,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 54:{
    const ids=[i,...others]
    if(!others.length){r.push('相手が全員防御中');break}
-   const mixed=trial?trial.order.map(face):shuffle(ids.map(face))
+   const mixed=trial?trial.order.map(face):shuffle(ids.map(face),gameRoll)
    ids.forEach(j=>forget(j,face(j)))
    ids.forEach((j,k)=>P[j].hand=[mixed[k]])
    r.push(ids.map(who).join('・')+' の手札を配り直した')
@@ -1558,6 +1720,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   phase='wait'
   if(!ending)endTurn()
  }
+ if(ending&&!trial&&!rebuilding&&!parked&&match)scoreMatch()
  render(true);sync(true)
 }
 
@@ -1753,7 +1916,7 @@ function decide(){
       v+=Math.max(0,threat-6)*(soon?.08:.03)
      }
     }
-    moves.push({c,t,g,value:keep+v-cost+Math.random()*.15})
+    moves.push({c,t,g,value:keep+v-cost+gameRoll()*.15})
    }
   }
  }
@@ -1764,7 +1927,8 @@ function bot(){
  if(c.id!==57||g!=null)return resolve(c,t,g)
  const counts=Array(9).fill(0)
  for(const z of all)if(!used.some(u=>u.c===z)&&!a.hand.includes(z)&&!Object.values(a.seen).includes(z)&&![a.next,a.second,a.bottom].includes(z))counts[z.n]++
- const guess=a.aside?.n||random([1,2,3,4,5,6,7,8].filter(n=>counts[n]===Math.max(...counts)))
+ const guesses=[1,2,3,4,5,6,7,8].filter(n=>counts[n]===Math.max(...counts))
+ const guess=a.aside?.n||guesses[Math.floor(gameRoll()*guesses.length)]
  resolve(c,null,guess)
 }
 function nextActor(){
@@ -1787,19 +1951,11 @@ function advance(){
  }
  else if(phase==='wait'){actor=nextActor();begin()}
  else if(phase==='ready')begin()
- if(phase==='cpu')bot()
+ if(phase==='cpu'&&!rebuilding)bot()
  if(plate){document.body.append(plate);temporary(plate,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(17px) rotate(7deg)'}],340,0)}
 }
 
 
-function pools(){
- const choices=[['毎回抽選','4つの展示から毎回ランダムに選出。'],...exhibitions]
- dialog('展示の構成',choices.map(([name,text],idx)=>'<button class="exChoice '+(idx-1===preference?'chosenPool':'')+'" onclick="pickPool('+(idx-1)+')"><strong>'+name+(idx-1===preference?'　'+lucide('check'):'')+'</strong><small>'+text+'</small></button>').join(''))
-}
-function pickPool(v){
- $('detail').close()
- if(v!==preference)change(N,v)
-}
 const catalog=[["1881年","シカゴ美術館","印象派","手前の毛糸玉の色を、帽子や遠景の木々の中にも探してみてください。","二人一組が偶数の合図。対になる《三美神》と一緒に覚える。"],["1503〜1519年頃","ルーヴル美術館","盛期ルネサンス","口元から目に視線を移すと、微笑の深さが変わって見えます。","微笑の謎を解くように、相手の隠した数字を言い当てる。"],["1665年頃","マウリッツハイス美術館","オランダ黄金時代","耳飾りの輪郭を目で追ってみると、わずかな光の筆触だけが残ります。","肩越しにこちらを見て、体は背けたまま。見ることと守ることを重ねる。"],["1889年","ニューヨーク近代美術館","ポスト印象派","空の渦と、地上から伸びる糸杉のうねりが呼応しています。","星に願いをかける一投。8が出ればその場で勝利。"],["17世紀","建仁寺","琳派","左右の神の視線をたどると、中央の金地に二人の距離が感じられます。","もう1枚の大きな数字で力が満ち、雷が落ちる。二曲一双と手札2枚を重ねる。"],["1910年頃","MUNCH（オスロ）","表現主義","橋の欄干だけがまっすぐに伸び、空も水も人物も波打っています。","不安が周囲に伝わり、無傷だった全員の平静を崩す。"],["1642年","アムステルダム国立美術館","バロック","隊長が差し出した手の影を、隣の黄色い衣装に探してみましょう。","先をうかがって備える。山札の先読みと防御が一続きになる。"],["1880年頃","メトロポリタン美術館","印象派","口元を隠すカップの白が、手袋の白へと続きます。","一服して回復。元気なら、余裕をもって次に備える。"],["1485年頃","ウフィツィ美術館","初期ルネサンス","髪や衣のなびき方をたどると、左から吹く風が見えてきます。","覆いを失って姿を現す。公開と無防備さが同時に伝わる。"],["1794年","メトロポリタン美術館（所蔵例）","浮世絵・役者絵","両手の指の開き方に、次の瞬間に飛びかかりそうな力がこもっています。","ぐっと突き出した両手とにらみで、相手1人に迫る。"],["1907〜1908年","ベルヴェデーレ宮殿","ウィーン分離派","金の中に並ぶ四角と丸。模様を追うと二人の体の境目が分かります。","二人の間で札を交わし、小さい札なら抱きとめて守る。"],["1891年","オルセー美術館","新印象派","馬場の曲線と、客席に並ぶ水平線を見比べてみましょう。","円形の馬場を走る馬のように、札も席順に一周する。"],["1434年","ロンドン・ナショナル・ギャラリー","初期ネーデルラント絵画","奥の小さな凸面鏡には、手前からは見えない二人の背中まで映っています。","一対の人物と鏡。二人が見せ合い、奇偶がペアになると成立。"],["1509〜1511年","ヴァチカン美術館","盛期ルネサンス","中央の二人に注目。一人は天を指し、もう一人は地面に手をかざします。","大勢が集う広間を一望し、全員の情報を集める。"],["1857年","オルセー美術館","写実主義","手前に散らばる数本の穂と、遠くに積み上がる収穫の山の差が際立ちます。","小さなものを拾って糧にする。低い数字から自分の回復を得る。"],["1656年","プラド美術館","バロック","画家や少女たちの視線を追うと、絵の外にいる自分も場面の一部に感じられます。","奥の鏡に高位の人物が映る。手札を見せ、高い数字が見つかると攻撃。"],["1513年","ワシントン・ナショナル・ギャラリー（所蔵例）","北方ルネサンス・銅版画","馬の筋肉と金属の硬さを、線の密度だけでどう描き分けているでしょう。","強さで押し通し、甲冑で身を守る。大きい側が有利な比較。"],["1793年頃","トレド美術館（米国・所蔵例）","浮世絵・美人画","三人の目尻や口元を見比べると、よく似た顔に小さな違いが見えてきます。","三人が奇数の目印。3のカードで、もう1枚も奇数なら恩恵。"],["1851〜1852年","テート","ラファエル前派","水に広がるドレスと水草の境目が、少しずつ溶け合っていきます。","水面に静かに漂う姿に重ねて、展示しても何も起きない。"],["1844年頃","大英博物館（所蔵例）","浮世絵・武者絵","三枚続きの幅いっぱいに骨が伸び、人間の小ささが際立ちます。","巨大な骸骨に小さな人間が立ち向かう。自分の数字が小さいときに反撃し、身を守る。"],["1866年","オルセー美術館","近代フランス絵画","床と壁の境目がないのに、足元のわずかな影で少年が立っています。","拍を一、二と数えるイメージを奇偶の二択に結びつける。"],["1542〜1544年","サンタ・マリア・デッラ・サルーテ聖堂","ヴェネツィア派","下から見上げる構図が、巨人の体をいっそう大きく見せています。","小さなダヴィデが巨人を倒す。小さい方が大きな打撃を与える。"],["1536〜1541年","システィーナ礼拝堂","後期ルネサンス","中央のキリストの腕を起点に、上昇する群像と落下する群像をたどってみましょう。","全員が一斉に裁かれる。残り信用1の緊張感を強調。"],["1897年","東京国立博物館","明治の洋画","青い湖と浴衣の間に、手元の団扇が涼しい風を感じさせます。","団扇で日差しをしのぎ、水辺で涼む。防御と小回復の組み合わせ。"],["1630〜1635年頃","プラド美術館","バロック","三人の腕が輪をつくり、見る人の目も自然に一周します。","三人が奇数の目印。《二人の姉妹》と反対の対象を狙う。"],["1563年","ウィーン美術史美術館","北方ルネサンス","アーチの脇の小さな人影を見つけると、塔の巨大さが実感できます。","高く築いたものほど危うい。高い数字を持つ全員を狙う。"],["1875年","ワシントン・ナショナル・ギャラリー","印象派","草とヴェールの傾きを見比べると、丘を吹き抜ける風が伝わります。","傘を差して身を守る。単純な防御を絵だけで覚えられる。"],["1890年代","オルセー美術館","ポスト印象派","中央の瓶を軸に、二人の帽子や肘の位置を比べてみましょう。","向かい合う二人だけが札を見せ合い、より良い札があれば交換。"],["1876〜1877年頃","オルセー美術館","印象派","舞台の斜めの線が、つま先で立つ踊り子の軽さを引き立てます。","高い数字の札を主役として舞台へ引き出す。公開から強制展示へ。"],["1533年","ロンドン・ナショナル・ギャラリー","北方ルネサンス","手前の細長い形は、横から眺めると髑髏に変わります。","富を示す品々と隠れた髑髏。余裕のある相手から信用を奪う。"],["1817年頃","ハンブルク美術館","ロマン主義","後ろ姿の旅人と同じ方向を眺めると、自分も岩の上に立つようです。","高所から先を見渡し、この先の順番を自分で決める。"],["1869年","スコットランド・ナショナル・ギャラリー","写実主義","厚く盛られた白い絵具が、砕ける波の重みまで伝えます。","波の勢いで相手の手札を場へ押し出す。"],["1896年","ミュシャ財団（所蔵例）","アール・ヌーヴォー","星座を配した円を、髪の曲線が何度も繰り返します。","星座の輪で相手の数字を占う。的中すれば自分にも恩恵が返る。"],["1876〜1877年頃","ハーバード美術館","象徴主義","暗い室内で、伸ばした指と宙に浮く光が一本の線で結ばれます。","自分が姿を見せると、相手の手札も場に現れる。"],["1882年","シカゴ美術館（所蔵例）","象徴主義・石版画","重たい黒で描かれた眼が、空へふわりと浮かんでいます。","空に浮かぶ大きな眼が目印。予想が外れても相手の札をのぞける。"],["1833〜1835年頃","大英博物館（所蔵例）","浮世絵・名所絵","整然と橋を渡る行列と、手前の人々の足取りを見比べてみましょう。","旅の出発点、日本橋。選ばれた人は今の札を山札の底に送り、新しい札で出発する。"],["1806年","パリ軍事博物館","新古典主義","玉座の円が後光のように頭を囲み、正面を向いた姿に威厳を添えます。","「1世」の1が発動条件。高い数字の札と1の組み合わせを覚えやすい。"],["1793年","ベルギー王立美術館","新古典主義","上半分の大きな暗がりが、垂れ下がる腕の静けさを際立たせます。","どちらかが倒れる一度きりの賭け。即脱落の危険を絵で伝える。"],["1635〜1637年","プラド美術館","バロック","翼で飛び続ける父ダイダロスと、羽根を失って落ちる息子の姿勢を見比べてみてください。","高く飛びすぎて落ちるイカロス。最高位に近い7と8が狙われる。"],["1590年代","クレモナ市立美術館","マニエリスム","上下を逆にして見ると、顔の一つひとつの部分が野菜に戻ります。","顔と野菜の器、上下で変わる二つの見え方を奇数と偶数に重ねる。外すと自分の素顔を見せる。"],["1872年","オルセー美術館","印象派","母の腕と赤ちゃんの腕が、薄い布を隔ててよく似た形に曲がっています。","小さな子を見守る。1・2の小さな札を残すことが回復につながる。"],["1782年以降","ロンドン・ナショナル・ギャラリー","18世紀の肖像画","帽子のつばが落とす影の中にも、頬の柔らかな光が残っています。","画家自身が鑑賞者に姿を見せる。自分だけを公開する札。"],["1800〜1807年頃","プラド美術館","スペイン近代絵画","白い服の細かなひだが、横たわる体の曲線をなぞります。","対になるもう一つの姿を想像させる。交換して受け取った方を見せる。"],["1767年頃","ウォレス・コレクション","ロココ","宙を飛ぶ靴の先まで視線を動かすと、ぶらんこの勢いが伝わります。","上がるか下がるか。振り子の往復と信用の増減が対応。"],["1423年","ウフィツィ美術館","国際ゴシック","奥の丘から手前へ、馬や人々の長い行列を追ってみましょう。","人々の祝福を受ける幼子に注目。全員の中で自分だけが最小なら信用が回復する。"],["1877年","シカゴ美術館","印象派","街灯を境に、広く開いた石畳と、すぐそばを通る二人が並びます。","手前と奥から人が行き交う。手札と山札の先頭がすれ違う。"],["1822年頃","ネルソン・アトキンス美術館","だまし絵","布の上に髪を持ち上げる腕、下に素足だけがのぞき、隠れた姿をかえって意識させます。","布に隠れた姿が伏せ札の目印。見えている手札を、正体の分からない札と交換する。"],["1872年","ベルリン旧国立美術館","象徴主義","筆を止めた画家のすぐ耳元で、死神が弦に弓を当てています。","背後で死神が待つ。展示すると即脱落する危険を示す。"],["1875〜1883年","オルセー美術館","ラファエル前派","車輪の縁に沿って、人物の姿勢が少しずつ変わっていきます。","一回の運試しで頂点にも底にも落ちる。"],["17世紀","東京国立博物館","浮世絵・肉筆画","足は前へ、顔は後ろへ。長い着物の線がひねりを強調します。","振り返って一目だけ見る。山札の一番上だけを確認。"],["1897年","ニューヨーク近代美術館","素朴派","ライオンの鼻先と眠る人の間に、わずかな静かな空間があります。","力が眠っている1。最後の得点計算でのみ9に目覚める。"],["1597年頃","ウフィツィ美術館","バロック","丸い盾の上で、髪の蛇が中心から外へ飛び出すように広がります。","見極めようとした相手が逆に石化。予想と大小比べを跳ね返す。"],["1610年","ヴァイセンシュタイン城（ポンマースフェルデン）","バロック","身をよじる女性の腕の角度から、背後の二人との緊張が伝わります。","のぞき見への抵抗。秘密に触れた側に反撃が返る。"],["1904年鋳造","メトロポリタン美術館（所蔵例）","近代彫刻","右肘が乗るのは左膝。体全体をねじって思考に集中しています。","1枚引いた後、どちらを手元に残すか考える。"],["1913年","トレチャコフ美術館","抽象絵画","まず一本の黒い線を選び、色の渦のどこで消えるか追ってみましょう。","色と形が入り混じる画面に、全員の手札を混ぜる動きを重ねる。"],["1701年","ルーヴル美術館","バロック","広がるマントの下からのぞく足と赤い踵に注目してください。","王の命令で、指名された相手は次の手番に大きい数字の札を差し出す。"],["1839年","ロンドン・ナショナル・ギャラリー","ロマン主義","淡く光る帆船を、小さく黒い蒸気船が引いていきます。","最後の航海を終えても功績が残る。展示後に終局で加点。"],["1635年頃","ルーヴル美術館","バロック","人物の横目と手の動きをたどると、誰が秘密を共有しているか見えてきます。","背後に隠した一枚。何を隠したか当てる伏せ札予想に直結。"],["1830年","ルーヴル美術館","ロマン主義","倒れた人々を底辺に、旗を頂点とする大きな三角形が見えてきます。","攻撃を耐え、旗を掲げて反撃に転じる。"],["1830年頃","米国議会図書館（所蔵例）","浮世絵・風景画","波の下の小さな富士山と、手前の波頭がよく似た形をしています。","防御をのみ込む波。クールベの波は手札を押し出す。"]]
 let galleryWorks=[],wallScroll=0
 function openMuseum(){
@@ -1830,15 +1986,14 @@ function allWorks(rank=0){
  const items=[...deckpool].filter(c=>!rank||rank===c.n).sort((a,b)=>a.n-b.n||a.id-b.id)
  dialog('全60作品',filter+items.map(c=>'<button class="entry" onclick="show('+c.id+')">'+mini(c)+'<span><b>'+c.name+'</b><small>'+c.artist+'</small>'+traits(c)+desc[c.id]+'</span></button>').join(''))
 }
-function replayButtons(){
- return btn('同じ16作品で再戦','restartGame(true)','go')+btn('新しい16作品','restartGame(false)')
-}
-function restartMenu(){
- dialog(ending?'再戦':'現在の対戦を終了して再戦しますか？','<div class="restart">'+replayButtons()+'</div>')
-}
-function restartGame(same){
- $('detail').close()
- start(N,same?style:preference,undefined,same)
+function endActions(waiting){
+ if(parked&&!net.role)return btn('開発者モード','openLab()')
+ const open=match&&!match.champions.length
+ if(open&&!net.role)return btn('次の試合へ '+lucide('arrow-right'),'nextGame()','go')
+ if(open)return match.waiting.includes(0)?btn('準備完了','readyUp()','go'):waiting(match.waiting.map(who).join('・')+' の準備待ち')
+ if(net.role==='guest')return waiting('次の対戦の開始待ち')
+ if(style===4)return btn('同じ16作品で再戦','beginMatch(all.map(c=>c.id))','go again')+(setup.style===4?btn('ドラフトからやり直す','beginMatch()','again'):btn('新しい対戦','beginMatch()','again'))
+ return setup.goal>1||setup.style===4?btn('もう一度対戦','beginMatch()','go'):btn('同じ16作品で再戦','beginMatch(all.map(c=>c.id))','go again')+btn('新しい16作品','beginMatch()','again')
 }
 function overview(){
  dialog('今回の16作品','<div class="row">'+btn('全60作品','allWorks()')+'<span class="sub">'+exhibitions[style][0]+'</span></div><div class="poolGrid">'+$('cards').innerHTML+'</div>')
@@ -1847,14 +2002,15 @@ function rules(){
  dialog('対戦ルール','<div class="gameRules"><h3>信用 ◆</h3>2人戦は3、3・4人戦は2で開始。回復は初期値まで。0で脱落。<h3>初手保護</h3>最初の自分の手番を迎えるまで、通常のダメージは合計1まで。《最後の審判》で減る信用も同じ。即脱落と即勝利は例外。<h3>防御</h3>次の自分の手番が始まるまで、全体効果を含め、他の人の能力を受けない。<h3>手札</h3>「確認」は自分だけが見る。「公開」は全員に見せる。<h3>展示</h3>自分の手番に1枚引き、2枚から1枚を選んで展示し、能力を使う。手元に残る札が「もう1枚の手札」。<h3>強制展示</h3>山札が空なら強制展示は起きない。指名された人は手札を展示し、山札から1枚引いてから展示した札の能力を使う。引いた札が「もう1枚の手札」。相手や数字は展示した本人が選ぶ。連鎖が終わったら、元の手番の次の人に進む。強制展示では自分の手番も初手保護も消費しない。<h3>使用済み</h3>展示した作品と脱落時の手札を数える。回覧・配り直し・脱落では反撃しない。<h3>決着</h3>最後の1人が勝利。《星月夜》で8、または《運命の輪》で6が出た場合は、その場で展示した人が勝利。山札が尽きたら最後の効果まで処理し、手札の数字 ＋ 残り信用 × 2 が最大の人が勝利。同点は共同優勝。伏せ札は予想時と決着時に公開。予想が当たれば即勝利。<h3>反撃</h3>手札の反撃札は条件を満たすと自動で公開。各作品につき対戦中1回。展示時は効果なし。反撃に反撃はできない。大小比べに奇偶の一致判定は含まない。確認と交換が同時でも反撃は1回。<h3>展示指定</h3>指定された人は次の通常手番で大きい数字を展示。同じ数字なら自由に選べる。<h3>得点</h3>山札切れのときだけ《眠るジプシー女》は手札で9、《戦艦テメレール号》は展示した人に＋2。'+iconSources()+'<details class="iconSources"><summary>肖像画の出典</summary><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh%2C_Self-Portrait%2C_1889%2C_NGA_106382.jpg">ゴッホ《自画像》</a></div><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Rembrandt_Self_Portrait_1659.jpg">レンブラント《自画像》</a></div><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg">デューラー《自画像》</a></div>Wikimedia Commons</details></div>')
 }
 function announce(){
- $('count').disabled=$('pool').disabled=$('restartBtn').disabled=net.role==='guest'
- $('pool').innerHTML=exhibitions[style][0]+(preference===-1?' '+lucide('chevron-down'):' 固定')
- $('pool').title=(preference===-1?'毎回抽選　':'固定　')+exhibitions[style][1]
+ const m=shownMatch()
+ $('theme').textContent=exhibitions[style][0]+(m?'　'+m.goal+'本先取・第'+m.game+'試合':'')
+ $('theme').title=exhibitions[style][1]
  $('table').dataset.style=style
  $('table').classList.toggle('shootingStar',(finish==='star'||finish==='dream'||finish==='aside'))
  const resolved=phase==='wait'||phase==='pending'
  const state=ending?'終局':forced?(actor?who(actor)+' の':mine()+'の')+'強制展示':!resolved?who(actor)+' の手番':who(actor)+(logs[0]?.forced?' の強制展示':' の行動')
  $('turn').textContent=phase==='ready'?'先手　'+who(actor):'第 '+round+' 手　'+state
+ if(parked&&!net.role)$('turn').insertAdjacentHTML('beforeend',btn('テスト','openLab()','labBadge'))
 }
 
 const seal='<svg viewBox="0 0 64 64"><use href="#seal"/></svg>'
@@ -2083,7 +2239,7 @@ function seat(a,i,e){
  let held=i&&a.hp?two?(knownCard(a.hand[0])?thumb(a.hand[0]):back):showFace?thumb(showFace):back:''
  if(i&&guarded)held=held.replace(/<\/(button|span)>$/,end=>shieldIcon+end)
  if(two)held+=(knownCard(a.hand[1])?thumb(a.hand[1]):back).replace('class="','class="drawn ')
- const player='<div class="who" data-owner="'+i+'">'+a.name+' <span class="life" aria-label="信用'+a.hp+'">'+gems(a.hp)+'</span></div>'
+ const player='<div class="who" data-owner="'+i+'">'+(shownMatch()?'<span>'+a.name+'<span class="wins">'+match.wins[i]+'本</span></span>':a.name)+' <span class="life" aria-label="信用'+a.hp+'">'+gems(a.hp)+'</span></div>'
  const active=actor===i&&!ending,aim=sel?target===i:phase!=='select'&&e?.t===i
  const selecting=picking()&&sel.mode!=='self',eligible=selecting&&targets(sel).includes(i)
  const pick=eligible&&needs(sel)
@@ -2096,7 +2252,7 @@ function actions(){
  const waiting=text=>'<span class="waiting">'+text+'</span>'
  const skipping=!P[0].hp&&!net.role?btn('終局まで進む','skip()'):''
  if(phase==='ready')return net.role&&actor?waiting('先手は '+who(actor)):btn(who(actor)+' の番へ '+lucide('arrow-right'),'advance()','go')
- if(ending)return net.role==='guest'?waiting('再戦の開始待ち'):replayButtons()
+ if(ending)return endActions(waiting)
  if(pending)return net.role&&pending.seat?waiting(who(pending.seat)+' の強制展示へ'):btn(who(pending.seat)+'の強制展示へ '+lucide('arrow-right'),'advance()','go')+skipping
  if(phase==='wait'){
   const j=nextActor()
@@ -2132,7 +2288,7 @@ function steps(e){
 }
 function board(e){
  if(!e)return '<div class="opening">'+seal+'</div>'
- const final=ending?'<h2 class="win">'+((finish==='star'||finish==='dream'||finish==='aside')?'✦ ':'')+ending+'</h2>':''
+ const final=ending?'<h2 class="win">'+((finish==='star'||finish==='dream'||finish==='aside')?'✦ ':'')+(shownMatch()?.champions.length?'マッチ優勝　'+match.champions.map(who).join('・'):shownMatch()&&winners.length>1?winners.map(who).join('・')+' に1本ずつ':ending)+'</h2>':''
  return card(e.c,true)+'<div class="result">'+final+'<div class="flow">'+who(e.i)+(e.forced?' の強制展示':'')+(e.t!=null?'<span>'+lucide('arrow-right')+'</span>'+who(e.t):e.c.mode==='all'?'<span>'+lucide('arrow-right')+'</span>全体':e.forced?'':' が展示')+btn(lucide('rotate-ccw')+' 再生','replay()','review')+'</div><p>'+traits(e.c)+desc[e.c.type]+'</p><div class="outcome">'+steps(e)+'</div>'+(e.scores?btn('最終得点','reviewTally()','scoreLink'):'')+'</div>'+reveals(e)
 }
 let running=[],fast=false,unlock=0,lifeTimers=[]
@@ -2274,7 +2430,6 @@ function queueTally(delay=0,animated=extraMotion()){
    ids.map(i=>'<div class="tRow"><strong>'+who(i)+'</strong><div class="tHand">'+back+'</div><div class="tExtra"></div><div class="tTotal"><span>0</span><small>点</small></div></div>').join('')+
    '<div class="tResult" aria-live="polite"></div>'
   box.oncancel=ev=>{ev.preventDefault();closeTally()}
-  box.onclick=ev=>{if(ev.target===box)closeTally()}
   box.showModal()
   const rows=[...box.querySelectorAll('.tRow')]
   rows.forEach((row,j)=>{
@@ -2495,7 +2650,7 @@ function render(played=false,drew=false){
  $('hand').innerHTML=h.map(c=>card(c)).join('')||'<p>'+mine()+'は脱落しました</p>'
  $('cards').innerHTML=all.map(c=>{
   const u=used.find(z=>z.c===c)
-  const status=(ending||P[0].aside===asideCard)&&c===asideCard?'伏せ札':u?(u.out?'脱落 ':e?.c===c?'直前 ':'展示 ')+who(u.by):h.includes(c)?'手札':''
+  const status=(ending||P[0].aside===asideCard)&&c===asideCard?'伏せ札':u?.excluded?'除外':u?(u.out?'脱落 ':e?.c===c?'直前 ':'展示 ')+who(u.by):h.includes(c)?'手札':''
   return '<button class="listItem '+(u?'spent':h.includes(c)?'mine':'')+(e?.c===c?' current':'')+'" onclick="show('+c.id+')">'+art(c)+'<b>'+c.n+'</b><span><span class="name">'+c.name+'</span><small>'+status+'</small><span class="ability">'+traits(c)+desc[c.type]+'</span></span></button>'
  }).join('')
  hydrate()
@@ -2721,7 +2876,7 @@ function flourish(e,el,start,impact,verdictTime,at){
 
 // ---- オンライン対戦 ----
 // 部屋を作った人のPCだけが正式な盤面を持ち、参加者には「その席が知ってよい情報」だけを送る
-const netVersion=3
+const netVersion=4
 const net={role:null,name:'',typed:'',face:0,code:'',token:'',members:[],list:[],seats:2,peer:null,conn:null,sent:false,note:'',offer:null,timer:0,beat:0}
 // 参加者の画面で、中身を知らされていない札の代わりに使う
 const hiddenCard={id:-1,n:0,type:-1,mode:'self',name:'',caption:'',signature:''}
@@ -2783,6 +2938,7 @@ function viewFor(k,played=false,drew=false){
   pending:pending&&{seat:rot(pending.seat),card:pending.card.id},forced:id(forced),
   deck:deck.length,all:all.map(id),used:used.map(u=>({c:u.c.id,by:rot(u.by),out:!!u.out})),triggered:[...triggered],
   aside:ending||me.aside===asideCard?asideCard.id:null,
+  match:match&&{goal:match.goal,game:match.game,style:match.style,wins:around(match.wins),champions:match.champions.map(rot),waiting:match.waiting.map(rot)},
   finish,winners:winners.map(rot),ending:ending&&winners.map(who).join('・')+(winners.length>1?'の共同優勝':'の勝利')+'！'}
 }
 function applyView(v){
@@ -2802,8 +2958,8 @@ function applyView(v){
   beforeDraw:{0:C(p.before)},aside:!j&&v.aside!=null?asideCard:null}))
  logs=v.history.map(e=>({...e,c:C(e.c),fx:{...e.fx,cards:e.fx.cards.map(z=>({...z,card:C(z.card)}))}}))
  finish=v.finish;winners=v.winners;ending=v.ending
- $('count').value=N
- if(fresh&&$('room').open)$('room').close()
+ match=v.match;drafting=null;document.documentElement.classList.remove('drafting')
+ if(fresh)closeMenu()
  if(!actor&&forced){sel=forced;prepareSelection(v.drew)}
  else render(v.played,v.drew)
  if(v.drew)playClip('draw',0,.65)
@@ -2881,8 +3037,8 @@ function roster(){
 }
 function shareRoom(){
  net.list=roster()
- for(const m of connected())post(m.conn,{type:'room',list:net.list,seats:net.seats})
- drawRoom()
+ for(const m of connected())post(m.conn,{type:'room',list:net.list,seats:net.seats,goal:setup.goal,style:setup.style,free:setup.free})
+ drawMenu()
 }
 function hostReceive(conn,raw){
  const msg=readMessage(raw)
@@ -2910,14 +3066,20 @@ function hostReceive(conn,raw){
    net.seats=Math.max(net.seats,connected().length+1)
   }
   shareRoom()
-  if(m.seat){post(conn,viewFor(m.seat));pace()}
+  if(m.seat&&drafting){drafting.seats[m.seat].name=m.name;syncDraft()}
+  else if(m.seat){post(conn,viewFor(m.seat));pace()}
   return
  }
  if(!m)return
  if(msg.type==='bye')return dropMember(m)
  if(!m.seat)return
- if(msg.type==='play')playFrom(m,msg)
+ if(drafting){
+  if(msg.type==='pick'&&drafting.order[drafting.picks.length]===m.seat&&canDraft(msg.c))takeDraft(msg.c)
+  else post(m.conn,draftFor(m.seat))
+ }
+ else if(msg.type==='play')playFrom(m,msg)
  else if(msg.type==='next')nextFrom(m)
+ else if(msg.type==='ready')readySeat(m.seat)
 }
 function dropMember(m,kick=false){
  const conn=m.conn
@@ -2926,10 +3088,13 @@ function dropMember(m,kick=false){
  if(kick){post(conn,{type:'bye',note:'部屋から外れました'});m.token=''}
  setTimeout(()=>conn.close(),500)
  if(net.offer?.seat===m.seat)net.offer=null
- if(m.seat&&P[m.seat])P[m.seat].name=m.name+'（CPU）'
+ if(m.seat&&drafting)drafting.seats[m.seat].name=m.name+'（CPU）'
+ else if(m.seat&&P[m.seat])P[m.seat].name=m.name+'（CPU）'
  else net.members=net.members.filter(x=>x!==m)
  shareRoom()
- if(m.seat)pace()
+ if(m.seat&&drafting)syncDraft()
+ else if(m.seat&&ending)readySeat(m.seat)
+ else if(m.seat)pace()
 }
 function guestReceive(raw){
  const msg=readMessage(raw)
@@ -2939,7 +3104,12 @@ function guestReceive(raw){
   try{applyView(msg)}catch(error){console.error('盤面を表示できませんでした',error)}
  }
  else if(msg.type==='offer')offerCards(deckpool[msg.c],msg.cards.map(id=>deckpool[id]))
- else if(msg.type==='room'){net.note='';net.list=msg.list;net.seats=msg.seats;drawRoom()}
+ else if(msg.type==='draft')receiveDraft(msg)
+ else if(msg.type==='ready'){if(match&&ending){match.waiting=msg.waiting;$('actions').innerHTML=actions()}}
+ else if(msg.type==='room'){
+  net.note='';net.list=msg.list;net.seats=msg.seats
+  net.setup={goal:msg.goal,style:msg.style,free:!!msg.free};drawMenu()
+ }
  else if(msg.type==='bye')leaveRoom(msg.note||'部屋が閉じられました')
 }
 let peerScript
@@ -2963,7 +3133,7 @@ function rememberName(){
  try{localStorage.setItem('allName',net.typed)}catch{}
 }
 async function createRoom(tries=5){
- rememberName();closeNet();net.role='opening';net.note='接続中';drawRoom()
+ rememberName();closeNet();net.role='opening';net.note='接続中';drawMenu()
  // CPUと同じ名前になったときも、見分けがつくように番号を付ける
  Object.assign(net,introduce(painters.includes(net.name)?net.name.slice(0,7)+'2':net.name,[]))
  net.code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000).padStart(3,'0')
@@ -2972,7 +3142,7 @@ async function createRoom(tries=5){
  const peer=net.peer=new Peer(peerId(net.code))
  peer.on('open',()=>{
   if(net.peer!==peer||net.role!=='opening')return
-  net.role='host';net.note='';net.seats=N
+  net.role='host';net.note='';net.seats=setup.n;clearGame()
   net.beat=setInterval(heartbeat,4000)
   shareRoom()
  })
@@ -2991,8 +3161,8 @@ async function createRoom(tries=5){
 }
 async function joinRoom(){
  const code=$('roomCode').value.normalize('NFKC').replace(/\s/g,'')
- if(!/^[0-9]{3}$/.test(code)){net.note='合言葉は数字3桁です';return drawRoom()}
- rememberName();closeNet();net.role='opening';net.note='接続中';net.code=code;drawRoom()
+ if(!/^[0-9]{3}$/.test(code)){net.note='合言葉は数字3桁です';return drawMenu()}
+ rememberName();closeNet();net.role='opening';net.note='接続中';net.code=code;drawMenu()
  try{net.token=sessionStorage.artToken||=crypto.randomUUID?.()||String(Math.random())}catch{net.token=String(Math.random())}
  try{await loadPeer()}catch(error){return failRoom(error.message)}
  if(net.role!=='opening')return
@@ -3008,7 +3178,7 @@ async function joinRoom(){
    net.role='guest';net.joining=true;net.heard=Date.now();net.list=[]
    net.beat=setInterval(heartbeat,4000)
    post(conn,{type:'hello',version:netVersion,token:net.token,name:net.name})
-   drawRoom();announce()
+   clearGame();drawMenu()
   })
   conn.on('data',raw=>{if(net.conn===conn)guestReceive(raw)})
   conn.on('close',()=>{if(net.conn===conn&&net.role==='guest')leaveRoom('接続が切れました')})
@@ -3033,42 +3203,208 @@ function closeNet(note){
  // 最後の知らせが届いてから切る
  if(peer)setTimeout(()=>peer.destroy(),400)
 }
-function failRoom(note){closeNet();net.note=note;drawRoom()}
+function failRoom(note){closeNet();net.note=note;drawMenu()}
 function leaveRoom(note=''){
- const was=net.role
  closeNet();net.note=note
  if($('decision').open)$('decision').close()
- if(was==='guest'||was==='host')start(N)
- drawRoom()
- if(note&&!$('room').open)$('room').showModal()
+ clearGame();setup.mode='online';openMenu()
 }
-function openRoom(){drawRoom();$('room').showModal()}
-function setSeats(n){net.seats=n;shareRoom()}
-function startOnline(){$('room').close();start(net.seats)}
+function startOnline(){if(leaveOk())beginMatch()}
 function removeMember(k){dropMember(net.members[k],true)}
 async function copyCode(button){
  try{await navigator.clipboard.writeText(net.code);button.innerHTML=lucide('check')+' コピー済み'}
  catch{getSelection().selectAllChildren($('roomKey'))}
 }
-function drawRoom(){
- const box=$('roomBody'),role=net.role
- $('roomBtn').classList.toggle('live',role==='host'||role==='guest')
+// ---- メニュー画面 ----
+const setup={mode:'cpu',n:2,goal:1,style:-1,free:true}
+const setupChoices={mode:['cpu','online'],n:[2,3,4],goal:[1,3,5],style:[-1,0,1,2,3,4],free:[true,false]}
+try{
+ const saved=JSON.parse(localStorage.getItem('allSetup1')||'{}')
+ for(const key in setupChoices)if(setupChoices[key].includes(saved?.[key]))setup[key]=saved[key]
+}catch{}
+function setUp(key,value){
+ setup[key]=value
+ try{localStorage.setItem('allSetup1',JSON.stringify(setup))}catch{}
+ if(net.role==='host'){if(key==='n')net.seats=value;shareRoom()}
+ else drawMenu()
+}
+const setupText=(x,n)=>n+'人戦　'+(x.goal>1?x.goal+'本先取':'1本勝負')+'　'+(x.style===-1?'毎回抽選':exhibitions[x.style]?.[0])+(x.style===4?x.free?'（自由に選ぶ）':'（3枚の候補から）':'')
+const menuWorks=shuffle(deckpool.slice()).slice(0,6)
+function openMenu(){
+ hideExhibit();if(P.length)stopMotion()
+ document.documentElement.classList.add('inMenu')
+ document.querySelector('main').inert=true
+ $('menu').innerHTML='<div class="menuBox"><div class="menuTop"><svg><use href="#seal"/></svg><h1>Art Love Letter</h1><button onclick="openSettings()">設定</button></div><div class="menuWall" aria-hidden="true">'+menuWorks.map(art).join('')+'</div><div id="menuBody"></div></div>'
+ drawMenu();hydrate();$('menu').scrollTop=0
+}
+function closeMenu(){
+ document.documentElement.classList.remove('inMenu')
+ document.querySelector('main').inert=false
+}
+function resumeGame(){
+ closeMenu()
+ if(drafting)drawDraft()
+ else render()
+}
+function openSettings(){$('avPanel').showModal()}
+// 途中の対戦を捨てることになるときだけ確認する
+function leaveOk(){
+ const over=ending&&(!match||match.champions.length)
+ const busy=drafting||P.length&&!over&&(logs.length||sel||match?.game>1)
+ return !busy||confirm('今の対戦を終了しますか？')
+}
+function clearGame(){
+ clearTimeout(net.timer);clearTimeout(draftTimer)
+ if(P.length)stopMotion()
+ P=[];logs=[];ending='';match=drafting=parked=testOrigin=null;sel=target=pending=forced=null;phase=''
+ document.documentElement.classList.remove('drafting')
+}
+function drawMenu(){
+ const box=$('menuBody')
+ if(!box)return
+ const role=net.role,inRoom=role==='host'||role==='guest',online=inRoom||role==='opening'||setup.mode==='online'
+ const off=role==='opening'?' disabled':'',key=document.activeElement?.dataset?.key
+ const name=$('roomName')?.value??net.typed,code=$('roomCode')?.value??''
+ const present=1+connected().length,n=role==='host'?net.seats:setup.n
+ const pick=(field,value,html,bad)=>'<button data-key="'+field+value+'" aria-pressed="'+((field==='n'?n:setup[field])===value)+'"'+(bad?' disabled':off)+' onclick="setUp(\''+field+'\','+(typeof value==='string'?'\''+value+'\'':value)+')">'+html+'</button>'
+ const field=(title,cls,html)=>'<div class="field"><span>'+title+'</span><div class="'+cls+'" role="group" aria-label="'+title+'">'+html+'</div></div>'
+ const styles=[['毎回抽選','4つの展示から毎回ランダムに選出。'],...exhibitions]
+ const settings='<div class="panel">'+
+  field('人数','seg',[2,3,4].map(v=>pick('n',v,v+'人',role==='host'&&v<present)).join(''))+
+  field('勝負','seg',[[1,'1本勝負'],[3,'3本先取'],[5,'5本先取']].map(([v,t])=>pick('goal',v,t)).join(''))+
+  field('対戦スタイル','styles',styles.map(([t,d],i)=>pick('style',i-1,'<strong>'+t+'</strong><small>'+d+'</small>')).join(''))+
+  (setup.style===4?field('ドラフトの選び方','seg',pick('free',true,'自由に選ぶ')+pick('free',false,'3枚の候補から')):'')+'</div>'
  const note='<p class="roomNote" role="status">'+(net.note||'')+'</p>'
- if(role!=='host'&&role!=='guest'){
-  const name=$('roomName')?.value??net.typed,code=$('roomCode')?.value??'',off=role==='opening'?' disabled':''
-  box.innerHTML='<label>名前<input id="roomName" maxlength="8" autocomplete="off"'+off+'></label>'+
-   '<button class="wide"'+off+' onclick="createRoom()">部屋を作る</button>'+
-   '<form onsubmit="event.preventDefault();joinRoom()"><label>合言葉<input id="roomCode" maxlength="3" inputmode="numeric" placeholder="123" autocomplete="off"'+off+'></label><button class="wide"'+off+'>参加する</button></form>'+note
-  $('roomName').value=name;$('roomCode').value=code
-  return
+ const playing=P.length||drafting
+ let side=playing?btn('対戦に戻る','resumeGame()','wide go'):''
+ if(!online)side+=btn(playing?'新しい対戦を始める':'対戦開始','if(leaveOk())beginMatch()','wide'+(playing?'':' go'))
+ else if(!inRoom)side+='<div class="room"><label>名前<input id="roomName" maxlength="8" autocomplete="off"'+off+'></label>'+
+  '<button class="wide"'+off+' onclick="if(leaveOk())createRoom()">部屋を作る</button>'+
+  '<form onsubmit="event.preventDefault();if(leaveOk())joinRoom()"><label>合言葉<input id="roomCode" maxlength="3" inputmode="numeric" placeholder="123" autocomplete="off"'+off+'></label><button class="wide"'+off+'>参加する</button></form>'+note+'</div>'
+ else{
+  const host=role==='host'
+  const rows=net.list.map((x,k)=>'<li><span>'+x.name+(x.away?'（CPUが代行中）':k?'':'（ホスト）')+'</span>'+(host&&k&&!x.away?btn('外す','removeMember('+(k-1)+')'):'')+'</li>')
+  for(let k=net.list.length;k<net.seats;k++)rows.push('<li class="cpu"><span>CPU</span></li>')
+  side+='<div class="room"><div class="roomKey"><span>合言葉</span><strong id="roomKey">'+net.code+'</strong>'+(host?'<button onclick="copyCode(this)">'+lucide('copy')+' コピー</button>':'')+'</div><ul>'+rows.join('')+'</ul>'+
+   (host?'<button class="wide'+(playing?'':' go')+'" '+(present<2?'disabled ':'')+'onclick="startOnline()">'+(playing?'新しい対戦を始める':'対戦を始める')+'</button>':playing?'':'<p class="roomNote">開始待ち</p>')+
+   btn(host?'部屋を閉じる':'退出する','if(leaveOk())leaveRoom()','wide')+note+'</div>'
  }
- const host=role==='host',people=net.list.length
- const rows=net.list.map((x,k)=>'<li><span>'+x.name+(x.away?'（CPUが代行中）':k?'':'（ホスト）')+'</span>'+(host&&k&&!x.away?btn('外す','removeMember('+(k-1)+')'):'')+'</li>')
- for(let k=people;k<net.seats;k++)rows.push('<li class="cpu"><span>CPU</span></li>')
- const present=1+connected().length
- box.innerHTML='<div class="roomKey"><span>合言葉</span><strong id="roomKey">'+net.code+'</strong>'+(host?'<button onclick="copyCode(this)">'+lucide('copy')+' コピー</button>':'')+'</div><ul>'+rows.join('')+'</ul>'+
-  (host?'<label>人数<select onchange="setSeats(+this.value)">'+[2,3,4].map(n=>'<option value="'+n+'"'+(n===net.seats?' selected':'')+(n<present?' disabled':'')+'>'+n+'人戦</option>').join('')+'</select></label><button class="wide go" '+(present<2?'disabled ':'')+'onclick="startOnline()">対戦を始める</button>':'<p class="roomNote">開始待ち</p>')+
-  btn(host?'部屋を閉じる':'退出する','leaveRoom()','wide')+note
+ const agreed=role==='guest'?'<div class="panel"><div class="field"><span>対戦の設定</span>'+(net.setup?setupText(net.setup,net.seats):'')+'</div></div>':settings
+ box.innerHTML=(inRoom?'':'<div class="menuMode" role="group" aria-label="対戦相手">'+pick('mode','cpu','CPU戦')+pick('mode','online','対人戦')+'</div>')+'<div class="menuCols">'+agreed+'<div class="panel">'+side+'</div></div>'
+ if($('roomName')){$('roomName').value=name;$('roomCode').value=code}
+ if(key)box.querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true})
+}
+
+// ---- ドラフト ----
+// drafting: seats=席の名前と顔 / order=選ぶ席の順番 / picks=選ばれた作品 / options=3枚の候補（自由に選ぶときはnull）
+let draftRank=0,draftSel=null
+const slotsLeft=n=>byRank[n-1].count-drafting.picks.filter(x=>deckpool[x.c].n===n).length
+function openWorks(){
+ const taken=new Set(drafting.picks.map(x=>x.c))
+ return deckpool.filter(c=>!taken.has(c.id)&&slotsLeft(c.n)>0)
+}
+function canDraft(id){
+ return drafting.picks.length<16&&openWorks().some(c=>c.id===id)&&(!drafting.options||drafting.options.includes(id))
+}
+function startDraft(n){
+ const first=Math.floor(Math.random()*n)
+ // 1周ごとに折り返す（A→B→B→A）
+ const order=Array.from({length:16},(_,k)=>{const lap=Math.floor(k/n),x=k%n;return (first+(lap%2?n-1-x:x))%n})
+ P=[];logs=[];ending=''
+ drafting={seats:seating(n),order,picks:[],free:setup.free,options:null}
+ dealOptions();showDraft();syncDraft()
+}
+function dealOptions(){
+ if(drafting.free||drafting.picks.length>15)return drafting.options=null
+ // 残り枠の多い数字ほど、候補に出やすくする
+ const bag=openWorks(),options=[]
+ while(options.length<3&&bag.length){
+  const ranks=[...new Set(bag.map(c=>c.n))],pool=ranks.flatMap(n=>Array(slotsLeft(n)).fill(n))
+  const n=random(pool),c=random(bag.filter(c=>c.n===n))
+  options.push(c.id);bag.splice(bag.indexOf(c),1)
+ }
+ drafting.options=options
+}
+// おまかせとCPUの選び方。通常戦で出やすい作品ほど選ばれやすい
+function autoDraft(){
+ const works=drafting.options?drafting.options.map(id=>deckpool[id]):openWorks()
+ const n=random(works).n,bag=works.filter(c=>c.n===n)
+ const weight=c=>[...String(c.weights)].reduce((sum,w)=>sum+Number(w),1)
+ let v=Math.random()*bag.reduce((sum,c)=>sum+weight(c),0)
+ return (bag.find(c=>(v-=weight(c))<0)||bag[0])?.id
+}
+function pickDraft(id){
+ if(!drafting||drafting.order[drafting.picks.length]!==0||!canDraft(id)||net.sent)return
+ if(net.role==='guest'){net.sent=true;post(net.conn,{type:'pick',c:id});return drawDraft()}
+ takeDraft(id)
+}
+function takeDraft(id){
+ drafting.picks.push({c:id,by:drafting.order[drafting.picks.length]})
+ dealOptions();syncDraft()
+}
+function draftFor(k){
+ const n=drafting.seats.length,rot=j=>(j-k+n)%n
+ return {type:'draft',seats:drafting.seats.map((_,x)=>drafting.seats[(x+k)%n]),order:drafting.order.map(rot),
+  picks:drafting.picks.map(x=>({c:x.c,by:rot(x.by)})),free:drafting.free,options:drafting.options}
+}
+// 選ばれるたびに全員へ送り、CPUの番なら少し待って選ぶ
+function syncDraft(){
+ clearTimeout(draftTimer)
+ drawDraft()
+ if(net.role==='host')for(const m of connected())if(m.seat)post(m.conn,draftFor(m.seat))
+ if(drafting.picks.length>15){
+  draftTimer=setTimeout(()=>{
+   match.cards=drafting.picks.map(x=>x.c);drafting=null
+   document.documentElement.classList.remove('drafting');nextGame()
+  },1800)
+ }
+ else if(!isHuman(drafting.order[drafting.picks.length]))draftTimer=setTimeout(()=>takeDraft(autoDraft()),900)
+}
+function receiveDraft(msg){
+ const first=!drafting||net.joining||msg.picks.length<drafting.picks.length
+ net.sent=net.joining=false
+ drafting={seats:msg.seats,order:msg.order,picks:msg.picks.filter(x=>deckpool[x.c]),free:!!msg.free,options:msg.options}
+ if(first){if(P.length)stopMotion();P=[];logs=[];ending='';match=null;closeMenu();showDraft()}
+ drawDraft()
+}
+function showDraft(){
+ draftRank=0;draftSel=null;$('draftFind').value=''
+ document.querySelectorAll('dialog[open]').forEach(box=>box.close())
+ document.documentElement.classList.add('drafting')
+ scrollTo(0,0)
+}
+function drawDraft(){
+ if(!drafting)return
+ const {seats,order,picks,options}=drafting,k=picks.length,mine=order[k]===0&&!net.sent
+ const face=i=>'src="'+portraits[(seats[i].face||i||1)-1]+'" title="'+seats[i].name+'"'
+ if(draftSel!==null&&!canDraft(draftSel))draftSel=null
+ if(draftRank&&slotsLeft(draftRank)<1)draftRank=0
+ $('draftTurn').textContent=k>15?'16作品がそろいました':order[k]===0?'1枚選んでください（残り'+order.slice(k).filter(i=>!i).length+'枚）':seats[order[k]].name+' が選択中'
+ $('draftOrder').innerHTML=order.map((i,x)=>'<img alt="" class="'+(x<k?'done':x===k?'now':'')+'" '+face(i)+'>').join('')
+ $('draftSlots').innerHTML=byRank.map(({count},r)=>{
+  const got=picks.filter(x=>deckpool[x.c].n===r+1)
+  return '<div class="slotGroup"><b>'+(r+1)+'</b><div>'+Array.from({length:count},(_,x)=>got[x]?'<button class="slot" onclick="show('+got[x].c+')" title="'+label(deckpool[got[x].c])+'　'+seats[got[x].by].name+'">'+art(deckpool[got[x].c])+'<small>'+seats[got[x].by].name+'</small></button>':'<div class="slot"></div>').join('')+'</div></div>'
+ }).join('')
+ $('draftBar').hidden=!!options||k>15
+ $('draftRanks').innerHTML=[0,1,2,3,4,5,6,7,8].map(n=>'<button aria-pressed="'+(draftRank===n)+'"'+(n&&slotsLeft(n)<1?' disabled':'')+' onclick="draftRank='+n+';drawDraft()">'+(n?n+'<small>残り'+slotsLeft(n)+'</small>':'全て')+'</button>').join('')
+ $('draftAuto').disabled=!mine
+ drawDraftCards()
+}
+function drawDraftCards(){
+ const {options,picks,order}=drafting,mine=order[picks.length]===0&&!net.sent
+ const q=$('draftFind').value.trim().normalize('NFKC').toLowerCase()
+ const works=options?options.map(id=>deckpool[id]):picks.length>15?[]:openWorks().filter(c=>(!draftRank||c.n===draftRank)&&
+  [c.name,c.artist,desc[c.id],catalog[c.id][2]].join(' ').normalize('NFKC').toLowerCase().includes(q)).sort((a,b)=>a.n-b.n||a.id-b.id)
+ $('draftCards').className=options?'three':''
+ $('draftCards').innerHTML=works.map(c=>'<button aria-pressed="'+(draftSel===c.id)+'" onclick="draftSel='+c.id+';markDraft(this)">'+art(c)+'<strong><i>'+c.n+'</i>'+c.caption+'</strong><small>'+c.artist+'</small><span>'+traits(c)+desc[c.id]+'</span></button>').join('')||(picks.length>15?'':'<p>該当する作品はありません</p>')
+ $('draftGo').disabled=!mine||draftSel===null
+ $('draftChosen').textContent=draftSel===null?'':label(deckpool[draftSel])
+ hydrate()
+}
+function markDraft(button){
+ for(const el of $('draftCards').children)el.setAttribute('aria-pressed',el===button)
+ $('draftChosen').textContent=label(deckpool[draftSel])
+ $('draftGo').disabled=drafting.order[drafting.picks.length]!==0||!!net.sent
 }
 // 以前の版が空欄の代わりに保存した「ホスト」「参加者」は、空欄として扱う
 try{
@@ -3077,6 +3413,222 @@ try{
 }catch{}
 window.addEventListener('pagehide',()=>closeNet())
 
+// Rebuild matches from numeric inputs. Card objects and all visible strings come from the game.
+let matchSeed=1,initialDeal,historyInputs=[],rebuilding=false,parked=null,testOrigin=null,draft=null
+function gameRoll(){
+ if(net.role)return Math.random()
+ let v=matchSeed=(matchSeed+0x6D2B79F5)>>>0
+ v=Math.imul(v^(v>>>15),v|1)
+ v^=v+Math.imul(v^(v>>>7),v|61)
+ return ((v^(v>>>14))>>>0)/4294967296
+}
+function rememberDeal(){
+ matchSeed=Math.floor(Math.random()*4294967296)
+ historyInputs=[]
+ initialDeal={v:1,n:N,lead:opener,theme:style,seed:matchSeed,custom:false,count:deck.length,
+  cards:[...P.map(p=>p.hand[0].id),asideCard.id,...deck.slice().reverse().map(c=>c.id)],
+  hp:P.map(p=>p.hp),shield:P.map(()=>false)}
+}
+function snapshot(){
+ return {...initialDeal,steps:historyInputs.slice(),drawn:!ending&&!actor&&P[0].hand.length===2,
+   selected:sel?.id??null,target:target??null}
+}
+function validateDeal(d){
+ const int=(x,max,min=0)=>Number.isInteger(x)&&x>=min&&x<=max
+ const ids=(a,n,f)=>Array.isArray(a)&&a.length===n&&a.every(f)
+ const optional=(v,max)=>v===null||int(v,max)
+ if(!d||d.v!==1||!int(d.n,4,2)||!int(d.lead,d.n-1)||!int(d.theme,4)||!int(d.seed,4294967295)
+  ||typeof d.custom!=='boolean'||!int(d.count,15-d.n,1)||(!d.custom&&d.count!==15-d.n)
+  ||!ids(d.cards,16,id=>int(id,59))||new Set(d.cards).size!==16
+  ||!ids(d.hp,d.n,h=>int(h,d.n===2?3:2,1))||!ids(d.shield,d.n,b=>typeof b==='boolean')
+  ||!Array.isArray(d.steps)||d.steps.length>15||!d.steps.every(s=>Array.isArray(s)&&s.length===5&&int(s[0],59)&&optional(s[1],d.n-1)&&optional(s[2],8)&&optional(s[3],1)&&int(s[4],4294967295))
+  ||typeof d.drawn!=='boolean'||!optional(d.selected,59)||!optional(d.target,d.n-1))throw Error('invalid')
+}
+function rebuild(d){
+ validateDeal(d)
+ N=d.n;limit=N===2?3:2;style=d.theme
+ const ordered=d.cards.map(id=>deckpool[id])
+ all=ordered.slice().sort((a,b)=>a.n-b.n||a.id-b.id)
+ P=d.hp.map((hp,i)=>({name:painters[i],face:i||net.face,hand:[ordered[i]],moved:d.custom,shield:d.shield[i],hp,seen:{},next:null}))
+ asideCard=ordered[N];deck=ordered.slice(N+1,N+1+d.count).reverse()
+ used=ordered.slice(N+1+d.count).map(c=>({c,excluded:true}))
+ triggered.clear();logs=[];ending='';round=0;finish=null;winners=[]
+ drawShown=false;actor=opener=turnOwner=d.lead;sel=target=pending=forced=null
+ initialDeal={v:1,n:N,lead:opener,theme:style,seed:d.seed,custom:d.custom,count:d.count,cards:d.cards.slice(),hp:d.hp.slice(),shield:d.shield.slice()}
+ matchSeed=d.seed;historyInputs=[];phase='ready'
+ if(!actor)begin()
+ for(const [id,t,g,pick,seed] of d.steps){
+  if(ending)throw Error('ended')
+  if(['wait','pending','ready'].includes(phase))advance()
+  const c=deckpool[id],before=logs.length
+  if(!P[actor].hand.includes(c)||(!actor&&pick===null&&((id===30&&deck.length>=2)||(id===53&&deck.length))))throw Error('hand')
+  if((id===57||c.mode==='number'&&t!=null)&&!(g>=1&&g<=8))throw Error('guess')
+  if(c.mode==='parity'&&t!=null&&g!==0&&g!==1)throw Error('parity')
+  matchSeed=seed
+  resolve(c,t,g,pick)
+  if(logs.length!==before+1)throw Error('move')
+ }
+ if(d.drawn&&!ending&&['wait','pending','ready'].includes(phase))advance()
+ if(phase==='cpu'||(d.drawn&&(!P[0].hp||actor||P[0].hand.length!==2)))throw Error('turn')
+ if(d.selected!==null){
+  if(!d.drawn||!P[0].hand.some(c=>c.id===d.selected)||forced&&forced.id!==d.selected)throw Error('selection')
+  sel=deckpool[d.selected];target=d.target
+  if(target!==null&&!targets(sel).includes(target))throw Error('target')
+  stage()
+ }
+}
+function runLab(d,back=false){
+ if(net.role)return false
+ const previous=snapshot()
+ const saved={N,limit,style,P,all,asideCard,deck,used,logs,ending,round,finish,winners,actor,opener,turnOwner,sel,target,pending,forced,phase,initialDeal,matchSeed,historyInputs,drawShown,fast}
+ const spent=[...triggered]
+ try{
+  rebuilding=fast=true
+  rebuild(d)
+ }catch(err){
+  ;({N,limit,style,P,all,asideCard,deck,used,logs,ending,round,finish,winners,actor,opener,turnOwner,sel,target,pending,forced,phase,initialDeal,matchSeed,historyInputs,drawShown,fast}=saved)
+  triggered.clear();spent.forEach(id=>triggered.add(id))
+  $('labMsg').textContent='盤面コードを復元できません。内容を確認してください。'
+  return false
+ }finally{rebuilding=false;fast=saved.fast}
+ if(back){parked=testOrigin=null}
+ else{if(!parked)parked=previous;testOrigin=snapshot()}
+ document.querySelectorAll('dialog[open]').forEach(box=>box.close())
+ lastPick=null;focusBack=null
+ closeMenu()
+ render()
+ return true
+}
+function makeDeal(hands,aside,draws,lead=0,count=15-hands.length){
+ const n=hands.length,head=[...hands,aside,...draws]
+ return {v:1,n,lead,theme:2,seed:53145,custom:true,count,cards:[...head,...deckpool.map(c=>c.id).filter(id=>!head.includes(id))].slice(0,16),
+  hp:hands.map(()=>n===2?3:2),shield:hands.map(()=>false),steps:[],drawn:lead===0,selected:null,target:null}
+}
+const labCases=[
+ ['交換と防御','《接吻》を使用 → ゴッホの番へ',()=>{
+  const d=makeDeal([49,9],19,[46,10,1],1)
+  d.custom=false;d.steps=[[46,null,null,null,d.seed]];d.drawn=true;return d
+ }],
+ ['強制展示の連鎖','《大きな波》→《出現》→《舞台の踊り子》',()=>makeDeal([31,33],2,[28,26,9,10])],
+ ['反撃で脱落','《モナ・リザ》で数字を予想 →《メドゥーサ》の反撃',()=>{
+  const d=makeDeal([1,51],6,[49]);d.hp[0]=2;return d
+ }],
+ ['最終得点の特殊加算','《戦艦テメレール号》を展示 →《眠るジプシー女》が1から9へ',()=>makeDeal([50,49,42,40],1,[56],0,1)],
+ ['相手全員が防御中','《モナ・リザ》を展示 → 対象なしで次の手番へ',()=>{
+  const d=makeDeal([1,9,18,39],50,[26,20]);d.shield=[false,true,true,true];return d
+ }],
+ ['CPUの即勝利','「ゴッホの番へ」→ 伏せ札を的中して終局',()=>{
+  const d=makeDeal([49,9],19,[46,10,57],1)
+  d.custom=false;d.steps=[[46,null,null,null,d.seed],[10,1,null,null,d.seed]];return d
+ }]
+]
+function labTab(i){
+ for(const [k,id] of ['labCases','labEditor','labTransfer'].entries()){
+  $(id).hidden=k!==i
+  $('labTabs').children[k].setAttribute('aria-pressed',k===i)
+ }
+ if(i===1&&!draft)editLab()
+ $('labMsg').textContent=''
+}
+// 開発者モードは手元で開いたときだけ使える。公開ページでは開かない
+const labAllowed=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)
+function openLab(){
+ if(!labAllowed||net.role||drafting||$('lab').open)return
+ if(!P.length){match=null;start(2)}
+ $('labReturn').hidden=!parked
+ $('labCases').innerHTML=labCases.map(([title,hint],j)=>'<button onclick="runLab(labCases['+j+'][2]())"><b>T0'+(j+1)+'</b><strong>'+title+'</strong><small>'+hint+'</small></button>').join('')
+ draft=null;labTab(0);$('labCode').value=''
+ $('lab').showModal()
+}
+function editLab(){
+ const hands=P.map(p=>p.hand[0]?.id)
+ const ids=all.map(c=>c.id)
+ const order=[...P[0].hand.slice(1),...deck.slice().reverse()].map(c=>c.id)
+ const free=ids.filter(id=>!hands.includes(id)&&id!==asideCard.id&&!order.includes(id))
+ for(let i=0;i<N;i++)if(hands[i]==null)hands[i]=free.shift()
+ const lead=ending?0:pending?.seat??(phase==='wait'?nextActor():actor)
+ draft=makeDeal(hands,asideCard.id,[...order,...free],lead,Math.max(1,order.length))
+ draft.hp=P.map(p=>p.hp||limit);draft.shield=P.map(p=>!!p.shield)
+ draft.theme=style
+ drawEditor()
+}
+function resizeLab(n){
+ const h=draft.cards.slice(0,draft.n),aside=draft.cards[draft.n],pile=draft.cards.slice(draft.n+1)
+ while(h.length<n)h.push(pile.pop())
+ while(h.length>n)pile.push(h.pop())
+ draft.cards=[...h,aside,...pile]
+ draft.count=Math.min(15-n,draft.count+Math.max(0,draft.n-n))
+ draft.n=n;draft.lead=Math.min(n-1,draft.lead)
+ draft.hp=Array.from({length:n},(_,i)=>Math.min(draft.hp[i]??3,n===2?3:2))
+ draft.shield=draft.hp.map((_,i)=>!!draft.shield[i]);drawEditor()
+}
+function swapSlot(i,id){
+ const j=draft.cards.indexOf(id)
+ if(j!==-1)draft.cards[j]=draft.cards[i]
+ draft.cards[i]=id
+ drawEditor()
+}
+function drawEditor(){
+ const d=draft,n=d.n
+ const opts=(values,sel,name=x=>x)=>values.map(x=>'<option value="'+x+'"'+(x===sel?' selected':'')+'>'+name(x)+'</option>').join('')
+ const range=len=>Array.from({length:len},(_,i)=>i+1)
+ const available=deckpool.slice().sort((a,b)=>a.n-b.n||a.id-b.id).map(c=>c.id)
+ const slot=i=>'<select aria-label="作品 '+(i+1)+'" onchange="swapSlot('+i+',+this.value)">'+opts(available,d.cards[i],id=>label(deckpool[id])+(d.cards.includes(id)&&id!==d.cards[i]?' ↔':''))+'</select>'
+ $('labN').value=n
+ $('labLead').innerHTML=opts(d.hp.map((_,i)=>i),d.lead,i=>painters[i])
+ $('labCount').innerHTML=opts(range(15-n),d.count,x=>x+'枚')
+ $('labSeats').innerHTML=d.hp.map((h,i)=>'<div class="labSeat"><b>'+painters[i]+'</b>'+slot(i)+'<label>信用 <select onchange="draft.hp['+i+']=+this.value">'+opts(range(n===2?3:2),h)+'</select></label><label><input type="checkbox" onchange="draft.shield['+i+']=this.checked" '+(i===d.lead?'disabled':d.shield[i]?'checked':'')+'>防御</label></div>').join('')
+ $('labStock').innerHTML=d.cards.slice(n).map((id,k)=>'<label class="'+(k>d.count?'rest':'')+'">'+(k===0?'伏せ札':k>d.count?'除外':k===1?'次の札':k+'枚目')+slot(n+k)+'</label>').join('')
+}
+function labData(){return net.role?'':JSON.stringify(snapshot())}
+async function copyLab(){
+ const el=$('labCode');el.value=labData();el.focus();el.select()
+ try{
+  if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(el.value)
+  else if(!document.execCommand('copy'))throw Error()
+  $('labMsg').textContent='盤面をコピーしました'
+ }catch{el.focus();el.select();$('labMsg').textContent='選択したコードを手動でコピーしてください'}
+}
+function exportLab(){
+ const url=URL.createObjectURL(new Blob([labData()],{type:'application/json'}))
+ const link=document.createElement('a');link.href=url;link.download='art-loveletter-turn-'+round+'.json'
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+async function readLab(el){
+ const f=el.files[0];el.value='';if(!f)return
+ try{if(f.size>16000)throw Error();$('labCode').value=await f.text();$('labMsg').textContent=f.name}
+ catch{$('labMsg').textContent='盤面ファイルを読み込めません'}
+}
+function importLab(){
+ try{runLab(JSON.parse($('labCode').value))}
+ catch{$('labMsg').textContent='盤面コードを確認してください'}
+}
+document.addEventListener('keydown',ev=>{
+ if(ev.code==='KeyD'&&ev.altKey&&ev.shiftKey&&!ev.repeat){ev.preventDefault();openLab()}
+})
+let labTaps=0,lastLabTap=0
+document.querySelector('.brand').addEventListener('click',()=>{
+ const now=Date.now()
+ labTaps=now-lastLabTap<800?labTaps+1:1;lastLabTap=now
+ if(labTaps===5){labTaps=0;openLab()}
+})
+
 syncAV()
-start(2)
+// ウィンドウの外側をクリックしたら閉じる。文字の選択などで外まで動かしただけのときは閉じない
+// 札を選ぶウィンドウ（decision）は、選ばないと対戦が進まないので対象外
+for(const box of document.querySelectorAll('dialog:not(#decision)')){
+ let pressed=false
+ const outside=ev=>{
+  const r=box.getBoundingClientRect()
+  return ev.target===box&&(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)
+ }
+ box.addEventListener('pointerdown',ev=>pressed=outside(ev))
+ box.addEventListener('click',ev=>{
+  if(!pressed||!outside(ev))return
+  pressed=false
+  if(box.id==='tally')closeTally()
+  else box.close()
+ })
+}
+openMenu()
 </script></html>
