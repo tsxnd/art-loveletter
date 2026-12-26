@@ -1144,7 +1144,7 @@ let turnOwner,pending,forced
 // 人の番では、引く動きを番の始めに見せ終えている（CPUは出すときにまとめて見せる）
 let drawShown=false
 let N,P,deck,all,asideCard,used,logs,actor,round,phase,sel,target,limit,ending,style,winners,finish,opener
-const who=i=>P[i].name,mine=()=>net.role?who(0)+' ':'あなた',label=c=>c.n+'《'+c.name+'》',alive=()=>P.filter(x=>x.hp>0)
+const who=i=>P[i].name,mine=()=>net.role?who(0)+' ':'あなた',label=c=>c.n+'《'+c.name+'》',brief=c=>c.n+'《'+c.caption+'》',alive=()=>P.filter(x=>x.hp>0)
 const needs=c=>!['all','self'].includes(c.mode)
 const targets=(c=null)=>{
  const rivals=P.map((x,i)=>i).filter(i=>i!==actor&&P[i].hp&&!P[i].shield)
@@ -1295,18 +1295,18 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
  const x=face(i),n=x.n,m=y?.n
  const fx={cards:[],guard:false,lifeAt:{},outAt:{}}
  if(constrained)r.push('展示指定：'+c.n)
- if(forced)r.push(privately({[i]:who(i)+'は '+label(x)+' を引いた'},'1枚補充'))
+ if(forced)r.push(privately({[i]:'補充 '+brief(x)}))
  function reveal(j){
   const shown=face(j)
   P[j].exposed=shown
   P.forEach(p=>p.seen[j]=shown)
   fx.cards.push({owner:j,card:shown,public:true,at:r.length})
  }
- const line=who(i)+' が '+label(c)+(forced?' を強制展示':' を展示')+(b?' → '+who(t):c.mode==='all'?' → 全体':'')
+ const line=who(i)+' が '+label(c)+' を展示'+(forced?'（強制）':'')+(b?' → '+who(t):c.mode==='all'?' → 全体':'')
  const both=()=>{
   const ok=c.id===12?n%2===m%2:c.id===16?n>m:n<m
   fx.compare=[ok,!ok&&c.id!==12&&n!==m]
-  reveal(i);reveal(t);r.push('双方の手札を公開',who(i)+' '+n+' 対 '+who(t)+' '+m)}
+  reveal(i);reveal(t);r.push(who(i)+' '+n+' 対 '+who(t)+' '+m)}
  const openSelf=()=>{reveal(i);r.push(who(i)+'の手札は '+n)}
  const openOther=()=>{reveal(t);r.push(who(t)+'の手札は '+m)}
  const heal=(amount=1)=>{
@@ -1320,13 +1320,14 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   if(!lost)return
   fx.lifeAt[j]=r.length
   p.hp-=lost
-  r.push(who(j)+' ◆−'+lost)
+  let out=''
   if(p.hp===0){
    fx.outAt[j]=r.length
    let held=face(j);forget(j,held);p.hand=[]
    used.push({c:held,by:j,out:true})
-   r.push(who(j)+'が脱落（'+label(held)+'）')
+   out='で脱落（'+brief(held)+'）'
   }
+  r.push(who(j)+' ◆−'+lost+out)
  }
  const group=test=>{
   const victims=others.filter(j=>test(face(j).n,P[j].hp))
@@ -1336,25 +1337,25 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
  const peek=j=>{
   a.seen[j]=face(j)
   fx.cards.push({owner:j,card:face(j),public:false,to:[i],at:r.length})
-  r.push(privately({[i]:who(j)+'は '+label(face(j))},who(j)+'の手札を確認'))
+  r.push(privately({[i]:who(j)+'は '+brief(face(j))},who(j)+'の手札を確認'))
  }
  const top=()=>{
   a.next=deck.at(-1)||null
   if(a.next)fx.cards.push({owner:null,card:a.next,public:false,to:[i],at:r.length})
   if(!a.next)r.push('山札なし')
-  else r.push(privately({[i]:'山札の一番上は '+label(a.next)},'山札の一番上を確認'))
+  else r.push(privately({[i]:'山札の一番上は '+brief(a.next)},'山札の一番上を確認'))
  }
  const trade=()=>{
   fx.traded=true;fx.tradeAt=r.length
   forget(i,x);forget(t,y);a.hand=[y];b.hand=[x];a.seen[t]=x;b.seen[i]=y
-  r.push(privately({[i]:who(i)+'は '+label(y)+' を受け取った',[t]:who(t)+'は '+label(x)+' を受け取った'},'手札を交換'))
+  r.push(privately({[i]:brief(y)+' を受け取った',[t]:brief(x)+' を受け取った'},'手札を交換'))
  }
  const forceExhibit=()=>{
   if(!deck.length){r.push('山札がないため強制展示なし');return}
   if(c.id!==28)reveal(t)
   fx.cards.at(-1).nextUp=true
   pending={seat:t,card:y}
-  r.push(who(t)+' が '+label(y)+' を強制展示')
+  r.push(who(t)+'に '+brief(y)+' を展示させる')
  }
  const predicted=()=>{
   const parity=c.mode==='parity',ok=parity?g===m%2:g===m
@@ -1363,10 +1364,10 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   return ok
  }
  const coin=()=>{const heads=trial?trial.roll===1:Math.random()<.5;fx.coin=heads?'表':'裏';r.push(heads?'表':'裏');return heads}
- const miss=()=>r.push('条件を満たさず効果なし')
+ const miss=()=>r.push('効果なし')
  // Resolve only primary effects here. A reaction cannot itself set off another one.
  const holder=id=>P.findIndex((p,j)=>j!==i&&p.hp&&face(j)?.id===id&&!triggered.has(id))
- function counter(j,msg){
+ function counter(j,msg=''){
   const card=face(j)
   triggered.add(card.id)
   const shown=fx.cards.find(z=>z.card===card)
@@ -1374,7 +1375,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
    P[j].exposed=card;P.forEach(p=>p.seen[j]=card)
   }else reveal(j)
   Object.assign(fx.cards.find(z=>z.card===card),{reaction:true,reactAt:r.length})
-  r.push('反撃・'+who(j)+'《'+card.name+'》 '+msg)
+  r.push('反撃・'+who(j)+'《'+card.caption+'》'+msg)
  }
  const k2=holder(52)
  const seenByEffect=k2>=0&&others.includes(k2)&&(
@@ -1384,7 +1385,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
  if(needs(c)&&!b)r.push(c.mode==='any'?'山札なし':'相手が全員防御中')
  else if(y?.id===51&&readyCounter(y)&&interrupts(c)){
   if(g!==null)r.push((c.mode==='parity'?['偶数','奇数'][g]:g)+' と予想')
-  counter(t,g===null?'大小比べを無効化':'予想を無効化');hit(i,2)
+  counter(t,' 無効化');hit(i,2)
  }
  else switch(c.id){
   case 0:group(k=>k%2===0);break
@@ -1414,7 +1415,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
     P[next].hand=[old[k]];P[j].seen[next]=old[k]
    })
    r.push([...circle,i].map(who).join(' → '))
-   r.push(privately(Object.fromEntries(circle.map(j=>[j,who(j)+'は '+label(face(j))+' を受け取った']))))
+   r.push(privately(Object.fromEntries(circle.map(j=>[j,brief(face(j))+' を受け取った']))))
    break
   }
   case 12:both();if(n%2===m%2)hit(t,2);else miss();break
@@ -1444,12 +1445,16 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 27:{
    a.seen[t]=y;b.seen[i]=x
    fx.cards.push({owner:t,card:y,public:false,to:[i],at:r.length,beforeTrade:true},{owner:i,card:x,public:false,to:[t],at:r.length,beforeTrade:true})
-   const shown='手札を見せ合った（'+who(i)+' '+n+(m>n?' ＜ ':m===n?' ＝ ':' ＞ ')+who(t)+' '+m+'）'
+   const shown=who(i)+' '+n+(m>n?' ＜ ':m===n?' ＝ ':' ＞ ')+who(t)+' '+m
    r.push(privately({[i]:shown,[t]:shown},who(i)+'と'+who(t)+'が手札を見せ合った'))
    if(m>n)trade();else r.push('交換なし')
    break
   }
-  case 28:openOther();if(m>=5)forceExhibit();break
+  case 28:
+   // 強制展示になるときは、その文で札が分かるので公開の文は省く
+   if(m>=5&&deck.length)reveal(t);else openOther()
+   if(m>=5)forceExhibit()
+   break
   case 29:if(b.hp>a.hp){hit(t);heal()}else miss();break
   case 30:{
    if(!deck.length){r.push('山札なし');break}
@@ -1460,7 +1465,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
     a.second=deck.at(-2)
    }
    a.next=deck.at(-1)
-   r.push(privately({[i]:'上から '+[a.next,a.second].filter(Boolean).map(label).join(' → ')},'山札の上から'+Math.min(2,deck.length)+'枚を確認'))
+   r.push(privately({[i]:'上から '+[a.next,a.second].filter(Boolean).map(brief).join(' → ')},'山札の上から'+Math.min(2,deck.length)+'枚を確認'))
    break
   }
   case 31:forceExhibit();break
@@ -1475,7 +1480,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
    deck.unshift(held)
    draw(t)
    fx.replaced=35
-   r.push(who(t)+'の手札を山札の底に戻した',privately({[t]:who(t)+'は '+label(face(t))+' を引いた'},who(t)+'が1枚引いた'))
+   r.push(who(t)+'の手札を山札の底に戻した',privately({[t]:brief(face(t))+' を引いた'},who(t)+'が1枚引いた'))
    break
   }
   case 36:if(n===1)hit(t,2);else miss();break
@@ -1487,9 +1492,9 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 42:trade();reveal(i);break
   case 43:if(coin())heal();else hit(i);break
   case 44:openSelf();fx.cards.pop();others.forEach(reveal);if(others.length)r.push(others.map(j=>who(j)+' '+face(j).n).join('、'));if(others.length&&others.every(j=>n<face(j).n))heal();else r.push("回復なし");break
-  case 45:if(!deck.length){r.push('山札なし');break}forget(i,x);a.hand=[];draw(i);P.forEach(p=>{p.second=p.next;p.next=null});deck.push(x);a.next=x;fx.replaced=45;r.push(privately({[i]:'山札から '+label(face(i))+' を受け取った'},'山札の一番上と交換'));break
-  case 46:forget(i,x);a.hand=[asideCard];asideCard=x;P.forEach(p=>p.aside=null);a.aside=x;fx.replaced=46;r.push(privately({[i]:'伏せ札から '+label(face(i))+' を受け取った'},'伏せ札と交換'));fx.cards.push({owner:i,card:face(i),public:false,to:[i]});break
-  case 47:r.push('展示により即脱落');hit(i,a.hp,true);break
+  case 45:if(!deck.length){r.push('山札なし');break}forget(i,x);a.hand=[];draw(i);P.forEach(p=>{p.second=p.next;p.next=null});deck.push(x);a.next=x;fx.replaced=45;r.push(privately({[i]:'山札から '+brief(face(i))+' を受け取った'},'山札の一番上と交換'));break
+  case 46:forget(i,x);a.hand=[asideCard];asideCard=x;P.forEach(p=>p.aside=null);a.aside=x;fx.replaced=46;r.push(privately({[i]:'伏せ札から '+brief(face(i))+' を受け取った'},'伏せ札と交換'));fx.cards.push({owner:i,card:face(i),public:false,to:[i]});break
+  case 47:hit(i,a.hp,true);break
   case 48:{const roll=trial?trial.roll:1+Math.floor(Math.random()*6);fx.die=roll;fx.sides=6;r.push('出目 '+roll);if(roll===6){r.push('夢の中で優勝！');setWinner('dream',[i])}else if(roll<=3){r.push('永遠の眠り');hit(i,a.hp,true)}else r.push('よく眠れた');break}
   case 49:top();break
   case 53:{
@@ -1499,7 +1504,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
    const returned=a.hand.splice(1-keep,1)[0]
    forget(i,returned);deck.unshift(returned);a.bottom=returned
    if(keep)fx.replaced=53
-   r.push(privately({[i]:label(returned)+' を山札の底へ戻した'},'1枚引き、1枚を山札の底へ戻した'))
+   r.push(privately({[i]:brief(returned)+' を山札の底へ戻した'},'1枚引き、1枚を山札の底へ戻した'))
    break
   }
   case 54:{
@@ -1509,7 +1514,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
    ids.forEach(j=>forget(j,face(j)))
    ids.forEach((j,k)=>P[j].hand=[mixed[k]])
    r.push(ids.map(who).join('・')+' の手札を配り直した')
-   r.push(privately(Object.fromEntries(ids.map(j=>[j,who(j)+'の手札は '+label(face(j))]))))
+   r.push(privately(Object.fromEntries(ids.map(j=>[j,who(j)+'の手札は '+brief(face(j))]))))
    break
   }
   case 55:
@@ -1520,7 +1525,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
    fx.guess={value:String(g),ok}
    P.forEach(p=>p.aside=asideCard)
    fx.cards.push({owner:null,aside:true,card:asideCard,public:true,at:r.length})
-   r.push(g+' と予想 → 伏せ札は '+label(asideCard))
+   r.push(g+' と予想 → 伏せ札は '+brief(asideCard))
    if(ok){r.push('的中・即勝利');setWinner('aside',[i])}
    else{r.push('外れ');hit(i)}
    break
@@ -1532,15 +1537,15 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   if(fx.guard&&k4>=0){
    a.shield=false;fx.guard=false
    r[fx.guardAt]=who(i)+' の防御'
-   counter(k4,'防御を無効化')
+   counter(k4,' 防御を無効化')
   }
   const exchanged=k2>=0&&fx.traded&&face(i)?.id===52
   if(exchanged||seenByEffect){
    const j=P.findIndex(p=>p.hand[0]?.id===52)
-   if(j>=0){counter(j,exchanged?'手札交換に反撃':'手札確認・公開に反撃');hit(i)}
+   if(j>=0){counter(j);hit(i)}
   }
   if(a.hp&&k3>=0&&P[k3].hp&&P[k3].hp<hp[k3]&&strike.has(c.id)){
-   counter(k3,'攻撃への反撃');hit(i)
+   counter(k3);hit(i)
   }
  }
  const entry={hp,t,line,steps:r,c,i,forced:!!forced,drawShown,round,fx,delta:P.map((p,j)=>p.hp-hp[j])}
