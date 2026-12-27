@@ -1647,6 +1647,8 @@ function beginMatch(cards=null){
  if(match.style===4&&!cards)startDraft(n)
  else nextGame()
 }
+// ボタンに直接 all と書くと、ブラウザの document.all が優先されて動かないため、関数に分ける
+function rematch(){beginMatch(all.map(c=>c.id))}
 function nextGame(){
  const n=match.wins.length
  match.game++;match.waiting=[];net.offer=null
@@ -2411,8 +2413,8 @@ function endActions(waiting){
  if(open&&!net.role)return btn('次の試合へ '+lucide('arrow-right'),'nextGame()','go')
  if(open)return match.waiting.includes(0)?btn('準備完了','readyUp()','go'):waiting(match.waiting.map(who).join('・')+' の準備待ち')
  if(net.role==='guest')return waiting('次の対戦の開始待ち')
- if(style===4)return btn('同じ16作品で再戦','beginMatch(all.map(c=>c.id))','go again')+(setup.style===4?btn('ドラフトからやり直す','beginMatch()','again'):btn('新しい対戦','beginMatch()','again'))
- return setup.goal>1||setup.style===4?btn('もう一度対戦','beginMatch()','go'):btn('同じ16作品で再戦','beginMatch(all.map(c=>c.id))','go again')+btn('新しい16作品','beginMatch()','again')
+ if(style===4)return btn('同じ16作品で再戦','rematch()','go again')+(setup.style===4?btn('ドラフトからやり直す','beginMatch()','again'):btn('新しい対戦','beginMatch()','again'))
+ return setup.goal>1||setup.style===4?btn('もう一度対戦','beginMatch()','go'):btn('同じ16作品で再戦','rematch()','go again')+btn('新しい16作品','beginMatch()','again')
 }
 // 動かせる作品一覧。置いた場所と大きさだけをブラウザに覚えておく
 const pane=$('worksPane')
