@@ -343,9 +343,15 @@ footer{font-size:11px}.result .win{font-size:16px}.tableInfo{letter-spacing:0}
 }
 .art .linen{position:absolute;inset:0;container-type:size;pointer-events:none}
 .linen:before{content:"";position:absolute;inset:6%;border:1px solid #92704066;outline:1px solid #fff5d34d;outline-offset:2px}
-.art .linen img{
+.art .linen :is(img,.nioCrop){
  margin:auto;width:min(100%,calc(100cqh * var(--ratio)));height:auto;max-height:100%;
  box-shadow:0 0 0 1px #735021,0 0 0 2px #ebcc83,0 1px 5px 2px #41250655
+}
+/* 阿形は全身図版を残し、カードでは上半身を同じ比率で切り取る。 */
+.art .linen .nioCrop{position:absolute;inset:0;overflow:hidden;aspect-ratio:246/184;z-index:1}
+.art[data-art="16"] .linen .nioCrop img{
+ inset:-39% auto auto -20.5%;margin:0;width:131%;height:auto;max-height:none;max-width:none;
+ box-shadow:none;filter:sepia(.25)
 }
 @container (min-width:150px){
  .linen:before,.linen:after{
@@ -561,7 +567,6 @@ body.dark .toDark,body:not(.dark) .toLight{display:none!important}
 .cueLayer{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(ellipse,#031719c9,#04151560);pointer-events:none;perspective:420px}
 .cuePiece{--size:clamp(35px,calc(var(--w)*.32),64px);position:relative;width:var(--size);height:var(--size);transform-style:preserve-3d}
 .cuePiece i{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--size)*.62)/1 Georgia,serif;font-style:normal;backface-visibility:hidden;color:#163732;background:linear-gradient(140deg,#fffeed,#e3c28a);box-shadow:inset 0 0 0 1px #987743,inset 0 0 0 3px #fff4ce;border-radius:12%}
-.cuePiece.coin i{border-radius:50%;color:#623808;background:radial-gradient(ellipse at 38% 28%,#ffefb5,#ecb443 68%,#98632e);box-shadow:inset 0 0 0 2px #ffdd85,inset 0 0 0 4px #ac702e,0 0 15px #fac47866;font:700 calc(var(--size)*.48)/1 var(--serif)}
 .cuePiece.octa i{height:86.603%;top:auto;bottom:50%;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0;transform-origin:50% 100%;color:#ffe7a7;background:linear-gradient(135deg,#328889,#103635 80%);box-shadow:none;font-size:calc(var(--size)*.41);padding-top:25%}
 .octa i:before{content:'';position:absolute;inset:0;background:#f8ce7c;clip-path:polygon(50% 0,100% 100%,0 100%,50% 0,50% 6%,5% 97%,95% 97%,50% 6%)}
 .cueStamp{font:bold clamp(14px,1.2vw,20px)/1.2 var(--serif);text-align:center;background:#103732ed;color:#ffdf94;border:1px solid currentColor;outline:1px solid #ffdf94aa;outline-offset:3px;padding:7px;border-radius:3px;min-width:50%}
@@ -726,6 +731,8 @@ body.noMotion .review{display:none}
 #pickCards .art{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.35;border-radius:3px;overflow:hidden}
 #pickCards small{line-height:1.5;text-align:left}
 #pickCards b{margin-top:auto}
+#pickCards .bridgeTop,#pickCards .bridgeSeats{display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:0}
+#pickCards .bridgeSeats button{align-items:center;overflow-wrap:anywhere}
 .hands .face.restricted{opacity:.55;cursor:help}
 .fxcard.counterShow{outline:2px solid #e1bb75}
 .outcome .counterStep{color:#ffe0a1;font-weight:700}
@@ -906,7 +913,7 @@ html.inMenu #menu{display:flex;flex-direction:column}
 .menuPiece .art[data-art]:has(img){background:none}
 .menuPiece .linen{inset:17px;overflow:visible}
 .menuPiece .linen:before,.menuPiece .linen:after{display:none}
-.menuPiece .art .linen img{box-shadow:0 0 0 1px #35240e,0 0 0 3px #e2be75,0 0 0 5px #815120,0 0 0 8px #452711,0 0 0 9px #f3d48e,0 0 0 12px #b48140,0 0 0 13px #f4d99c,0 0 0 15px #583511,0 10px 16px 13px #060e0c55}
+.menuPiece .art .linen :is(img,.nioCrop){box-shadow:0 0 0 1px #35240e,0 0 0 3px #e2be75,0 0 0 5px #815120,0 0 0 8px #452711,0 0 0 9px #f3d48e,0 0 0 12px #b48140,0 0 0 13px #f4d99c,0 0 0 15px #583511,0 10px 16px 13px #060e0c55}
 #menuFeature{display:grid;grid-template-columns:minmax(0,1fr)}
 .menuSlide{grid-area:1/1;opacity:0;pointer-events:none;transition:opacity .65s ease-in}
 .menuSlide[aria-hidden=false]{opacity:1;transition:opacity .85s ease-out .28s}
@@ -1102,15 +1109,17 @@ life-mark i:after{inset:20%;background:linear-gradient(125deg,#fffada 15%,#ffd66
   box-shadow:inset 0 0 0 1px #fff0b8,inset 0 0 0 3px #84511b,inset 0 0 0 4px #efcd88,0 2px 5px #0007
  }
  .work .art{width:100%;height:100%;min-height:0}
- .work .wMeta{display:grid;justify-items:center;gap:3px;min-width:0}
- .work small{padding:0;background:none;height:auto;justify-content:center}
+ .work,.work.latest{container-type:size}
+ .work .wMeta{display:grid;align-self:stretch;grid-template-rows:44% minmax(0,1fr);min-width:0}
+ .work small{position:relative;padding:0;background:none;height:100%;justify-content:center}
  .work small i{
-  display:grid;place-items:center;width:clamp(18px,13cqw,24px);aspect-ratio:1;
-  font:bold clamp(14px,10cqw,18px)/1 Georgia;color:#ffebae;border-radius:50%;
+  display:grid;place-items:center;width:min(16cqw,38cqh,24px);aspect-ratio:1;
+  font:bold min(12cqw,29cqh,18px)/1 "Times New Roman",serif;letter-spacing:0;color:#ffebae;border-radius:50%;
   border:1px solid #ffe09c;background:radial-gradient(ellipse at top,#904d34,#411509);
   box-shadow:0 0 0 1px #74431e,0 1px 3px #220c0580
  }
- .work .wText{width:100%;min-width:0;border-top:1px solid #ae8347;padding-top:2px}
+ .work small i b{text-box:trim-both cap alphabetic}
+ .work .wText{display:grid;align-items:center;width:100%;min-width:0;border-top:1px solid #ae8347;padding-top:2px}
  .work .wName{display:block;font:600 clamp(12px,8cqw,14px)/1.15 var(--serif);text-wrap:balance;overflow-wrap:anywhere}
  .work .wState{display:block;position:absolute;left:5px;top:5px;font:600 11px/1.4 system-ui;color:#ffedbf;background:#402816eb;border-radius:2px;padding:0 3px}
  .work.mine:after,.work.mine:before{content:"";position:absolute;pointer-events:none}
@@ -1119,24 +1128,20 @@ life-mark i:after{inset:20%;background:linear-gradient(125deg,#fffada 15%,#ffd66
   clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%)}
  .work.mine:before{z-index:1;top:5px;right:calc(3px + clamp(5px,4cqw,7.5px));width:6px;height:6px;
   background:#ffdf98;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
- /* 出た作品は札だけを白黒にし、出した人の顔と宝石は色を残して上に重ねる */
- .work.spent:not(.latest){border-color:#545454;isolation:isolate}
- .work.spent:not(.latest):after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:grayscale(1) brightness(.67);backdrop-filter:grayscale(1) brightness(.67)}
- .work.spent.latest{outline:2px solid #ffe09c;outline-offset:0;background:linear-gradient(115deg,#ffe4a1,#f4bf64)}
+ .work.spent{background:linear-gradient(135deg,#392f26,#241f1c);color:#e6dacf}
+ .work.spent .wText{border-color:#796858}
+ .work.spent small i{background:#383534;color:#d6d0c9;border-color:#928779;box-shadow:0 0 0 1px #181311}
+ .work.spent.latest{outline:2px solid #ffe09c;outline-offset:0}
+ .work.spent.latest .wText{border-color:#dbac56}
  .work .wName.rewrap br{display:none}
- .work.tight .wMeta{gap:1px}
- .work.tight .wName{line-height:1.08;padding-right:0}.work.tight.mine .wName{padding-right:11px;letter-spacing:-.055em}
- .work.tight small{position:absolute;top:4px;left:4px}
- .work.tight small i{width:16px;font-size:13px}
- .work.tight .wState{left:22px;font-size:10px}
- .work.tight.mine{grid-template-columns:30% minmax(0,1fr);gap:2px}
- .work.tight .wText{padding-top:0;border:0}
+ .work.tight .wName{line-height:1.05;letter-spacing:-.04em}
+ .work.tight .wText{padding-top:0}
  .work.compact .wName{display:none}
  .work.compact .wText{border:0;padding:0}
 }
 .work .art{border:0;box-shadow:none}
 .work .linen:before,.work .linen:after{display:none}
-.work .linen img{box-shadow:none}
+.work .linen :is(img,.nioCrop){box-shadow:none}
 html.tallying .work:not(.spent) .wState{visibility:hidden}
 @media(max-width:960px){.work .wMeta{display:contents}}
 @media(min-width:961px) and (max-width:1200px){
@@ -1191,9 +1196,10 @@ html.tallying .work:not(.spent) .wState{visibility:hidden}
 .exhibit .portrait{position:static;border:2px solid #e0bd80;box-shadow:0 0 0 1px #3b210f,0 0 0 2px #ac804c,0 2px 5px #000a}
 .exhibit i{color:#ffe2ac}
 @media(min-width:961px){
- .work .bust{left:5px;right:auto;bottom:5px}
- .work .portrait{width:clamp(21px,20cqw,34px)}
- .work .bust:after{width:16px;height:16px;right:-5px;bottom:-3px}
+ .work .bust{right:3px;bottom:auto;top:50%;translate:0 -50%}
+ .work .portrait{width:min(15cqw,35cqh,26px);border-width:1px}
+ .work .bust:after{width:min(7cqw,10px);height:auto;aspect-ratio:1;right:-3px;bottom:-1px;border-width:1px}
+
 }
 @media(min-width:961px) and (max-width:1340px){
  #players:has(#seat3) .bust{grid-area:1/1}
@@ -1203,6 +1209,74 @@ html.tallying .work:not(.spent) .wState{visibility:hidden}
 /* Reserve the lift and corner trim even before selection. */
 .topline{margin-bottom:24px}
 @media(max-width:650px){.topline{margin-bottom:17px}}
+
+/* 右の手札と下の作品一覧。標準の「下に表示」とは独立。 */
+.listItem .bust{display:none}
+@media(min-width:961px){
+ html.compactBoard #gallery{display:none}
+ html.compactBoard main>header{height:44px}
+ html.compactBoard .layout{gap:6px}
+ html.compactBoard .table{--hand-w:clamp(182px,19vw,220px);grid-template-columns:minmax(0,1fr) calc(2 * var(--hand-w) + 52px);grid-template-rows:auto auto minmax(0,1fr);column-gap:12px;padding:6px 14px 5px}
+ html.compactBoard .table>.tableInfo{grid-area:1/1!important;height:30px;min-height:0;margin:0}
+ html.compactBoard .table>#players{grid-area:2/1!important;overflow:visible;min-width:0}
+ html.compactBoard .table>.center{grid-area:3/1!important;align-self:center;padding-block:4px}
+ html.compactBoard .table>.lower{grid-area:1/2/4/3!important;margin:0;padding:2px 0 4px}
+ html.compactBoard .topline{min-height:82px;height:auto;margin:0 0 21px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:2px}
+ html.compactBoard .topline #self{position:static;flex:none;align-self:flex-start}
+ html.compactBoard .topline #self .person{height:42px;padding-block:2px}
+ html.compactBoard .topline .controls{flex:none;width:100%;max-width:none;min-height:38px;height:auto;max-height:none;justify-content:center;gap:5px;margin:0;overflow:visible}
+ html.compactBoard .topline .controls button{padding:7px 9px;white-space:nowrap}
+ html.compactBoard .hands{height:clamp(224px,31svh,282px);min-height:0}
+ html.compactBoard .layout>aside .row{padding:1px 10px;margin:0;min-height:0}
+ html.compactBoard .layout>aside h2{font-size:15px;margin:0}
+
+ html.compactBoard .layout>aside{display:flex}
+ .compactBoard #stage{gap:10px}
+ .compactBoard .table{--stage-h:clamp(168px,23svh,214px)}
+ .compactBoard .hands{grid-auto-columns:var(--hand-w)}
+ .compactBoard #played{--w:clamp(102px,14svh,135px)}
+ .compactBoard #played .art{height:clamp(76px,11svh,110px)}
+ .compactBoard #played .caption{min-height:0;padding-block:2px}
+ .compactBoard #played .caption small{display:none}
+ .compactBoard .fxrow{gap:4px}
+ .compactBoard #stage:has(.fxrow) .fxcard{--w:clamp(82px,8vw,112px)}
+ .compactBoard #stage:has(.trio) .fxcard{--w:clamp(68px,calc(12vw - 48px),104px)}
+ .compactBoard #stage:has(.fxrow) .result{flex:1;max-width:420px}
+ .compactBoard #players .seat{gap:5px}
+ .compactBoard #players .seat .portrait{max-width:47px}
+ .compactBoard #players .seat>.back,.compactBoard #players .seat>.mini{width:min(58px,7.8svh)}
+ html.compactBoard .topline .controls .pickNum{padding:5px;min-width:25px}
+ .compactBoard .layout>aside .row button{padding:3px 8px;font-size:13px}
+ .compactBoard #cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 7px 6px}
+ .compactBoard #cards .listItem{grid-template-columns:38px minmax(0,1fr);gap:7px;padding:4px 6px;align-items:center;align-content:center;font-size:14px;line-height:1.28}
+ .compactBoard #cards .art{width:38px;height:50px}
+ .compactBoard #cards .listItem>b{display:none}
+ .compactBoard #cards .name:before{content:attr(data-rank);margin-right:5px;font:bold 16px/1 "Times New Roman",serif;color:var(--warm)}
+ .compactBoard #cards .ability{font-size:14px;line-height:1.3;margin-top:2px}
+ .compactBoard #cards .traits{display:inline;margin:0}
+ .compactBoard #cards .traits svg{display:none}
+ .compactBoard #cards .scope{font-size:12px;margin-right:4px;padding:0 3px}
+ .compactBoard #cards .spent{filter:none}
+ .compactBoard #cards .spent .name:before{color:inherit}
+ .compactBoard #cards .spent .art:before,.compactBoard #cards .spent .art:after{content:none}
+ .compactBoard #cards small .by{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .compactBoard #cards .bust{display:inline-block;vertical-align:middle;margin:0 5px 1px 3px}
+ .compactBoard #cards .portrait{width:21px;height:21px;border-radius:50%;object-fit:cover;border:1px solid #b48c4d}
+ .compactBoard #cards .bust:after{width:9px;height:9px;right:-3px;bottom:-1px;border-width:1px}
+}
+@media(min-width:961px) and (max-width:1200px){
+ .compactBoard #cards .listItem{grid-template-columns:32px minmax(0,1fr);gap:5px;padding-inline:4px}
+ .compactBoard #cards .art{width:32px;height:44px}
+ .compactBoard #players{gap:4px}
+ .compactBoard #stage:has(.fxrow){gap:6px}
+ .compactBoard #stage:has(.fxrow) #played{--w:88px}
+ .compactBoard #stage:has(.fxrow) .caption strong{font-size:11px}
+ .compactBoard #stage:has(.fxrow) .owner{font-size:11px;line-height:1.3}
+ .compactBoard #stage:has(.fxrow) .result{width:auto}
+ html.compactBoard .topline .controls:has(.pickNum){font-size:12px;gap:3px}
+ html.compactBoard .topline .controls .pickNum{min-width:23px;padding-inline:3px}
+ .compactBoard #stage:has(.trio) .result{font-size:13px;padding:3px}
+}
 </style>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><symbol id="engraving" viewBox="0 0 90 120" preserveAspectRatio="none">
 <g fill="none" stroke="currentColor" stroke-width=".85">
@@ -1245,6 +1319,7 @@ html.tallying .work:not(.spent) .wState{visibility:hidden}
 <footer><button class="footBtn" onclick="rules()">対戦ルール</button>　初手前の通常ダメージは計1まで　｜　山札切れは手札 ＋ <life-mark><i role="img" aria-label="信用"></i></life-mark> × 2 ＋ 加点</footer></main>
 <dialog id="avPanel" aria-labelledby="avTitle">
 <div class="row"><h2 id="avTitle">設定</h2><button onclick="$('avPanel').close()">閉じる</button></div>
+<label>レイアウト<select id="boardLayout" onchange="setBoardLayout(this.value)"><option value="auto">自動</option><option value="standard">標準</option><option value="compact">コンパクト</option></select></label>
 <label>配色<button onclick="theme()"><span class="toLight">ライトにする</span><span class="toDark">ダークにする</span></button></label>
 <label>効果音<input id="avSound" type="checkbox" onchange="setAV('sound',this.checked)"></label>
 <label>音量<input type="range" id="avVol" min="0" max="100" step="5" oninput="setAV('volume',+this.value)" onchange="audition()"><output id="avLevel" for="avVol"></output></label>
@@ -1281,23 +1356,23 @@ html.tallying .work:not(.spent) .wState{visibility:hidden}
 
 
 const data=[
- ["二人の姉妹（テラスにて）","ルノワール","Renoir_-_The_Two_Sisters,_On_the_Terrace.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Renoir_-_The_Two_Sisters%2C_On_the_Terrace.jpg/500px-Renoir_-_The_Two_Sisters%2C_On_the_Terrace.jpg","二人の姉妹（テラスにて）","ルノワール","https://commons.wikimedia.org/wiki/File:Renoir_-_The_Two_Sisters%2C_On_the_Terrace.jpg"],
+ ["ムーラン・ド・ラ・ギャレットの舞踏会","ルノワール","Pierre-Auguste_Renoir,_Le_Moulin_de_la_Galette.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg/960px-Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg","ムーラン・ド・ラ・ギャレットの舞踏会","ルノワール","https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg"],
  ["モナ・リザ","レオナルド・ダ・ヴィンチ","Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg","モナ・リザ","ダ・ヴィンチ","https://commons.wikimedia.org/wiki/File:Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"],
  ["真珠の耳飾りの少女","フェルメール","Meisje met de parel.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/500px-Meisje_met_de_parel.jpg","真珠の耳飾りの少女","フェルメール","https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg"],
  ["星月夜","ゴッホ","Van Gogh - Starry Night - Google Art Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/500px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg","星月夜","ゴッホ","https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"],
  ["風神雷神図屏風","俵屋宗達","Fujinraijin-tawaraya.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Fujinraijin-tawaraya.jpg/500px-Fujinraijin-tawaraya.jpg","風神雷神図屏風","俵屋宗達","https://commons.wikimedia.org/wiki/File:Fujinraijin-tawaraya.jpg"],
  ["叫び","ムンク","Edvard Munch - The Scream - Google Art Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg/500px-Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg","叫び","ムンク","https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg"],
  ["夜警","レンブラント","The Night Watch - HD.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Night_Watch_-_HD.jpg/500px-The_Night_Watch_-_HD.jpg","夜警","レンブラント","https://commons.wikimedia.org/wiki/File:The_Night_Watch_-_HD.jpg"],
- ["お茶の時間","メアリー・カサット","The_Cup_of_Tea_MET_DT88.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/The_Cup_of_Tea_MET_DT88.jpg/500px-The_Cup_of_Tea_MET_DT88.jpg","お茶の時間","メアリー・カサット","https://commons.wikimedia.org/wiki/File:The_Cup_of_Tea_MET_DT88.jpg"],
+ ["燕子花図屏風","尾形光琳","KORIN-Irises-R.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/KORIN-Irises-R.jpg/960px-KORIN-Irises-R.jpg","燕子花図屏風","尾形光琳","https://commons.wikimedia.org/wiki/File:KORIN-Irises-R.jpg"],
  ["ヴィーナスの誕生","ボッティチェリ","Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/500px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg","ヴィーナスの誕生","ボッティチェリ","https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"],
  ["三代目大谷鬼次の奴江戸兵衛","東洲斎写楽","三代目大谷鬼次の奴江戸兵衛-Kabuki_Actor_Ōtani_Oniji_III_as_Yakko_Edobei_in_the_Play_The_Colored_Reins_of_a_Loving_Wife_(Koi_nyōbō_somewake_tazuna)_MET_DP130228.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/%E4%B8%89%E4%BB%A3%E7%9B%AE%E5%A4%A7%E8%B0%B7%E9%AC%BC%E6%AC%A1%E3%81%AE%E5%A5%B4%E6%B1%9F%E6%88%B8%E5%85%B5%E8%A1%9B-Kabuki_Actor_%C5%8Ctani_Oniji_III_as_Yakko_Edobei_in_the_Play_The_Colored_Reins_of_a_Loving_Wife_%28Koi_ny%C5%8Db%C5%8D_somewake_tazuna%29_MET_DP130228.jpg/500px-%E4%B8%89%E4%BB%A3%E7%9B%AE%E5%A4%A7%E8%B0%B7%E9%AC%BC%E6%AC%A1%E3%81%AE%E5%A5%B4%E6%B1%9F%E6%88%B8%E5%85%B5%E8%A1%9B-Kabuki_Actor_%C5%8Ctani_Oniji_III_as_Yakko_Edobei_in_the_Play_The_Colored_Reins_of_a_Loving_Wife_%28Koi_ny%C5%8Db%C5%8D_somewake_tazuna%29_MET_DP130228.jpg","三代目大谷鬼次の奴江戸兵衛","東洲斎写楽","https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BB%A3%E7%9B%AE%E5%A4%A7%E8%B0%B7%E9%AC%BC%E6%AC%A1%E3%81%AE%E5%A5%B4%E6%B1%9F%E6%88%B8%E5%85%B5%E8%A1%9B-Kabuki_Actor_%C5%8Ctani_Oniji_III_as_Yakko_Edobei_in_the_Play_The_Colored_Reins_of_a_Loving_Wife_(Koi_ny%C5%8Db%C5%8D_somewake_tazuna)_MET_DP130228.jpg"],
  ["接吻","クリムト","The Kiss - Gustav Klimt - Google Cultural Institute.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/500px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg","接吻","クリムト","https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"],
- ["サーカス","スーラ","Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg/500px-Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg","サーカス","スーラ","https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg"],
+ ["グランド・ジャット島の日曜日の午後","スーラ","Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg/960px-Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg","グランド・ジャット島の日曜日の午後","スーラ","https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg"],
  ["アルノルフィーニ夫妻像","ヤン・ファン・エイク","Van Eyck - Arnolfini Portrait.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/500px-Van_Eyck_-_Arnolfini_Portrait.jpg","アルノルフィーニ夫妻像","ヤン・ファン・エイク","https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg"],
  ["アテナイの学堂","ラファエロ","The School of Athens by Raffaello Sanzio da Urbino.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg/500px-The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg","アテナイの学堂","ラファエロ","https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg"],
  ["落穂拾い","ミレー","Jean-François Millet - Gleaners - Google Art Project 2.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg/500px-Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg","落穂拾い","ミレー","https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg"],
  ["ラス・メニーナス","ベラスケス","Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/500px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg","ラス・メニーナス","ベラスケス","https://commons.wikimedia.org/wiki/File:Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg"],
- ["騎士と死と悪魔","デューラー","Albrecht_Dürer_-_Knight,_Death_and_the_Devil.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Albrecht_D%C3%BCrer_-_Knight%2C_Death_and_the_Devil.jpg/500px-Albrecht_D%C3%BCrer_-_Knight%2C_Death_and_the_Devil.jpg","騎士と死と悪魔","デューラー","https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Knight%2C_Death_and_the_Devil.jpg"],
+ ["金剛力士立像（阿形）","運慶・快慶ら","EB1911_Japan_-_Vajra_Malla.jpg","https://upload.wikimedia.org/wikipedia/commons/e/ec/EB1911_Japan_-_Vajra_Malla.jpg","金剛力士立像（阿形）","運慶・快慶ら","https://commons.wikimedia.org/wiki/File:EB1911_Japan_-_Vajra_Malla.jpg"],
  ["寛政三美人","喜多川歌麿","Kitagawa_Utamaro_-_Toji_san_bijin_(Three_Beauties_of_the_Present_Day)From_Bijin-ga_(Pictures_of_Beautiful_Women),_published_by_Tsutaya_Juzaburo_-_Google_Art_Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Kitagawa_Utamaro_-_Toji_san_bijin_%28Three_Beauties_of_the_Present_Day%29From_Bijin-ga_%28Pictures_of_Beautiful_Women%29%2C_published_by_Tsutaya_Juzaburo_-_Google_Art_Project.jpg/500px-Kitagawa_Utamaro_-_Toji_san_bijin_%28Three_Beauties_of_the_Present_Day%29From_Bijin-ga_%28Pictures_of_Beautiful_Women%29%2C_published_by_Tsutaya_Juzaburo_-_Google_Art_Project.jpg","寛政三美人","喜多川歌麿","https://commons.wikimedia.org/wiki/File:Kitagawa_Utamaro_-_Toji_san_bijin_(Three_Beauties_of_the_Present_Day)From_Bijin-ga_(Pictures_of_Beautiful_Women)%2C_published_by_Tsutaya_Juzaburo_-_Google_Art_Project.jpg"],
  ["オフィーリア","ミレイ","John Everett Millais - Ophelia - Google Art Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/500px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg","オフィーリア","ミレイ","https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg"],
  ["相馬の古内裏","歌川国芳","Takiyasha_the_Witch_and_the_Skeleton_Spectre,_by_Utagawa_Kuniyoshi.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Takiyasha_the_Witch_and_the_Skeleton_Spectre%2C_by_Utagawa_Kuniyoshi.jpg/500px-Takiyasha_the_Witch_and_the_Skeleton_Spectre%2C_by_Utagawa_Kuniyoshi.jpg","相馬の古内裏","歌川国芳","https://commons.wikimedia.org/wiki/File:Takiyasha_the_Witch_and_the_Skeleton_Spectre%2C_by_Utagawa_Kuniyoshi.jpg"],
@@ -1313,32 +1388,32 @@ const data=[
  ["大使たち","ホルバイン（子）","Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/500px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg","大使たち","ホルバイン（子）","https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg"],
  ["霧の海の旅人","フリードリヒ","Caspar David Friedrich - Wanderer above the sea of fog.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/500px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg","霧の海の旅人","フリードリヒ","https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"],
  ["大きな波","クールベ","Gustave Courbet - The Wave - Google Art Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg/500px-Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg","大きな波","クールベ","https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg"],
- ["黄道十二宮","ミュシャ","Alphonse_Mucha_-_Zodiac.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Alphonse_Mucha_-_Zodiac.jpg/500px-Alphonse_Mucha_-_Zodiac.jpg","黄道十二宮","ミュシャ","https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Zodiac.jpg"],
+ ["赤・青・黄のコンポジション","モンドリアン","Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/960px-Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg","赤・青・黄のコンポジション","モンドリアン","https://commons.wikimedia.org/wiki/File:Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg"],
  ["出現","ギュスターヴ・モロー","Gustave_Moreau_-_l'Apparition.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gustave_Moreau_-_l%27Apparition.jpg/500px-Gustave_Moreau_-_l%27Apparition.jpg","出現","ギュスターヴ・モロー","https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_l'Apparition.jpg"],
  ["眼は奇妙な気球のように無限に向かう","ルドン","Redon_-_The_Eye,_Like_a_Strange_Balloon_Moves_Towards_Infinity,_plate_one_from_To_Edgar_Poe,_1920.1570.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Redon_-_The_Eye%2C_Like_a_Strange_Balloon_Moves_Towards_Infinity%2C_plate_one_from_To_Edgar_Poe%2C_1920.1570.jpg/500px-Redon_-_The_Eye%2C_Like_a_Strange_Balloon_Moves_Towards_Infinity%2C_plate_one_from_To_Edgar_Poe%2C_1920.1570.jpg","眼は奇妙な気球のように…","ルドン","https://commons.wikimedia.org/wiki/File:Redon_-_The_Eye%2C_Like_a_Strange_Balloon_Moves_Towards_Infinity%2C_plate_one_from_To_Edgar_Poe%2C_1920.1570.jpg"],
  ["東海道五十三次 日本橋（朝之景）","歌川広重","Hiroshige-53-Stations-Hoeido-01-Nihonbashi-BM-01.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Hiroshige-53-Stations-Hoeido-01-Nihonbashi-BM-01.jpg/500px-Hiroshige-53-Stations-Hoeido-01-Nihonbashi-BM-01.jpg","日本橋 朝之景","歌川広重","https://commons.wikimedia.org/wiki/File:Hiroshige-53-Stations-Hoeido-01-Nihonbashi-BM-01.jpg"],
- ["皇帝の玉座のナポレオン1世","アングル","Jean_Auguste_Dominique_Ingres_-_Napoleon_I_on_the_Imperial_Throne_-_WGA11834.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Jean_Auguste_Dominique_Ingres_-_Napoleon_I_on_the_Imperial_Throne_-_WGA11834.jpg/500px-Jean_Auguste_Dominique_Ingres_-_Napoleon_I_on_the_Imperial_Throne_-_WGA11834.jpg","玉座のナポレオン1世","アングル","https://commons.wikimedia.org/wiki/File:Jean_Auguste_Dominique_Ingres_-_Napoleon_I_on_the_Imperial_Throne_-_WGA11834.jpg"],
+ ["グランド・オダリスク","アングル","Ingres_-_La_grande_odalisque_-_Louvre.jpg","https://upload.wikimedia.org/wikipedia/commons/f/f2/Ingres_-_La_grande_odalisque_-_Louvre.jpg","グランド・オダリスク","アングル","https://commons.wikimedia.org/wiki/File:Ingres_-_La_grande_odalisque_-_Louvre.jpg"],
  ["マラーの死","ダヴィッド","Death of Marat by David.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Death_of_Marat_by_David.jpg/500px-Death_of_Marat_by_David.jpg","マラーの死","ダヴィッド","https://commons.wikimedia.org/wiki/File:Death_of_Marat_by_David.jpg"],
- ["イカロスの墜落","ホウィ","Gowy-icaro-prado.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Gowy-icaro-prado.jpg/500px-Gowy-icaro-prado.jpg","イカロスの墜落","ホウィ","https://commons.wikimedia.org/wiki/File:Gowy-icaro-prado.jpg"],
- ["庭師","アルチンボルド","Arcimboldo,_Giuseppe_-_Vegetables_in_a_Bowl_or_The_Gardener_-_1590s.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Arcimboldo%2C_Giuseppe_-_Vegetables_in_a_Bowl_or_The_Gardener_-_1590s.jpg/500px-Arcimboldo%2C_Giuseppe_-_Vegetables_in_a_Bowl_or_The_Gardener_-_1590s.jpg","庭師","アルチンボルド","https://commons.wikimedia.org/wiki/File:Arcimboldo%2C_Giuseppe_-_Vegetables_in_a_Bowl_or_The_Gardener_-_1590s.jpg"],
+ ["鳥獣人物戯画（相撲）","作者不詳","Chouju_sumou.jpg","https://upload.wikimedia.org/wikipedia/commons/2/25/Chouju_sumou.jpg","鳥獣人物戯画（相撲）","作者不詳","https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg"],
+ ["夏","アルチンボルド","Arcimboldo,_Summer_(1573).jpg","https://upload.wikimedia.org/wikipedia/commons/8/8d/Arcimboldo%2C_Summer_(1573).jpg","夏","アルチンボルド","https://commons.wikimedia.org/wiki/File:Arcimboldo%2C_Summer_(1573).jpg"],
  ["ゆりかご","ベルト・モリゾ","Berthe_Morisot_-_Le_berceau.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Berthe_Morisot_-_Le_berceau.jpg/500px-Berthe_Morisot_-_Le_berceau.jpg","ゆりかご","ベルト・モリゾ","https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Le_berceau.jpg"],
- ["麦わら帽子の自画像","ヴィジェ＝ルブラン","Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vigée-Lebrun_(2).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun_%282%29.jpg/500px-Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun_%282%29.jpg","麦わら帽子の自画像","ヴィジェ＝ルブラン","https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun_(2).jpg"],
+ ["麗子微笑","岸田劉生","Reiko_Smiling_by_Kishida_Ryusei_(Tokyo_National_Museum).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Reiko_Smiling_by_Kishida_Ryusei_(Tokyo_National_Museum).jpg/960px-Reiko_Smiling_by_Kishida_Ryusei_(Tokyo_National_Museum).jpg","麗子微笑","岸田劉生","https://commons.wikimedia.org/wiki/File:Reiko_Smiling_by_Kishida_Ryusei_(Tokyo_National_Museum).jpg"],
  ["着衣のマハ","ゴヤ","Goya Maja ubrana2.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Goya_Maja_ubrana2.jpg/500px-Goya_Maja_ubrana2.jpg","着衣のマハ","ゴヤ","https://commons.wikimedia.org/wiki/File:Goya_Maja_ubrana2.jpg"],
  ["ぶらんこ","フラゴナール","Fragonard, The Swing.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Fragonard%2C_The_Swing.jpg/500px-Fragonard%2C_The_Swing.jpg","ぶらんこ","フラゴナール","https://commons.wikimedia.org/wiki/File:Fragonard%2C_The_Swing.jpg"],
- ["東方三博士の礼拝","ジェンティーレ・ダ・ファブリアーノ","Gentile_da_fabriano,_adorazione_dei_magi,_1423,_01.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Gentile_da_fabriano%2C_adorazione_dei_magi%2C_1423%2C_01.jpg/500px-Gentile_da_fabriano%2C_adorazione_dei_magi%2C_1423%2C_01.jpg","東方三博士の礼拝","ジェンティーレ","https://commons.wikimedia.org/wiki/File:Gentile_da_fabriano%2C_adorazione_dei_magi%2C_1423%2C_01.jpg"],
- ["パリの通り、雨","カイユボット","Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg/500px-Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg","パリの通り、雨","カイユボット","https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg"],
- ["海から上がるヴィーナス、欺瞞","ラファエル・ピール","Raphaelle Peale – Venus Rising From the Sea – A Deception – Google Art Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Raphaelle_Peale_%E2%80%93_Venus_Rising_From_the_Sea_%E2%80%93_A_Deception_%E2%80%93_Google_Art_Project.jpg/500px-Raphaelle_Peale_%E2%80%93_Venus_Rising_From_the_Sea_%E2%80%93_A_Deception_%E2%80%93_Google_Art_Project.jpg","海から上がるヴィーナス","ピール","https://commons.wikimedia.org/wiki/File:Raphaelle_Peale_%E2%80%93_Venus_Rising_From_the_Sea_%E2%80%93_A_Deception_%E2%80%93_Google_Art_Project.jpg"],
- ["死神の弾くヴァイオリンを聴く自画像","ベックリン","Arnold Boecklin-fiedelnder Tod.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Arnold_Boecklin-fiedelnder_Tod.jpg/500px-Arnold_Boecklin-fiedelnder_Tod.jpg","死神と自画像","ベックリン","https://commons.wikimedia.org/wiki/File:Arnold_Boecklin-fiedelnder_Tod.jpg"],
- ["運命の輪","バーン＝ジョーンズ","Edward_Burne-Jones_-_The_Wheel_of_Fortune.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Edward_Burne-Jones_-_The_Wheel_of_Fortune.jpg/500px-Edward_Burne-Jones_-_The_Wheel_of_Fortune.jpg","運命の輪","バーン＝ジョーンズ","https://commons.wikimedia.org/wiki/File:Edward_Burne-Jones_-_The_Wheel_of_Fortune.jpg"],
+ ["快楽の園","ヒエロニムス・ボス","The_Garden_of_earthly_delights.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_Garden_of_earthly_delights.jpg/960px-The_Garden_of_earthly_delights.jpg","快楽の園","ヒエロニムス・ボス","https://commons.wikimedia.org/wiki/File:The_Garden_of_earthly_delights.jpg"],
+ ["秋冬山水図（冬景）","雪舟","SesshuShuutouTou.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/SesshuShuutouTou.jpg/960px-SesshuShuutouTou.jpg","秋冬山水図（冬景）","雪舟","https://commons.wikimedia.org/wiki/File:SesshuShuutouTou.jpg"],
+ ["説教のあとの幻影","ゴーギャン","La_vision_après_le_sermon_(Paul_Gauguin).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/La_vision_apr%C3%A8s_le_sermon_(Paul_Gauguin).jpg/960px-La_vision_apr%C3%A8s_le_sermon_(Paul_Gauguin).jpg","説教のあとの幻影","ゴーギャン","https://commons.wikimedia.org/wiki/File:La_vision_apr%C3%A8s_le_sermon_(Paul_Gauguin).jpg"],
+ ["ヴァニタス","フィリップ・ド・シャンパーニュ","Philippe_de_Champaigne_Still-Life_with_a_Skull.JPG","https://upload.wikimedia.org/wikipedia/commons/2/24/Philippe_de_Champaigne_Still-Life_with_a_Skull.JPG","ヴァニタス","シャンパーニュ","https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_Still-Life_with_a_Skull.JPG"],
+ ["メデューズ号の筏","ジェリコー","Raft_of_the_Medusa_-_Theodore_Gericault.JPG","https://upload.wikimedia.org/wikipedia/commons/f/ff/Raft_of_the_Medusa_-_Theodore_Gericault.JPG","メデューズ号の筏","ジェリコー","https://commons.wikimedia.org/wiki/File:Raft_of_the_Medusa_-_Theodore_Gericault.JPG"],
  ["見返り美人図","菱川師宣","Hishikawa_Moronobu_-_Beauty_Looking_Back_-_Google_Art_Project.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Hishikawa_Moronobu_-_Beauty_Looking_Back_-_Google_Art_Project.jpg/500px-Hishikawa_Moronobu_-_Beauty_Looking_Back_-_Google_Art_Project.jpg","見返り美人図","菱川師宣","https://commons.wikimedia.org/wiki/File:Hishikawa_Moronobu_-_Beauty_Looking_Back_-_Google_Art_Project.jpg"],
  ["眠るジプシー女","アンリ・ルソー","WLA_moma_The_Sleeping_Gypsy_by_Henri_Rousseau.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/WLA_moma_The_Sleeping_Gypsy_by_Henri_Rousseau.jpg/500px-WLA_moma_The_Sleeping_Gypsy_by_Henri_Rousseau.jpg","眠るジプシー女","アンリ・ルソー","https://commons.wikimedia.org/wiki/File:WLA_moma_The_Sleeping_Gypsy_by_Henri_Rousseau.jpg"],
  ["メドゥーサ","カラヴァッジョ","Caravaggio_Medusa.JPG","https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Caravaggio_Medusa.JPG/500px-Caravaggio_Medusa.JPG","メドゥーサ","カラヴァッジョ","https://commons.wikimedia.org/wiki/File:Caravaggio_Medusa.JPG"],
- ["スザンナと長老たち","アルテミジア・ジェンティレスキ","Susanna_and_the_Elders_(1610),_Artemisia_Gentileschi.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg/500px-Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg","スザンナと長老たち","A・ジェンティレスキ","https://commons.wikimedia.org/wiki/File:Susanna_and_the_Elders_(1610)%2C_Artemisia_Gentileschi.jpg"],
+ ["唐獅子図","狩野永徳","Kano_Eitoku_002a.JPG","https://upload.wikimedia.org/wikipedia/commons/d/d9/Kano_Eitoku_002a.JPG","唐獅子図","狩野永徳","https://commons.wikimedia.org/wiki/File:Kano_Eitoku_002a.JPG"],
  ["考える人","ロダン","The_Thinker_(Le_Penseur)_MET_4522.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/The_Thinker_%28Le_Penseur%29_MET_4522.jpg/500px-The_Thinker_%28Le_Penseur%29_MET_4522.jpg","考える人","ロダン","https://commons.wikimedia.org/wiki/File:The_Thinker_(Le_Penseur)_MET_4522.jpg"],
  ["コンポジションVII","カンディンスキー","Wassily_Kandinsky_Composition_VII.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Wassily_Kandinsky_Composition_VII.jpg/500px-Wassily_Kandinsky_Composition_VII.jpg","コンポジションVII","カンディンスキー","https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky_Composition_VII.jpg"],
  ["ルイ14世の肖像","リゴー","Hyacinthe_Rigaud,_Portrait_de_Louis_XIV_en_grand_manteau_royal,_1701-1702,_Paris,_musée_du_Louvre.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Hyacinthe_Rigaud%2C_Portrait_de_Louis_XIV_en_grand_manteau_royal%2C_1701-1702%2C_Paris%2C_mus%C3%A9e_du_Louvre.jpg/500px-Hyacinthe_Rigaud%2C_Portrait_de_Louis_XIV_en_grand_manteau_royal%2C_1701-1702%2C_Paris%2C_mus%C3%A9e_du_Louvre.jpg","ルイ14世の肖像","リゴー","https://commons.wikimedia.org/wiki/File:Hyacinthe_Rigaud%2C_Portrait_de_Louis_XIV_en_grand_manteau_royal%2C_1701-1702%2C_Paris%2C_mus%C3%A9e_du_Louvre.jpg"],
  ["戦艦テメレール号","ターナー","Turner_-_The_Fighting_Temeraire.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Turner_-_The_Fighting_Temeraire.jpg/500px-Turner_-_The_Fighting_Temeraire.jpg","戦艦テメレール号","ターナー","https://commons.wikimedia.org/wiki/File:Turner_-_The_Fighting_Temeraire.jpg"],
- ["ダイヤのエースを持ついかさま師","ジョルジュ・ド・ラ・トゥール","Le_tricheur_à_l'as_de_carreau.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_tricheur_%C3%A0_l%27as_de_carreau.jpg/500px-Le_tricheur_%C3%A0_l%27as_de_carreau.jpg","ダイヤのエースのいかさま師","ラ・トゥール","https://commons.wikimedia.org/wiki/File:Le_tricheur_%C3%A0_l'as_de_carreau.jpg"],
+ ["黒の正方形","マレーヴィチ","Kazimir_Malewich,_Black_Square_(1915).jpg","https://upload.wikimedia.org/wikipedia/commons/e/e8/Kazimir_Malewich%2C_Black_Square_(1915).jpg","黒の正方形","マレーヴィチ","https://commons.wikimedia.org/wiki/File:Kazimir_Malewich%2C_Black_Square_(1915).jpg"],
  ["民衆を導く自由の女神","ドラクロワ","Eugène_Delacroix_-_Liberty_Leading_the_People.jpeg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People.jpeg/500px-Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People.jpeg","民衆を導く自由の女神","ドラクロワ","https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People.jpeg"],
  ["神奈川沖浪裏","葛飾北斎","Great Wave off Kanagawa2.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/500px-Great_Wave_off_Kanagawa2.jpg","神奈川沖浪裏","葛飾北斎","https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg"]
 ]
@@ -1374,12 +1449,12 @@ const works=[
  [19,1,'one','双方の手札を公開。自分の数字が小さければ、相手に◆−1、自分は防御。','196'],
  [20,1,'parity','相手の手札の奇数・偶数を当てると相手に◆−1。','378'],
  [21,3,'one','双方の手札を公開。自分の数字が小さければ、相手に◆−2。','177'],
- [22,4,"all","防御中の相手を除き、自分を含む全員の信用を1にする。","555"],
+ [22,4,"all","防御中の相手を除き、全員の信用を1にする。自分は防御。","555"],
  [23,2,'self','防御。もう1枚の手札が3以下なら自分に◆＋1。','934'],
  [24,3,'all','手札が奇数の相手全員に◆−1。','284'],
  [25,3,'all','手札が6以上の相手全員に◆−1。','952'],
  [26,4,'self','防御。','956'],
- [27,4,'one','2人だけで手札を見せ合う。相手の数字が自分より大きければ交換する。','149'],
+ [27,4,'one','相手の手札を確認し、交換するか選ぶ。','149'],
  [28,4,'one','相手の手札を公開。5以上で山札があれば、その札を強制展示。','129'],
  [29,3,'one','相手の信用が自分より多ければ、相手に◆−1、自分に◆＋1。','695'],
  [30,4,"self","山札の上から2枚まで確認し、好きな順に戻す。","555"],
@@ -1387,15 +1462,15 @@ const works=[
  [32,4,'number','相手の手札の数字を当てると、相手に◆−1、自分に◆＋1。','486'],
  [33,5,'one','もう1枚の手札を公開。山札があれば相手の手札を強制展示。','159'],
  [34,3,'number','相手の手札の数字を当てると相手に◆−1。外すとその札を確認。','683'],
- [35,4,'any','山札があれば、選んだ人は手札を山札の底に戻し、1枚引く。','666'],
+ [35,4,'any','山札の一番上を確認し、自分か相手1人の手札と交換する。','666'],
  [36,6,'one','もう1枚の手札が1なら、相手に◆−2。','982'],
  [37,7,'number','相手の手札の数字を当てると相手が即脱落。外すと自分が即脱落。','199'],
  [38,6,'one','相手の手札が7以上なら、相手に◆−1。','962'],
  [39,5,'parity','相手の手札の奇数・偶数を当てると相手に◆−1。外すと自分の手札を公開。','396'],
  [40,5,'self','もう1枚の手札が2以下なら、自分の信用を全回復。','933'],
- [41,6,'self','もう1枚の手札を公開。','537'],
+ [41,6,'self','もう1枚の手札を公開。3以下なら自分に◆＋1。','537'],
  [42,7,'one','相手と手札を交換し、自分が受け取った札を公開。','259'],
- [43,7,'self','コインが表なら自分に◆＋1、裏なら自分に◆−1。','167'],
+ [43,7,'self','6面ダイスで4〜6なら自分の信用を全回復、1〜3なら自分に◆−1。','167'],
  [44,6,'all','全員の手札を公開。自分だけが最小なら、自分に◆＋1。','183'],
  [45,6,'self','山札があれば、もう1枚の手札と山札の一番上を交換。','744'],
  [46,5,'self','もう1枚の手札と伏せ札を交換。','585'],
@@ -1411,11 +1486,11 @@ const works=[
  [56,6,"self","山札切れで決着したら、展示した自分の最終得点に＋2。","555"],
  [57,1,"self","伏せ札の数字を予想して公開。当たれば即勝利、外れたら自分に◆−1。","555"],
  [58,2,"self","相手の攻撃で信用が減り、脱落しなければ相手に◆−1。","555"],
- [59,3,"self","相手が防御を得たとき、その防御を無効にする。","555"]
+ [59,3,"self","相手が防御を得たとき、その防御を無効にし、相手に◆−1。","555"]
 ]
 const iconNames=["攻撃","防御","回復","確認","公開","交換","強制展示","運試し","即脱落"]
 const iconRefs=["s00","s10","s21","s30","s40","s50","s60","s70","s80"]
-const effects=[[0],[0],[3,1],[7],[0],[0],[3,1],[2,1],[4],[0],[5,1],[5],[4,0],[3],[0,2],[4,0],[0,1],[2,1],[],[0,1],[0],[4,0],[0],[1,2],[0],[0],[1],[3,5],[4,6],[0,2],[3],[6],[0,2],[4,6],[0,3],[5],[0],[8],[0],[0,4],[2],[4],[5,4],[7,2],[4,2],[5],[5,3],[8],[7,8],[0,8],[],[0],[0],[5],[5],[6],[],[7],[0],[]]
+const effects=[[0],[0],[3,1],[7],[0],[0],[3,1],[2,1],[4],[0],[5,1],[5],[4,0],[3],[0,2],[4,0],[0,1],[2,1],[],[0,1],[0],[4,0],[0,1],[1,2],[0],[0],[1],[3,5],[4,6],[0,2],[3],[6],[0,2],[4,6],[0,3],[3,5],[0],[8],[0],[0,4],[2],[4,2],[5,4],[7,2],[4,2],[5],[5,3],[8],[7,8],[0,8],[],[0],[0],[5],[5],[6],[],[7],[0],[0]]
 function scopeOf(c){
  if(isCounter(c))return triggered.has(c.id)&&all?.includes(c)?'反撃済':'反撃'
  if(c.mode==='any')return '自分か相手1人'
@@ -1441,7 +1516,10 @@ const desc={},glyph={}
 // 文の中の◆を、席のライフと同じ宝石で見せる。属性の中（<…>の内側）は文字のまま残す
 const withGems=html=>html.replace(/◆([−＋]\d+)?(?![^<]*>)/g,'<life-mark><i role="img" aria-label="信用"></i>$1</life-mark>')
 const deckpool=works.map(([id,n,mode,text,weights])=>{
- const [name,artist,file,url,caption,signature,source]=data[id]
+ const [title,artist,file,url,shortTitle,signature,source]=data[id]
+ // 出典用の作品名は保持し、画面では版や場面の補足を省く。
+ const name=id===34?'目＝気球':title.replace(/（[^）]*）/g,'').trim()
+ const caption=name===title?shortTitle:name
  desc[id]=text;glyph[id]=({all:'☀',one:'✦',any:'✦',self:'❖',number:'✧',parity:'◐'})[mode]
  return {id,n,type:id,mode,weights,name,artist,file,url,caption,signature,source}
 })
@@ -1457,11 +1535,11 @@ const strike=new Set([0,1,4,5,9,12,14,15,16,19,20,21,24,25,29,32,34,36,37,38,39,
 const disrupt=new Set([10,11,27,28,31,33,35,42,45,46,54,55])
 const enforcers=new Set([28,31,33])
 const highSynergy=new Set([4,16])
-const lowSynergy=new Set([10,14,19,21,23,27,36,40,44])
+const lowSynergy=new Set([10,14,19,21,23,27,36,40,41,44])
 const counters=new Set([15,19,21,25,27,38])
 const groupDamage=new Set([0,5,24,25,49])
 // 自分が防御を得られる作品（条件つきも含む）
-const safety=new Set([2,6,7,10,16,17,19,23,26])
+const safety=new Set([2,6,7,10,16,17,19,22,23,26])
 const uncertain=new Set([3,11,12,20,22,37,39,43,48,54,57])
 const countWith=(cards,set)=>cards.reduce((sum,c)=>sum+Number(set.has(c.id)),0)
 const reactions=[51,52,58,59], passive=new Set([18,50,...reactions])
@@ -1600,14 +1678,15 @@ function draw(i){
  const c=deck.pop()
  P.forEach(a=>a.beforeDraw={...a.beforeDraw,[i]:a.seen[i]})
  P[i].hand.push(c);for(const p of P)if(p.bottom===c)p.bottom=null
- P.forEach((a,j)=>{if(a.next===c){
-  if(i!==j){
+ P.forEach((a,j)=>{
+  if(a.next===c&&i!==j){
    // 引いた札を記憶する間、すでに確認していた手札は別に残しておく
    if(a.seen[i])a.kept={...a.kept,[i]:a.seen[i]}
    a.seen[i]=c
   }
+  // 日本橋で一番上が未知になっても、確認済みの2枚目は繰り上がる。
   a.next=a.second||null;a.second=null
- }})
+ })
 }
 function begin(){
  turnOwner=actor
@@ -1654,7 +1733,7 @@ function chooseTarget(j){
  if(!picking()||!needs(sel)||(j!==null&&!targets(sel).includes(j)))return
  target=j;stage()
 }
-function stage(drew=false){phase=needs(sel)&&targets(sel).length&&target===null?'target':['number','parity'].includes(sel.mode)&&target!==null?'guess':'confirm';render(false,drew)}
+function stage(drew=false){phase=needs(sel)&&sel.id!==35&&targets(sel).length&&target===null?'target':['number','parity'].includes(sel.mode)&&target!==null?'guess':'confirm';render(false,drew)}
 function setWinner(reason,ids){
  finish=reason;winners=ids
  ending=ids.map(who).join('・')+(ids.length>1?'の共同優勝':'の勝利')+'！'
@@ -1670,12 +1749,26 @@ function endTurn(){
  }
 }
 $('decision').addEventListener('cancel',ev=>ev.preventDefault())
-function offerCards(c,cards){
- const order=c.id===30
- $('pickTitle').textContent=order?'山札の一番上に置く作品を選択':'手札に残す作品を選択'
- $('pickCards').innerHTML=cards.map((z,j)=>'<button><span>'+(order?(j?'上から2枚目':'一番上'):(j?'引いた札':'手札'))+'</span>'+art(z)+'<strong>'+label(z)+'</strong><small>'+traits(z)+withGems(desc[z.id])+'</small><b>'+(order?'一番上に置く':'手札に残す')+'</b></button>').join('')
+function offerCards(c,cards,t=null){
+ if(c.id===35){
+  const z=cards[0],seats=targets(c)
+  $('pickTitle').textContent='誰の手札と交換しますか？'
+  $('pickCards').innerHTML='<div class="bridgeTop"><span>山札の一番上</span>'+art(z)+'<strong>'+label(z)+'</strong><small>'+traits(z)+withGems(desc[z.id])+'</small></div><div class="bridgeSeats">'+seats.map(j=>'<button>'+(j?who(j):'自分')+'</button>').join('')+'</div>'
+  Array.from($('pickCards').lastElementChild.children).forEach((el,k)=>el.onclick=()=>{
+   $('decision').close();resolve(c,seats[k],null,1)
+  })
+  $('decision').showModal();hydrate()
+  return
+ }
+ const order=c.id===30,trade=c.id===27
+ const labels=order?['一番上','上から2枚目']:trade?['自分の手札',who(t)+'の手札']:['手札','引いた札']
+ $('pickTitle').textContent=order?'山札の一番上に置く作品を選択':trade?'手札を交換しますか？':'手札に残す作品を選択'
+ $('pickCards').innerHTML=cards.map((z,j)=>{
+  const action=order?'一番上に置く':trade?(j?'交換する':'交換しない'):'手札に残す'
+  return '<button><span>'+labels[j]+'</span>'+art(z)+'<strong>'+label(z)+'</strong><small>'+traits(z)+withGems(desc[z.id])+'</small><b>'+action+'</b></button>'
+ }).join('')
  Array.from($('pickCards').children).forEach((el,j)=>el.onclick=()=>{
-  $('decision').close();resolve(c,null,null,j)
+  $('decision').close();resolve(c,t,null,j)
  })
  $('decision').showModal();hydrate()
 }
@@ -1705,10 +1798,16 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
  if(net.role==='guest')return sendPlay(c,t,g,choice)
  if(!c||ending||pending||(forced&&c!==forced)||!P[actor].hand.includes(c)||P[actor].hand.length!==2)return
  const i=actor,a=P[i],others=targets(c),r=[],hp=P.map(x=>x.hp),who=seatMark
+ if(mandatory(a)&&mandatory(a)!==c)return
+ if(c.id===35&&deck.length&&choice===null&&isHuman(i)&&!trial&&!rebuilding){
+  return askChoice(i,c,[deck.at(-1)])
+ }
  if(!needs(c)||!others.length)t=null
  else if(!others.includes(t))return
- if(mandatory(a)&&mandatory(a)!==c)return
  if(c.id===57&&!(g>=1&&g<=8))return
+ if(c.id===27&&t!==null&&choice===null&&isHuman(i)&&!trial&&!rebuilding){
+  return askChoice(i,c,[a.hand.find(z=>z!==c),face(t)],t)
+ }
  if(isHuman(i)&&!trial&&choice===null&&((c.id===30&&deck.length>=2)||(c.id===53&&deck.length))){
   return askChoice(i,c,c.id===30?[deck.at(-1),deck.at(-2)]:[a.hand.find(z=>z!==c),deck.at(-1)])
  }
@@ -1789,7 +1888,6 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   r.push((parity?['偶数','奇数'][g]:g)+' と予想 → '+(ok?'的中':'外れ'))
   return ok
  }
- const coin=()=>{const heads=trial?trial.roll===1:gameRoll()<.5;fx.coin=heads?'表':'裏';r.push(heads?'表':'裏');return heads}
  const miss=()=>r.push('効果なし')
  // Resolve only primary effects here. A reaction cannot itself set off another one.
  const holder=id=>P.findIndex((p,j)=>j!==i&&p.hp&&face(j)?.id===id&&!triggered.has(id))
@@ -1862,6 +1960,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
    if(full.length)r.push(full.map(who).join('・')+' の信用が1に')
    guarded.forEach(j=>{r.push(who(j)+'は初手保護で軽減');hit(j,P[j].hp-judgedHp(P[j]))})
    if(!reduced.length)r.push('信用の変化なし')
+   shield()
    break
   }
   case 23:shield();if(n<=3)heal();break
@@ -1869,11 +1968,10 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 25:group(k=>k>=6);break
   case 26:shield();break
   case 27:{
-   a.seen[t]=y;b.seen[i]=x
-   fx.cards.push({owner:t,card:y,public:false,to:[i],at:r.length,beforeTrade:true},{owner:i,card:x,public:false,to:[t],at:r.length,beforeTrade:true})
-   const shown=who(i)+' '+n+(m>n?' ＜ ':m===n?' ＝ ':' ＞ ')+who(t)+' '+m
-   r.push(privately({[i]:shown,[t]:shown},who(i)+'と'+who(t)+'が手札を見せ合った'))
-   if(m>n)trade();else r.push('交換なし')
+   peek(t)
+   const swap=choice===null?finalRank(y)>finalRank(x):choice===1
+   if(swap){fx.cards.at(-1).beforeTrade=true;trade()}
+   else r.push('交換しなかった')
    break
   }
   case 28:
@@ -1899,14 +1997,23 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 32:if(predicted()){hit(t);heal()}break
   case 34:if(predicted())hit(t);else peek(t);break
   case 35:{
-   // Read the retained card after the exhibit has left the actor's hand.
-   const held=face(t)
-   forget(t,held)
-   b.hand=[]
-   deck.unshift(held)
+   const held=face(t),incoming=deck.at(-1)
+   const react=t===k2
+   const knows=P.map((p,j)=>j===t||p.seen[t]===held||react)
+   r.push(privately({[i]:'山札の一番上は '+brief(incoming)},'山札の一番上を確認'))
+   fx.cards.push({owner:null,card:incoming,public:false,to:[i],at:r.length-1})
+   if(react)counter(t)
+   forget(t,held);b.hand=[]
+   a.next=incoming
    draw(t)
+   deck.push(held)
+   P.forEach((p,j)=>{
+    p.second=p.next;p.next=knows[j]?held:null
+    if(deck.length===1)p.bottom=p.next
+   })
    fx.replaced=35
-   r.push(who(t)+'の手札を山札の底に戻した',privately({[t]:brief(face(t))+' を引いた'},who(t)+'が1枚引いた'))
+   r.push(privately({[t]:brief(incoming)+' を受け取った'},who(t)+'の手札と山札の一番上を交換'))
+   if(react)hit(i)
    break
   }
   case 36:if(n===1)hit(t,2);else miss();break
@@ -1914,14 +2021,20 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   case 38:if(m>=7)hit(t);else miss();break
   case 39:if(predicted())hit(t);else openSelf();break
   case 40:if(n<=2)heal(limit);else r.push("回復なし");break
-  case 41:openSelf();break
+  case 41:openSelf();if(n<=3)heal();break
   case 42:trade();reveal(i);break
-  case 43:if(coin())heal();else hit(i);break
+  case 43:{
+   // 以前のリプレイと同じ乱数で同じ回復・減少になるようにする。
+   const roll=trial?trial.roll:6-Math.floor(gameRoll()*6)
+   fx.die=roll;fx.sides=6;r.push('出目 '+roll)
+   if(roll>=4)heal(limit);else hit(i)
+   break
+  }
   case 44:openSelf();fx.cards.pop();others.forEach(reveal);if(others.length)r.push(others.map(j=>who(j)+' '+face(j).n).join('、'));if(others.length&&others.every(j=>n<face(j).n))heal();else r.push("回復なし");break
   case 45:if(!deck.length){r.push('山札なし');break}forget(i,x);a.hand=[];draw(i);P.forEach(p=>{p.second=p.next;p.next=null});deck.push(x);a.next=x;fx.replaced=45;r.push(privately({[i]:'山札から '+brief(face(i))+' を受け取った'},'山札の一番上と交換'));break
   case 46:forget(i,x);a.hand=[asideCard];asideCard=x;P.forEach(p=>p.aside=null);a.aside=x;fx.replaced=46;r.push(privately({[i]:'伏せ札から '+brief(face(i))+' を受け取った'},'伏せ札と交換'));fx.cards.push({owner:i,card:face(i),public:false,to:[i]});break
   case 47:hit(i,a.hp,true);break
-  case 48:{const roll=trial?trial.roll:1+Math.floor(gameRoll()*6);fx.die=roll;fx.sides=6;r.push('出目 '+roll);if(roll===6){r.push('夢の中で優勝！');setWinner('dream',[i])}else if(roll<=3){r.push('永遠の眠り');hit(i,a.hp,true)}else r.push('よく眠れた');break}
+  case 48:{const roll=trial?trial.roll:1+Math.floor(gameRoll()*6);fx.die=roll;fx.sides=6;r.push('出目 '+roll);if(roll===6){r.push('救助船が到着！ 即勝利');setWinner('dream',[i])}else if(roll<=3){r.push('遭難');hit(i,a.hp,true)}else r.push('筏の上で持ちこたえた');break}
   case 49:
    if(others.length)others.forEach(j=>hit(j));else r.push('相手が全員防御中')
    // 脱落の期限。出した手番の番号を覚え、次の自分の手番と区別する
@@ -1968,7 +2081,7 @@ function resolve(c,t=null,g=null,choice=null,trial=null){
   if(fx.guard&&k4>=0){
    a.shield=false;fx.guard=false
    r[fx.guardAt]=who(i)+' の防御'
-   counter(k4,' 防御を無効化')
+   counter(k4,' 防御を無効化');hit(i)
   }
   const exchanged=k2>=0&&fx.traded&&face(i)?.id===52
   if(exchanged||seenByEffect){
@@ -2018,7 +2131,7 @@ function finalMoves(moves,hidden){
   fast=true
   for(const move of moves){
    const {c,t,g}=move
-   const sides=({3:8,43:2,48:6})[c.id]||1
+   const sides=({3:8,43:6,48:6})[c.id]||1
    let sum=0,count=0
    for(const deal of cases)for(const order of c.id===54?orders:[null])for(let roll=1;roll<=sides;roll++){
     let k=0
@@ -2057,7 +2170,8 @@ function decide(){
  const fate=!last&&!forced&&a.doom&&round>a.doom
  // 相手が期限つきなら、1対1では次の手番をしのぐだけで勝てる
  const outlast=live===2&&opponents.some(j=>P[j].doom)
- const guard=last||fate?0:Math.min(.93,.38+live*.08+(a.hp===1?.2:0))*(1-risk(59,opponents))*(outlast?2.6:1)
+ const wave=risk(59,opponents)
+ const guard=last||fate?0:Math.min(.93,.38+live*.08+(a.hp===1?.2:0))*(1-wave)*(outlast?2.6:1)-wave*(a.hp===1?3.8:1.12)
  const heal=fate?0:a.hp<limit?(a.hp===1?1.26:.9):0
  const pain=(v=1)=>fate?0:v>=a.hp?3.8:v*1.12
  const damage=(j,v=1,instant=false)=>!instant&&!P[j].moved?(fate?0:Math.max(0,Math.min(v,P[j].hp-limit+1))):v>=P[j].hp?(live===2?4.1:1.55+.32*v)*(P[j].doom&&live>2?.6:1):fate?0:v*(P[j].doom?.5:1)
@@ -2124,7 +2238,7 @@ function decide(){
       case 19:return n<m?d+guard:0
       case 20:return m%2===g?d:0
       case 21:return n<m?d2:0
-      case 27:return m>n?steal(finalRank(z)):0
+      case 27:return finalRank(z)>finalRank(x)?steal(finalRank(z)):a.seen[t]?0:insight
       case 28:return m>=5&&!last?force(z):.05
       case 29:return P[t].hp>a.hp?d+heal:0
       case 31:return last?0:force(z)
@@ -2148,9 +2262,9 @@ function decide(){
       case 0:v=crowd(m=>m%2===0);break
       case 8:v=-pain()-.15;break
       case 18:case 50:case 51:case 52:case 58:case 59:break
-      case 22:v=ts.reduce((s,j)=>s+P[j].hp-judgedHp(P[j]),0)/(live-1)-(a.hp-judgedHp(a,a.moved||!forced))+.08;break
+      case 22:v=ts.reduce((s,j)=>s+P[j].hp-judgedHp(P[j]),0)/(live-1)-(a.hp-judgedHp(a,a.moved||!forced))+.08+guard-(a.hp>1&&!last?2.68*wave:0);break
       case 40:v=n<=2?heal*(limit-a.hp):0;break
-      case 43:v=(heal-pain())*.5;break
+      case 43:v=(heal*(limit-a.hp)-pain())*.5;break
       case 44:v=ts.length?heal*ts.reduce((p,j)=>p*average(rivals(j),z=>Number(z.n>n)),1):0;break
       case 45:v=last?0:swapValue(a.next?.n??meanRank)+.15;break
       case 46:v=swapValue(meanRank)+.16;break
@@ -2179,7 +2293,7 @@ function decide(){
       case 54:v=ts.length?(meanRank-finalRank(x))*keepRate+.1:0;break
       case 56:v=last?.98:soon?.65:.44;break
       case 57:v=a.aside?10:(a.hp===1?.1:.32)+(soon&&finalRank(x)<4?.65:0);break
-      case 41:v=last?0:-.16;break
+      case 41:v=(n<=3?heal:0)-(last?0:.16);break
       case 47:v=-100;break
 
 
@@ -2215,7 +2329,20 @@ function decide(){
  return (last?finalMoves(moves,hidden):moves).reduce((a,b)=>a.value>b.value?a:b)
 }
 function bot(){
- const {c,t,g}=decide(),a=P[actor]
+ const move=decide(),{c,g}=move,a=P[actor]
+ let t=move.t
+ // 展示を決めてから山札を見る。未確認の相手の手札は平均値で評価する。
+ if(c.id===35&&deck.length){
+  const incoming=finalRank(deck.at(-1)),own=finalRank(a.hand.find(z=>z!==c))
+  const options=targets(c)
+  const value=j=>{
+   if(j===actor)return incoming-own
+   const known=a.seen[j]
+   if(known?.id===52&&readyCounter(known))return -Infinity
+   return ((known?finalRank(known):3.5)-incoming)/(alive().length-1)+.5
+  }
+  t=options.reduce((best,j)=>value(j)>value(best)?j:best)
+ }
  if(c.id!==57||g!=null)return resolve(c,t,g)
  const counts=Array(9).fill(0)
  for(const z of all)if(!used.some(u=>u.c===z)&&!a.hand.includes(z)&&!Object.values(a.seen).includes(z)&&![a.next,a.second,a.bottom].includes(z))counts[z.n]++
@@ -2248,7 +2375,7 @@ function advance(){
 }
 
 
-const catalog=[["1881年","シカゴ美術館","印象派","手前の毛糸玉の色を、帽子や遠景の木々の中にも探してみてください。","二人一組が偶数の合図。対になる《三美神》と一緒に覚える。"],["1503〜1519年頃","ルーヴル美術館","盛期ルネサンス","口元から目に視線を移すと、微笑の深さが変わって見えます。","微笑の謎を解くように、相手の隠した数字を言い当てる。"],["1665年頃","マウリッツハイス美術館","オランダ黄金時代","耳飾りの輪郭を目で追ってみると、わずかな光の筆触だけが残ります。","肩越しにこちらを見て、体は背けたまま。見ることと守ることを重ねる。"],["1889年","ニューヨーク近代美術館","ポスト印象派","空の渦と、地上から伸びる糸杉のうねりが呼応しています。","星に願いをかける一投。8が出ればその場で勝利。"],["17世紀","建仁寺","琳派","左右の神の視線をたどると、中央の金地に二人の距離が感じられます。","もう1枚の大きな数字で力が満ち、雷が落ちる。二曲一双と手札2枚を重ねる。"],["1910年頃","MUNCH（オスロ）","表現主義","橋の欄干だけがまっすぐに伸び、空も水も人物も波打っています。","不安が周囲に伝わり、無傷だった全員の平静を崩す。"],["1642年","アムステルダム国立美術館","バロック","隊長が差し出した手の影を、隣の黄色い衣装に探してみましょう。","先をうかがって備える。山札の先読みと防御が一続きになる。"],["1880年頃","メトロポリタン美術館","印象派","口元を隠すカップの白が、手袋の白へと続きます。","一服して回復。元気なら、余裕をもって次に備える。"],["1485年頃","ウフィツィ美術館","初期ルネサンス","髪や衣のなびき方をたどると、左から吹く風が見えてきます。","覆いを失って姿を現す。公開と無防備さが同時に伝わる。"],["1794年","メトロポリタン美術館（所蔵例）","浮世絵・役者絵","両手の指の開き方に、次の瞬間に飛びかかりそうな力がこもっています。","ぐっと突き出した両手とにらみで、相手1人に迫る。"],["1907〜1908年","ベルヴェデーレ宮殿","ウィーン分離派","金の中に並ぶ四角と丸。模様を追うと二人の体の境目が分かります。","二人の間で札を交わし、小さい札なら抱きとめて守る。"],["1891年","オルセー美術館","新印象派","馬場の曲線と、客席に並ぶ水平線を見比べてみましょう。","円形の馬場を走る馬のように、札も席順に一周する。"],["1434年","ロンドン・ナショナル・ギャラリー","初期ネーデルラント絵画","奥の小さな凸面鏡には、手前からは見えない二人の背中まで映っています。","一対の人物と鏡。二人が見せ合い、奇偶がペアになると成立。"],["1509〜1511年","ヴァチカン美術館","盛期ルネサンス","中央の二人に注目。一人は天を指し、もう一人は地面に手をかざします。","大勢が集う広間を一望し、全員の情報を集める。"],["1857年","オルセー美術館","写実主義","手前に散らばる数本の穂と、遠くに積み上がる収穫の山の差が際立ちます。","小さなものを拾って糧にする。低い数字から自分の回復を得る。"],["1656年","プラド美術館","バロック","画家や少女たちの視線を追うと、絵の外にいる自分も場面の一部に感じられます。","奥の鏡に高位の人物が映る。手札を見せ、高い数字が見つかると攻撃。"],["1513年","ワシントン・ナショナル・ギャラリー（所蔵例）","北方ルネサンス・銅版画","馬の筋肉と金属の硬さを、線の密度だけでどう描き分けているでしょう。","強さで押し通し、甲冑で身を守る。大きい側が有利な比較。"],["1793年頃","トレド美術館（米国・所蔵例）","浮世絵・美人画","三人の目尻や口元を見比べると、よく似た顔に小さな違いが見えてきます。","三人が奇数の目印。3のカードで、もう1枚も奇数なら恩恵。"],["1851〜1852年","テート","ラファエル前派","水に広がるドレスと水草の境目が、少しずつ溶け合っていきます。","水面に静かに漂う姿に重ねて、展示しても何も起きない。"],["1844年頃","大英博物館（所蔵例）","浮世絵・武者絵","三枚続きの幅いっぱいに骨が伸び、人間の小ささが際立ちます。","巨大な骸骨に小さな人間が立ち向かう。自分の数字が小さいときに反撃し、身を守る。"],["1866年","オルセー美術館","近代フランス絵画","床と壁の境目がないのに、足元のわずかな影で少年が立っています。","拍を一、二と数えるイメージを奇偶の二択に結びつける。"],["1542〜1544年","サンタ・マリア・デッラ・サルーテ聖堂","ヴェネツィア派","下から見上げる構図が、巨人の体をいっそう大きく見せています。","小さなダヴィデが巨人を倒す。小さい方が大きな打撃を与える。"],["1536〜1541年","システィーナ礼拝堂","後期ルネサンス","中央のキリストの腕を起点に、上昇する群像と落下する群像をたどってみましょう。","全員が一斉に裁かれる。残り信用1の緊張感を強調。"],["1897年","東京国立博物館","明治の洋画","青い湖と浴衣の間に、手元の団扇が涼しい風を感じさせます。","団扇で日差しをしのぎ、水辺で涼む。防御と小回復の組み合わせ。"],["1630〜1635年頃","プラド美術館","バロック","三人の腕が輪をつくり、見る人の目も自然に一周します。","三人が奇数の目印。《二人の姉妹》と反対の対象を狙う。"],["1563年","ウィーン美術史美術館","北方ルネサンス","アーチの脇の小さな人影を見つけると、塔の巨大さが実感できます。","高く築いたものほど危うい。高い数字を持つ全員を狙う。"],["1875年","ワシントン・ナショナル・ギャラリー","印象派","草とヴェールの傾きを見比べると、丘を吹き抜ける風が伝わります。","傘を差して身を守る。単純な防御を絵だけで覚えられる。"],["1890年代","オルセー美術館","ポスト印象派","中央の瓶を軸に、二人の帽子や肘の位置を比べてみましょう。","向かい合う二人だけが札を見せ合い、より良い札があれば交換。"],["1876〜1877年頃","オルセー美術館","印象派","舞台の斜めの線が、つま先で立つ踊り子の軽さを引き立てます。","高い数字の札を主役として舞台へ引き出す。公開から強制展示へ。"],["1533年","ロンドン・ナショナル・ギャラリー","北方ルネサンス","手前の細長い形は、横から眺めると髑髏に変わります。","富を示す品々と隠れた髑髏。余裕のある相手から信用を奪う。"],["1817年頃","ハンブルク美術館","ロマン主義","後ろ姿の旅人と同じ方向を眺めると、自分も岩の上に立つようです。","高所から先を見渡し、この先の順番を自分で決める。"],["1869年","スコットランド・ナショナル・ギャラリー","写実主義","厚く盛られた白い絵具が、砕ける波の重みまで伝えます。","波の勢いで相手の手札を場へ押し出す。"],["1896年","ミュシャ財団（所蔵例）","アール・ヌーヴォー","星座を配した円を、髪の曲線が何度も繰り返します。","星座の輪で相手の数字を占う。的中すれば自分にも恩恵が返る。"],["1876〜1877年頃","ハーバード美術館","象徴主義","暗い室内で、伸ばした指と宙に浮く光が一本の線で結ばれます。","自分が姿を見せると、相手の手札も場に現れる。"],["1882年","シカゴ美術館（所蔵例）","象徴主義・石版画","重たい黒で描かれた眼が、空へふわりと浮かんでいます。","空に浮かぶ大きな眼が目印。予想が外れても相手の札をのぞける。"],["1833〜1835年頃","大英博物館（所蔵例）","浮世絵・名所絵","整然と橋を渡る行列と、手前の人々の足取りを見比べてみましょう。","旅の出発点、日本橋。選ばれた人は今の札を山札の底に送り、新しい札で出発する。"],["1806年","パリ軍事博物館","新古典主義","玉座の円が後光のように頭を囲み、正面を向いた姿に威厳を添えます。","「1世」の1が発動条件。高い数字の札と1の組み合わせを覚えやすい。"],["1793年","ベルギー王立美術館","新古典主義","上半分の大きな暗がりが、垂れ下がる腕の静けさを際立たせます。","どちらかが倒れる一度きりの賭け。即脱落の危険を絵で伝える。"],["1635〜1637年","プラド美術館","バロック","翼で飛び続ける父ダイダロスと、羽根を失って落ちる息子の姿勢を見比べてみてください。","高く飛びすぎて落ちるイカロス。最高位に近い7と8が狙われる。"],["1590年代","クレモナ市立美術館","マニエリスム","上下を逆にして見ると、顔の一つひとつの部分が野菜に戻ります。","顔と野菜の器、上下で変わる二つの見え方を奇数と偶数に重ねる。外すと自分の素顔を見せる。"],["1872年","オルセー美術館","印象派","母の腕と赤ちゃんの腕が、薄い布を隔ててよく似た形に曲がっています。","小さな子を見守る。1・2の小さな札を残すことが回復につながる。"],["1782年以降","ロンドン・ナショナル・ギャラリー","18世紀の肖像画","帽子のつばが落とす影の中にも、頬の柔らかな光が残っています。","画家自身が鑑賞者に姿を見せる。自分だけを公開する札。"],["1800〜1807年頃","プラド美術館","スペイン近代絵画","白い服の細かなひだが、横たわる体の曲線をなぞります。","対になるもう一つの姿を想像させる。交換して受け取った方を見せる。"],["1767年頃","ウォレス・コレクション","ロココ","宙を飛ぶ靴の先まで視線を動かすと、ぶらんこの勢いが伝わります。","上がるか下がるか。振り子の往復と信用の増減が対応。"],["1423年","ウフィツィ美術館","国際ゴシック","奥の丘から手前へ、馬や人々の長い行列を追ってみましょう。","人々の祝福を受ける幼子に注目。全員の中で自分だけが最小なら信用が回復する。"],["1877年","シカゴ美術館","印象派","街灯を境に、広く開いた石畳と、すぐそばを通る二人が並びます。","手前と奥から人が行き交う。手札と山札の先頭がすれ違う。"],["1822年頃","ネルソン・アトキンス美術館","だまし絵","布の上に髪を持ち上げる腕、下に素足だけがのぞき、隠れた姿をかえって意識させます。","布に隠れた姿が伏せ札の目印。見えている手札を、正体の分からない札と交換する。"],["1872年","ベルリン旧国立美術館","象徴主義","筆を止めた画家のすぐ耳元で、死神が弦に弓を当てています。","背後で死神が待つ。展示すると即脱落する危険を示す。"],["1875〜1883年","オルセー美術館","ラファエル前派","車輪の縁に沿って、人物の姿勢が少しずつ変わっていきます。","一回の運試しで頂点にも底にも落ちる。"],["17世紀","東京国立博物館","浮世絵・肉筆画","足は前へ、顔は後ろへ。長い着物の線がひねりを強調します。","立ち去る前に、一度だけ振り返る。次の手番が最後の機会になる。"],["1897年","ニューヨーク近代美術館","素朴派","ライオンの鼻先と眠る人の間に、わずかな静かな空間があります。","力が眠っている1。最後の得点計算でのみ9に目覚める。"],["1597年頃","ウフィツィ美術館","バロック","丸い盾の上で、髪の蛇が中心から外へ飛び出すように広がります。","見極めようとした相手が逆に石化。予想と大小比べを跳ね返す。"],["1610年","ヴァイセンシュタイン城（ポンマースフェルデン）","バロック","身をよじる女性の腕の角度から、背後の二人との緊張が伝わります。","のぞき見への抵抗。秘密に触れた側に反撃が返る。"],["1904年鋳造","メトロポリタン美術館（所蔵例）","近代彫刻","右肘が乗るのは左膝。体全体をねじって思考に集中しています。","1枚引いた後、どちらを手元に残すか考える。"],["1913年","トレチャコフ美術館","抽象絵画","まず一本の黒い線を選び、色の渦のどこで消えるか追ってみましょう。","色と形が入り混じる画面に、全員の手札を混ぜる動きを重ねる。"],["1701年","ルーヴル美術館","バロック","広がるマントの下からのぞく足と赤い踵に注目してください。","王の命令で、指名された相手は次の手番に大きい数字の札を差し出す。"],["1839年","ロンドン・ナショナル・ギャラリー","ロマン主義","淡く光る帆船を、小さく黒い蒸気船が引いていきます。","最後の航海を終えても功績が残る。展示後に終局で加点。"],["1635年頃","ルーヴル美術館","バロック","人物の横目と手の動きをたどると、誰が秘密を共有しているか見えてきます。","背後に隠した一枚。何を隠したか当てる伏せ札予想に直結。"],["1830年","ルーヴル美術館","ロマン主義","倒れた人々を底辺に、旗を頂点とする大きな三角形が見えてきます。","攻撃を耐え、旗を掲げて反撃に転じる。"],["1830年頃","米国議会図書館（所蔵例）","浮世絵・風景画","波の下の小さな富士山と、手前の波頭がよく似た形をしています。","防御をのみ込む波。クールベの波は手札を押し出す。"]]
+const catalog=[["1876年","オルセー美術館","印象派","木漏れ日が人物の肩やドレス、地面に落とす光の斑点を探してみてください。","二人一組の踊りから偶数を連想。《三美神》とは逆に偶数の相手を狙う。"],["1503〜1519年頃","ルーヴル美術館","盛期ルネサンス","口元から目に視線を移すと、微笑の深さが変わって見えます。","微笑の謎を解くように、相手の隠した数字を言い当てる。"],["1665年頃","マウリッツハイス美術館","オランダ黄金時代","耳飾りの輪郭を目で追ってみると、わずかな光の筆触だけが残ります。","肩越しにこちらを見て、体は背けたまま。見ることと守ることを重ねる。"],["1889年","ニューヨーク近代美術館","ポスト印象派","空の渦と、地上から伸びる糸杉のうねりが呼応しています。","星に願いをかける一投。8が出ればその場で勝利。"],["17世紀","建仁寺","琳派","左右の神の視線をたどると、中央の金地に二人の距離が感じられます。","もう1枚の大きな数字で力が満ち、雷が落ちる。二曲一双と手札2枚を重ねる。"],["1910年頃","MUNCH（オスロ）","表現主義","橋の欄干だけがまっすぐに伸び、空も水も人物も波打っています。","不安が周囲に伝わり、無傷だった全員の平静を崩す。"],["1642年","アムステルダム国立美術館","バロック","隊長が差し出した手の影を、隣の黄色い衣装に探してみましょう。","先をうかがって備える。山札の先読みと防御が一続きになる。"],["18世紀初頭","根津美術館","琳派","右隻の金地に咲く青い花。同じ形の花や葉がどこに繰り返されるか見比べてみましょう。","花でひと息ついて信用を回復。満タンなら屏風で身を守る。"],["1485年頃","ウフィツィ美術館","初期ルネサンス","髪や衣のなびき方をたどると、左から吹く風が見えてきます。","覆いを失って姿を現す。公開と無防備さが同時に伝わる。"],["1794年","メトロポリタン美術館（所蔵例）","浮世絵・役者絵","両手の指の開き方に、次の瞬間に飛びかかりそうな力がこもっています。","ぐっと突き出した両手とにらみで、相手1人に迫る。"],["1907〜1908年","ベルヴェデーレ宮殿","ウィーン分離派","金の中に並ぶ四角と丸。模様を追うと二人の体の境目が分かります。","二人の間で札を交わし、小さい札なら抱きとめて守る。"],["1884〜1886年","シカゴ美術館","新印象派","川辺の人々の中で、白い服の少女がこちらを向いています。足元の猿も探してみてください。","川辺に並ぶ人々をたどるように、次の人へ手札を渡す。"],["1434年","ロンドン・ナショナル・ギャラリー","初期ネーデルラント絵画","奥の小さな凸面鏡には、手前からは見えない二人の背中まで映っています。","一対の人物と鏡。二人が見せ合い、奇偶がペアになると成立。"],["1509〜1511年","ヴァチカン美術館","盛期ルネサンス","中央の二人に注目。一人は天を指し、もう一人は地面に手をかざします。","大勢が集う広間を一望し、全員の情報を集める。"],["1857年","オルセー美術館","写実主義","手前に散らばる数本の穂と、遠くに積み上がる収穫の山の差が際立ちます。","小さなものを拾って糧にする。低い数字から自分の回復を得る。"],["1656年","プラド美術館","バロック","画家や少女たちの視線を追うと、絵の外にいる自分も場面の一部に感じられます。","奥の鏡に高位の人物が映る。手札を見せ、高い数字が見つかると攻撃。"],["1203年","東大寺南大門","鎌倉時代・木彫","口を開いた阿形。眉間のしわと、肩から胸へ続く筋肉の起伏に注目してください。","門を守る力士が相手と力比べ。自分の数字が大きければ、攻撃と防御を同時に行う。"],["1793年頃","トレド美術館（米国・所蔵例）","浮世絵・美人画","三人の目尻や口元を見比べると、よく似た顔に小さな違いが見えてきます。","三人が奇数の目印。3のカードで、もう1枚も奇数なら恩恵。"],["1851〜1852年","テート","ラファエル前派","水に広がるドレスと水草の境目が、少しずつ溶け合っていきます。","水面に静かに漂う姿に重ねて、展示しても何も起きない。"],["1844年頃","大英博物館（所蔵例）","浮世絵・武者絵","三枚続きの幅いっぱいに骨が伸び、人間の小ささが際立ちます。","巨大な骸骨に小さな人間が立ち向かう。自分の数字が小さいときに反撃し、身を守る。"],["1866年","オルセー美術館","近代フランス絵画","床と壁の境目がないのに、足元のわずかな影で少年が立っています。","拍を一、二と数えるイメージを奇偶の二択に結びつける。"],["1542〜1544年","サンタ・マリア・デッラ・サルーテ聖堂","ヴェネツィア派","下から見上げる構図が、巨人の体をいっそう大きく見せています。","小さなダヴィデが巨人を倒す。小さい方が大きな打撃を与える。"],["1536〜1541年","システィーナ礼拝堂","後期ルネサンス","中央のキリストの腕を起点に、上昇する群像と落下する群像をたどってみましょう。","審判を下した自分は防御を得る。"],["1897年","東京国立博物館","明治の洋画","青い湖と浴衣の間に、手元の団扇が涼しい風を感じさせます。","団扇で日差しをしのぎ、水辺で涼む。防御と小回復の組み合わせ。"],["1630〜1635年頃","プラド美術館","バロック","三人の腕が輪をつくり、見る人の目も自然に一周します。","三人が奇数の目印。舞踏会の踊り手のペアとは逆に奇数の相手を狙う。"],["1563年","ウィーン美術史美術館","北方ルネサンス","アーチの脇の小さな人影を見つけると、塔の巨大さが実感できます。","高く築いたものほど危うい。高い数字を持つ全員を狙う。"],["1875年","ワシントン・ナショナル・ギャラリー","印象派","草とヴェールの傾きを見比べると、丘を吹き抜ける風が伝わります。","傘を差して身を守る。単純な防御を絵だけで覚えられる。"],["1890年代","オルセー美術館","ポスト印象派","中央の瓶を軸に、二人の帽子や肘の位置を比べてみましょう。","向かいの相手の札を見て、交換するかを決める。"],["1876〜1877年頃","オルセー美術館","印象派","舞台の斜めの線が、つま先で立つ踊り子の軽さを引き立てます。","高い数字の札を主役として舞台へ引き出す。公開から強制展示へ。"],["1533年","ロンドン・ナショナル・ギャラリー","北方ルネサンス","手前の細長い形は、横から眺めると髑髏に変わります。","富を示す品々と隠れた髑髏。余裕のある相手から信用を奪う。"],["1817年頃","ハンブルク美術館","ロマン主義","後ろ姿の旅人と同じ方向を眺めると、自分も岩の上に立つようです。","高所から先を見渡し、この先の順番を自分で決める。"],["1869年","スコットランド・ナショナル・ギャラリー","写実主義","厚く盛られた白い絵具が、砕ける波の重みまで伝えます。","波の勢いで相手の手札を場へ押し出す。"],["1930年","チューリヒ美術館","新造形主義","黒い線で仕切られた大きな赤と小さな黄。色の面積が違っても釣り合って見えますか。","区画を数えるように相手の数字を読む。的中すれば相手の信用が減り、自分は回復する。"],["1876〜1877年頃","ハーバード美術館","象徴主義","暗い室内で、伸ばした指と宙に浮く光が一本の線で結ばれます。","自分が姿を見せると、相手の手札も場に現れる。"],["1882年","シカゴ美術館（所蔵例）","象徴主義・石版画","重たい黒で描かれた眼が、空へふわりと浮かんでいます。","空に浮かぶ大きな眼が目印。予想が外れても相手の札をのぞける。"],["1833〜1835年頃","大英博物館（所蔵例）","浮世絵・名所絵","整然と橋を渡る行列と、手前の人々の足取りを見比べてみましょう。","旅の出発点、日本橋。山札の一番上を見て、誰に渡すかを決める。"],["1814年","ルーヴル美術館","新古典主義","振り返る顔から背中へと続く長い曲線と、青い布のひだを見比べてください。","振り返ってもう1枚の手札を確認。数字が1なら相手の信用を2減らす。"],["1793年","ベルギー王立美術館","新古典主義","上半分の大きな暗がりが、垂れ下がる腕の静けさを際立たせます。","どちらかが倒れる一度きりの賭け。即脱落の危険を絵で伝える。"],["平安時代・12世紀","高山寺","絵巻・甲巻","倒れる兎と、勝ち誇る蛙。まわりの動物たちもそれぞれ違った姿勢で笑っています。","相撲で大物を投げ飛ばすように、7と8の手札を狙う。"],["1573年","ルーヴル美術館","マニエリスム","四季のうちの一枚。果物や野菜が横顔に見え、麦わらの衣には文字が織り込まれています。","果物か、横顔か。二通りの見え方を奇数と偶数に重ね、外したら自分の手札を見せる。"],["1872年","オルセー美術館","印象派","母の腕と赤ちゃんの腕が、薄い布を隔ててよく似た形に曲がっています。","小さな子を見守る。1・2の小さな札を残すことが回復につながる。"],["1921年","東京国立博物館","大正時代・洋画","髪の下の静かな表情と、赤い毛糸の肩掛けの細かな模様に注目してください。","もう1枚の手札を見せ、小さな数字なら微笑みとともに信用を取り戻す。"],["1800〜1807年頃","プラド美術館","スペイン近代絵画","白い服の細かなひだが、横たわる体の曲線をなぞります。","対になるもう一つの姿を想像させる。交換して受け取った方を見せる。"],["1767年頃","ウォレス・コレクション","ロココ","宙を飛ぶ靴の先まで視線を動かすと、ぶらんこの勢いが伝わります。","大きな出目で一気に満タンへ。小さな出目で信用を1失う。"],["15世紀末〜16世紀初頭","プラド美術館","初期ネーデルラント絵画","三つの画面を左から右へ。中央では果物や鳥が人間よりもずっと大きく描かれています。","群像の中から最も小さなものを探す。全員の手札のうち、自分だけが最小なら回復。"],["室町時代・15世紀","東京国立博物館","水墨画","中央にそびえる崖の太い墨線と、雪の白さを表す紙の余白を見比べてください。","秋から冬へ景色が入れ替わるように、手札と山札の一番上を交換する。"],["1888年","スコットランド国立美術館","ポスト印象派","斜めに伸びた木の幹が、白い帽子の女性たちとヤコブが天使と格闘する幻影を隔てています。","現実と幻影が入れ替わるように、手元の札と見えない伏せ札を交換する。"],["17世紀","テッセ美術館","バロック・静物画","花、頭蓋骨、砂時計。横一列に並ぶ三つのモチーフから、時間の流れを感じ取ってみてください。","中央の頭蓋骨が即脱落の目印。展示した時点で脱落する。"],["1818〜1819年","ルーヴル美術館","ロマン主義","手前の横たわる人々から、右上で布を振る人物へ視線を移すと、遠い水平線に小さな船が見えます。","救助を待つ筏の上で運試し。6で即勝利、1〜3で即脱落。"],["17世紀","東京国立博物館","浮世絵・肉筆画","足は前へ、顔は後ろへ。長い着物の線がひねりを強調します。","立ち去る前に、一度だけ振り返る。次の手番が最後の機会になる。"],["1897年","ニューヨーク近代美術館","素朴派","ライオンの鼻先と眠る人の間に、わずかな静かな空間があります。","力が眠っている1。最後の得点計算でのみ9に目覚める。"],["1597年頃","ウフィツィ美術館","バロック","丸い盾の上で、髪の蛇が中心から外へ飛び出すように広がります。","見極めようとした相手が逆に石化。予想と大小比べを跳ね返す。"],["桃山時代・16世紀","皇居三の丸尚蔵館","障壁画","唐獅子図屏風の一部。渦を巻くたてがみと、大きく見開いた目に注目してください。","獅子の視線に触れた相手に反撃。確認・公開・交換を仕掛けた相手の信用を奪う。"],["1904年鋳造","メトロポリタン美術館（所蔵例）","近代彫刻","右肘が乗るのは左膝。体全体をねじって思考に集中しています。","1枚引いた後、どちらを手元に残すか考える。"],["1913年","トレチャコフ美術館","抽象絵画","まず一本の黒い線を選び、色の渦のどこで消えるか追ってみましょう。","色と形が入り混じる画面に、全員の手札を混ぜる動きを重ねる。"],["1701年","ルーヴル美術館","バロック","広がるマントの下からのぞく足と赤い踵に注目してください。","王の命令で、指名された相手は次の手番に大きい数字の札を差し出す。"],["1839年","ロンドン・ナショナル・ギャラリー","ロマン主義","淡く光る帆船を、小さく黒い蒸気船が引いていきます。","最後の航海を終えても功績が残る。展示後に終局で加点。"],["20世紀初頭","複数の版あり","シュプレマティスム","黒い面とそれを囲む白い縁の幅を、上下左右で比べてみてください。","黒い面の向こうに何が隠れているか。伏せ札の数字を当てれば即勝利。"],["1830年","ルーヴル美術館","ロマン主義","倒れた人々を底辺に、旗を頂点とする大きな三角形が見えてきます。","攻撃を耐え、旗を掲げて反撃に転じる。"],["1830年頃","米国議会図書館（所蔵例）","浮世絵・風景画","波の下の小さな富士山と、手前の波頭がよく似た形をしています。","防御をのみ込み、信用を奪う波。クールベの波は手札を押し出す。"]]
 let galleryWorks=[],wallScroll=0
 function openMuseum(){
  $('findWorks').value='';$('rangeWorks').selectedIndex=0
@@ -2340,6 +2467,25 @@ pane.querySelector('.paneHead').addEventListener('pointerdown',ev=>{
 new ResizeObserver(()=>{clearTimeout(pane._size);pane._size=setTimeout(keepSize,300)}).observe(pane)
 window.addEventListener('resize',()=>{if(!pane.hidden)placePane(paneBox||firstPlace())})
 // 盤面の下の一覧を出し入れする。出しているかどうかをブラウザに覚えておく
+const desktopBoard=matchMedia('(min-width:961px)')
+const shortBoard=matchMedia('(max-height:850px)')
+function applyBoardLayout(){
+ const mode=$('boardLayout').value
+ const compact=desktopBoard.matches&&(mode==='compact'||(mode==='auto'&&shortBoard.matches))
+ document.documentElement.classList.toggle('compactBoard',compact)
+}
+function setBoardLayout(mode){
+ $('boardLayout').value=mode
+ applyBoardLayout()
+ try{localStorage.setItem('boardLayout',mode)}catch{}
+}
+try{
+ const saved=localStorage.getItem('boardLayout')
+ if(['standard','compact','auto'].includes(saved))$('boardLayout').value=saved
+}catch{}
+for(const query of [desktopBoard,shortBoard])query.addEventListener('change',applyBoardLayout)
+applyBoardLayout()
+
 function setBelow(on){
  document.documentElement.classList.toggle('below',on)
  $('belowBtn').setAttribute('aria-pressed',String(on))
@@ -2356,7 +2502,7 @@ function overview(){
  dialog('今回の16作品','<div class="row">'+btn('全60作品','allWorks()')+'<span class="sub">'+exhibitions[style][0]+'</span></div><div class="poolGrid">'+$('cards').innerHTML+'</div>')
 }
 function rules(){
- dialog('対戦ルール',withGems('<div class="gameRules"><h3>信用 ◆</h3>2人戦は3、3・4人戦は2で開始。回復は初期値まで。0で脱落。<h3>初手保護</h3>最初の自分の手番を迎えるまで、通常のダメージは合計1まで。《最後の審判》で減る信用も同じ。即脱落と即勝利は例外。<h3>期限つきの脱落</h3>《見返り美人図》を展示した人は、次の自分の手番の終わりに脱落。先に山札が尽きたら、得点計算の前に脱落。それまでに勝てば脱落しない。強制展示は自分の手番に数えない。防御や回復では防げない。<h3>防御</h3>次の自分の手番が始まるまで、全体効果を含め、他の人の能力を受けない。<h3>手札</h3>「確認」は自分だけが見る。「公開」は全員に見せる。<h3>展示</h3>自分の手番に1枚引き、2枚から1枚を選んで展示し、能力を使う。手元に残る札が「もう1枚の手札」。<h3>強制展示</h3>山札が空なら強制展示は起きない。指名された人は手札を展示し、山札から1枚引いてから展示した札の能力を使う。引いた札が「もう1枚の手札」。相手や数字は展示した本人が選ぶ。連鎖が終わったら、元の手番の次の人に進む。強制展示では自分の手番も初手保護も消費しない。<h3>使用済み</h3>展示した作品と脱落時の手札を数える。回覧・配り直し・脱落では反撃しない。<h3>決着</h3>最後の1人が勝利。《星月夜》で8、または《運命の輪》で6が出た場合は、その場で展示した人が勝利。山札が尽きたら最後の効果まで処理し、手札の数字 ＋ 残り信用 × 2 が最大の人が勝利。同点は共同優勝。伏せ札は予想時と決着時に公開。予想が当たれば即勝利。<h3>反撃</h3>手札の反撃札は条件を満たすと自動で公開。各作品につき対戦中1回。展示時は効果なし。反撃に反撃はできない。大小比べに奇偶の一致判定は含まない。確認と交換が同時でも反撃は1回。<h3>展示指定</h3>指定された人は次の通常手番で大きい数字を展示。同じ数字なら自由に選べる。<h3>得点</h3>山札切れのときだけ《眠るジプシー女》は手札で9、《戦艦テメレール号》は展示した人に＋2。'+iconSources()+'<details class="iconSources"><summary>肖像画の出典</summary><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh%2C_Self-Portrait%2C_1889%2C_NGA_106382.jpg">ゴッホ《自画像》</a></div><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Rembrandt_Self_Portrait_1659.jpg">レンブラント《自画像》</a></div><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg">デューラー《自画像》</a></div>Wikimedia Commons</details></div>'))
+ dialog('対戦ルール',withGems('<div class="gameRules"><h3>信用 ◆</h3>2人戦は3、3・4人戦は2で開始。回復は初期値まで。0で脱落。<h3>初手保護</h3>最初の自分の手番を迎えるまで、通常のダメージは合計1まで。《最後の審判》で減る信用も同じ。即脱落と即勝利は例外。<h3>期限つきの脱落</h3>《見返り美人図》を展示した人は、次の自分の手番の終わりに脱落。先に山札が尽きたら、得点計算の前に脱落。それまでに勝てば脱落しない。強制展示は自分の手番に数えない。防御や回復では防げない。<h3>防御</h3>次の自分の手番が始まるまで、全体効果を含め、他の人の能力を受けない。<h3>手札</h3>「確認」は自分だけが見る。「公開」は全員に見せる。<h3>展示</h3>自分の手番に1枚引き、2枚から1枚を選んで展示し、能力を使う。手元に残る札が「もう1枚の手札」。<h3>強制展示</h3>山札が空なら強制展示は起きない。指名された人は手札を展示し、山札から1枚引いてから展示した札の能力を使う。引いた札が「もう1枚の手札」。相手や数字は展示した本人が選ぶ。連鎖が終わったら、元の手番の次の人に進む。強制展示では自分の手番も初手保護も消費しない。<h3>使用済み</h3>展示した作品と脱落時の手札を数える。回覧・配り直し・脱落では反撃しない。<h3>決着</h3>最後の1人が勝利。《星月夜》で8、または《メデューズ号の筏》で6が出た場合は、その場で展示した人が勝利。山札が尽きたら最後の効果まで処理し、手札の数字 ＋ 残り信用 × 2 が最大の人が勝利。同点は共同優勝。伏せ札は予想時と決着時に公開。予想が当たれば即勝利。<h3>反撃</h3>手札の反撃札は条件を満たすと自動で公開。各作品につき対戦中1回。展示時は効果なし。反撃に反撃はできない。大小比べに奇偶の一致判定は含まない。確認と交換が同時でも反撃は1回。<h3>展示指定</h3>指定された人は次の通常手番で大きい数字を展示。同じ数字なら自由に選べる。<h3>得点</h3>山札切れのときだけ《眠るジプシー女》は手札で9、《戦艦テメレール号》は展示した人に＋2。'+iconSources()+'<details class="iconSources"><summary>肖像画の出典</summary><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh%2C_Self-Portrait%2C_1889%2C_NGA_106382.jpg">ゴッホ《自画像》</a></div><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Rembrandt_Self_Portrait_1659.jpg">レンブラント《自画像》</a></div><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg">デューラー《自画像》</a></div>Wikimedia Commons</details></div>'))
 }
 function announce(){
  const m=shownMatch()
@@ -2390,7 +2536,7 @@ function hydrate(){
    // 手元の画像を優先し、読めないときだけ配布元から順に読み込む
    const sources=[c.url]
    if(c.file)sources.push('https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(c.file)+'?width=500')
-   if(c.file)sources.unshift('images/'+String(c.id).padStart(2,'0')+'.jpg')
+   if(c.file)sources.unshift('images/'+String(c.id).padStart(2,'0')+'.jpg?v='+encodeURIComponent(c.file))
    p.onerror=()=>{if(sources.length)p.src=sources.shift()}
    p.src=sources.shift()
   }
@@ -2405,7 +2551,13 @@ function putImage(el,p){
  mat.style.setProperty('--ratio',p.naturalWidth/p.naturalHeight)
  const img=p.cloneNode(false)
  img.alt='';img.style.opacity=1
- mat.append(img);el.append(mat)
+ if(el.dataset.art==='16'){
+  const crop=document.createElement('span')
+  crop.className='nioCrop'
+  mat.style.setProperty('--ratio',246/184)
+  crop.append(img);mat.append(crop)
+ }else mat.append(img)
+ el.append(mat)
 }
 function art(c){
  const col=['#864739','#2c4662','#446653','#803d4e','#785938','#51405c','#354d56'][c.id%7]
@@ -2437,8 +2589,7 @@ function condition(c){
   case 14:case 40:return n<=2
   case 17:return n%2===1
   case 30:case 31:case 33:case 35:case 45:case 53:return deck.length>0
-  case 22:return h>1||ts.some(k=>P[k].hp>judgedHp(P[k]))
-  case 23:return n<=3
+  case 23:case 41:return n<=3
   case 29:return j==null?undefined:P[j].hp>h
   case 36:return n===1
   case 28:if(!deck.length)return false;break
@@ -2450,7 +2601,7 @@ function condition(c){
   case 12:return n%2===m%2
   case 15:return m>=6
   case 16:return n>m
-  case 19:case 21:case 27:return n<m
+  case 19:case 21:return n<m
   case 28:return m>=5
   case 38:return m>=7
  }
@@ -2477,7 +2628,7 @@ function dialog(title,html,cardView=false){
 }
 function attribution(id){
  const rights={
-  44:'撮影 Francesco Bini · <a class="credit" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+  16:'『ブリタニカ百科事典』第11版（1911年）より、上半身を抜粋',
   55:'撮影 Matthieu.lett.ube · <a class="credit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>'
  }
  return rights[id]?'<br>'+rights[id]:''
@@ -2539,11 +2690,11 @@ function fitWallTitles(){
  }
  for(let size=13;size>=8&&pending.length;size--){
   pending=pending.filter(name=>{
-   const meta=name.closest('.wMeta')
-   return meta.offsetHeight>meta.parentElement.clientHeight-10||name.scrollWidth>name.clientWidth+1
+   const text=name.parentElement
+   return text.scrollHeight>text.clientHeight+1||name.scrollWidth>name.clientWidth+1
   })
   for(const name of pending){
-   if(size===9)name.classList.add('rewrap')
+   if(size===9){name.classList.add('rewrap');name.style.fontSize='9px'}
    else if(size===8)name.closest('.work').classList.add('compact')
    else{
     name.style.fontSize='min('+size+'px,max(10px,8cqw))'
@@ -2556,9 +2707,9 @@ new ResizeObserver(fitWallTitles).observe(wallEl)
 document.fonts.ready.then(fitWallTitles)
 // Preferred break points for long titles, retaining every character.
 const wallTitles={
- 2:'真珠の|耳飾りの少女',27:'カード遊びを|する人々|（二人版）',
- 34:'眼は奇妙な|気球のように|無限に向かう',35:'東海道五十三次| 日本橋|（朝之景）',
- 47:'死神の弾く|ヴァイオリンを|聴く自画像',57:'ダイヤの|エースを持つ|いかさま師'
+ 2:'真珠の|耳飾りの少女',27:'カード遊びを|する人々',
+ 35:'東海道五十三次| 日本橋',
+ 0:'ムーラン・ド・ラ・|ギャレットの|舞踏会',11:'グランド・|ジャット島の|日曜日の午後',32:'赤・青・黄の|コンポジション'
 }
 function wallTitle(c){
  const title=wallTitles[c.id]
@@ -2571,7 +2722,7 @@ function hangWorks(){
   // 色と顔だけでは分からない事情だけを文字で添える（自分に見えている分だけ）
   const state=(ending||P[0].aside===asideCard)&&c===asideCard?'伏せ札':u?.excluded?'除外':u?(u.out?'脱落':e?'':logs.some(z=>z.fx.cards.some(x=>x.reaction&&x.card===c))?'反撃':'展示'):''
   const title=(by===null?'':who(by)+'　')+label(c)+(state?'　'+state:h.includes(c)?'　手札':'')
-  return '<button class="exhibit work'+(u?' spent':h.includes(c)?' mine':'')+(last?.c===c?' latest':'')+'"'+(by===null?'':' data-owner="'+by+'"')+' data-work="'+c.id+'" aria-label="'+title+'" onclick="show('+c.id+')">'+art(c)+'<span class="wMeta"><small><i>'+c.n+'</i></small><span class="wText"><span class="wName">'+wallTitle(c)+'</span>'+(state?'<span class="wState">'+state+'</span>':'')+'</span></span>'+(by===null?'':portrait(by))+'</button>'
+  return '<button class="exhibit work'+(u?' spent':h.includes(c)?' mine':'')+(last?.c===c?' latest':'')+'"'+(by===null?'':' data-owner="'+by+'"')+' data-work="'+c.id+'" aria-label="'+title+'" onclick="show('+c.id+')">'+art(c)+'<span class="wMeta"><small><i><b>'+c.n+'</b></i>'+(by===null?'':portrait(by))+'</small><span class="wText"><span class="wName">'+wallTitle(c)+'</span>'+(state?'<span class="wState">'+state+'</span>':'')+'</span></span></button>'
  }).join('')
  if(wall._html===html)return
  hideExhibit()
@@ -2657,7 +2808,9 @@ function actions(){
  if(phase==='target')html=(sel.mode==='any'?'対象を選択 ':'相手を選択 ')+targets(sel).map(i=>btn(i?who(i):'自分','chooseTarget('+i+')')).join('')
  else if(phase==='guess')html=who(target)+(sel.id===37?'（外すと即脱落）':' の手札は？ ')+(sel.mode==='number'?[1,2,3,4,5,6,7,8]:['偶数','奇数']).map((g,i)=>btn(g,'resolve(sel,target,'+(typeof g==='number'?g:i)+')','pickNum')).join('')
  else if(sel.id===57)html='伏せ札は？ '+[1,2,3,4,5,6,7,8].map(n=>btn(n,'resolve(sel,null,'+n+')','pickNum')).join('')
+ else if(sel.id===35&&deck.length)html=btn('展示して山札を確認','resolve(sel)','go')
  else if(sel.id===30&&deck.length>1||sel.id===53&&deck.length)html=btn('展示して選ぶ','resolve(sel)','go')
+ else if(sel.id===43)html=btn('ダイスを振る','resolve(sel)','go')
  else if(sel.id===48)html=btn('1〜3で即脱落・振る','resolve(sel)','danger')
  else if(sel.id===47)html=btn(forced?'強制展示で即脱落':'即脱落を承知で展示','resolve(sel)','danger')
  else if(sel.id===49)html=btn(deck.length?'次の手番で脱落を承知で展示':'得点計算の前に脱落を承知で展示','resolve(sel)','danger')
@@ -2678,13 +2831,18 @@ function reveals(e){
 function steps(e){
  return e.steps.map(t=>'<span class="effectStep'+(t.startsWith('反撃・')?' counterStep':'')+(t.includes('◆−')?' loss':t.includes('◆＋')?' gain':'')+'">'+withGems(t)+'</span>').join('')
 }
-function board(e){
+function board(e,rolling=false){
  if(!e)return '<div class="opening">'+seal+'</div>'
- const final=ending?'<h2 class="win">'+((finish==='star'||finish==='dream'||finish==='aside')?'✦ ':'')+(shownMatch()?.champions.length?'マッチ優勝　'+match.champions.map(who).join('・'):shownMatch()&&winners.length>1?winners.map(who).join('・')+' に1本ずつ':ending)+'</h2>':''
- return card(e.c,true)+'<div class="result">'+final+'<div class="flow">'+who(e.i)+(e.forced?' の強制展示':'')+(e.t!=null?'<span>'+lucide('arrow-right')+'</span>'+who(e.t):e.c.mode==='all'?'<span>'+lucide('arrow-right')+'</span>全体':e.forced?'':' が展示')+btn(lucide('rotate-ccw')+' 再生','replay()','review')+'</div><p>'+traits(e.c)+withGems(desc[e.c.type])+'</p><div class="outcome">'+steps(e)+'</div>'+(e.scores?btn('最終得点','reviewTally()','scoreLink'):'')+'</div>'+reveals(e)
+ const final=!rolling&&ending?'<h2 class="win">'+((finish==='star'||finish==='dream'||finish==='aside')?'✦ ':'')+(shownMatch()?.champions.length?'マッチ優勝　'+match.champions.map(who).join('・'):shownMatch()&&winners.length>1?winners.map(who).join('・')+' に1本ずつ':ending)+'</h2>':''
+ return card(e.c,true)+'<div class="result">'+final+'<div class="flow">'+who(e.i)+(e.forced?' の強制展示':'')+(e.t!=null?'<span>'+lucide('arrow-right')+'</span>'+who(e.t):e.c.mode==='all'?'<span>'+lucide('arrow-right')+'</span>全体':e.forced?'':' が展示')+(rolling?'':btn(lucide('rotate-ccw')+' 再生','replay()','review'))+'</div><p>'+traits(e.c)+withGems(desc[e.c.type])+'</p><div class="outcome">'+(rolling?'':steps(e))+'</div>'+(!rolling&&e.scores?btn('最終得点','reviewTally()','scoreLink'):'')+'</div>'+reveals(e)
 }
 let running=[],fast=false,unlock=0,lifeTimers=[]
+let rollTimer=null
 function stopMotion(){
+ if(rollTimer!==null){
+  clearTimeout(rollTimer);rollTimer=null
+  if(P.length&&!fast&&phase!=='cpu')render()
+ }
  resetTally()
  hideExhibit()
  stopSounds()
@@ -2737,7 +2895,7 @@ function animateStatus(e,at){
   if(item.owner==null||!P[item.owner].hand.includes(item.card))continue
   const el=item.owner?$('seat'+item.owner).querySelector(':scope > .mini'):$('hand'+item.card.id)
   if(!el||el.id==='played')continue
-  if(item.owner&&e.c.id!==27)move(el,flip,440,delay)
+  if(item.owner)move(el,flip,440,delay)
   move(el,[{filter:'brightness(1)'},{filter:'brightness(1.35) drop-shadow(0 0 7px '+(item.public?'#ffe19b':'#d6adff')+')'},{filter:'brightness(1)'}],730,delay)
  }
 }
@@ -2904,8 +3062,37 @@ function finalPanel(e,at){
  for(const status of document.querySelectorAll('.seat:not(.lost) .status,#self .status,.result>small'))move(status,[{opacity:0},{opacity:1}],120,verdict)
  return verdict
 }
-function animatePlay(e,from,replaying=false){
- try{playEffects(e,from,replaying)}
+const diceRollMs=1800,diceHoldMs=640,diceLeadMs=180
+function playEntrance(e,faceEl,source,from,delay){
+ if(e.i)cpuDeal(faceEl,source,delay,e.drawShown)
+ else{
+  const start=delta(from||rect(source),faceEl)
+  move(faceEl,[{transform:start+' scale(1)'},{transform:'translateY(-7px) rotate(-4deg) scale(1.025)',offset:.82},{transform:'rotate(-3deg)'}],490)
+ }
+ move(document.querySelector('.result'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],275,delay+310)
+}
+// 結果の描画を待ち、勝敗・脱落・次の手番を先に見せない。
+function rollBeforeResult(e,from){
+ const delay=e.i&&!e.drawShown?540:0,drop=delay+(e.i?545:455)
+ const start=drop+diceLeadMs
+ $('stage').innerHTML=board(e,true)
+ $('actions').replaceChildren()
+ $('actions').inert=$('hand').inert=true
+ if(!e.i)$('hand'+e.c.id)?.remove()
+ else $('seat'+e.i).querySelector('.drawn')?.remove()
+ $('turn').textContent='第 '+round+' 手　'+who(e.i)+' の行動'
+ hydrate()
+ const faceEl=$('played')
+ playEntrance(e,faceEl,$('seat'+e.i),from,delay)
+ diceSounds(e,delay,drop)
+ playChance(faceEl.querySelector('.art'),e.fx,start)
+ rollTimer=setTimeout(()=>{
+  rollTimer=null
+  render(true,false,true)
+ },paced(start+diceRollMs+diceHoldMs))
+}
+function animatePlay(e,from,replaying=false,rolled=false){
+ try{playEffects(e,from,replaying,rolled)}
  catch(error){
   // An unsupported animation must not leave the resolved turn locked.
   console.error('演出を中断しました',error)
@@ -2913,14 +3100,14 @@ function animatePlay(e,from,replaying=false){
   if(finish==='score')queueTally(0,false)
  }
 }
-function playEffects(e,from,replaying){
+function playEffects(e,from,replaying,rolled){
  let faceEl=$('played'),source=$('seat'+e.i),dest=$('seat'+(e.t??e.i))
  stopMotion()
  const still=!faceEl||!faceEl.animate||skipMotion()
  const extra=av.extra&&!still
- const wait=!extra?0:e.fx.die||e.fx.coin?640:e.fx.guess?320:e.fx.compare?300:0
+ const wait=!extra||rolled?0:e.fx.die?diceLeadMs+diceRollMs+diceHoldMs-100:e.fx.guess?320:e.fx.compare?300:0
  const delay=e.i&&!e.drawShown?540:0
- const drop=still?0:delay+(e.i?545:455)
+ const drop=still||rolled?0:delay+(e.i?545:455)
  const hitIds=e.delta.flatMap((d,j)=>d<0&&j!==e.i?[j]:[])
  const route=e.fx.traded?[e.i,e.t]:e.fx.circle
  const times=[]
@@ -2940,10 +3127,7 @@ function playEffects(e,from,replaying){
  $('hand').inert=true
  // Measure before the entrance transform moves the face back to the player's hand.
  const center=rect(faceEl)
- const origin=from||rect(source),start=delta(origin,faceEl)
- if(e.i)cpuDeal(faceEl,source,delay,e.drawShown)
- else move(faceEl,[{transform:start+' scale(1)'},{transform:'translateY(-7px) rotate(-4deg) scale(1.025)',offset:.82},{transform:'rotate(-3deg)'}],490)
- move(document.querySelector('.result'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],275,delay+310)
+ if(!rolled)playEntrance(e,faceEl,source,from,delay)
  if(extra)for(const j of hitIds)arcTo(center,rect($('seat'+j).querySelector('.life')),at(e.fx.lifeAt[j])-340)
  document.querySelectorAll('.outcome .effectStep').forEach((el,j)=>{
   move(el,[{opacity:0},{opacity:1}],160,at(j))
@@ -2953,7 +3137,8 @@ function playEffects(e,from,replaying){
  if(!replaying)move($('gallery').querySelector('.latest .bust'),[{opacity:0},{opacity:1}],180,effectsEnd,{easing:'ease-out'})
  const showdown=finish==='score'||(extra&&ending&&['star','dream','aside'].includes(finish))
  const verdict=finish==='score'?queueTally(readyAt+90,extra):showdown?finalPanel(e,readyAt+90):last
- scoreSounds(e,drop,impact,verdict,at)
+ scoreSounds(e,drop,impact,verdict,at,rolled)
+ if(extra&&e.fx.die&&!rolled)playChance(faceEl.querySelector(".art"),e.fx,drop+diceLeadMs)
  if(extra)flourish(e,faceEl,drop+40,impact,verdict,at)
  if(e.t!=null)move(dest,[{boxShadow:'0 0 0 3px #ffd691,0 0 28px #edb25899'},{boxShadow:'0 0 0 0 transparent'}],730,impact-135)
  animateStatus(e,at)
@@ -3043,12 +3228,16 @@ function renderHand(cards){
   current.replaceChildren(current.firstElementChild,...[...b.children].slice(1))
  })
 }
-function render(played=false,drew=false){
+function render(played=false,drew=false,rolled=false){
  if(fast||phase==='cpu')return
  stopMotion()
  focusBack=readFocus()
  if(sel)lastPick=sel.id
  const h=P[0].hand,e=logs[0],from=played&&!actor&&$('hand'+e.c.id)?rect($('hand'+e.c.id)):null
+ if(played&&!rolled&&e?.fx.die&&extraMotion()){
+  try{return rollBeforeResult(e,from)}
+  catch(error){console.error('ダイス演出を中断しました',error);stopMotion();rolled=true}
+ }
  announce()
  $('left').textContent='残り '+alive().length+'人'
  const stockLabel='山札 '+deck.length+'枚'
@@ -3064,12 +3253,12 @@ function render(played=false,drew=false){
  renderHand(h)
  $('cards').innerHTML=all.map(c=>{
   const u=used.find(z=>z.c===c)
-  const status=(ending||P[0].aside===asideCard)&&c===asideCard?'伏せ札':u?.excluded?'除外':u?(u.out?'脱落 ':e?.c===c?'直前 ':'展示 ')+who(u.by):h.includes(c)?'手札':''
-  return '<button class="listItem '+(u?'spent':h.includes(c)?'mine':'')+(e?.c===c?' current':'')+'" onclick="show('+c.id+')">'+art(c)+'<b>'+c.n+'</b><span><span class="name">'+c.name+'</span><small>'+status+'</small><span class="ability">'+traits(c)+withGems(desc[c.type])+'</span></span></button>'
+  const status=(ending||P[0].aside===asideCard)&&c===asideCard?'伏せ札':u?.excluded?'除外':u?(u.out?'脱落 ':e?.c===c?'直前 ':'展示 ')+'<span class="by">'+who(u.by)+'</span>'+portrait(u.by):h.includes(c)?'手札':''
+  return '<button class="listItem '+(u?'spent':h.includes(c)?'mine':'')+(e?.c===c?' current':'')+'" onclick="show('+c.id+')">'+art(c)+'<b>'+c.n+'</b><span><span class="name" data-rank="'+c.n+'">'+c.name+'</span><small>'+status+'</small><span class="ability">'+traits(c)+withGems(desc[c.type])+'</span></span></button>'
  }).join('')
  fillPane()
  hydrate()
- if(played)animatePlay(e,from)
+ if(played)animatePlay(e,from,false,rolled)
  else if(drew&&!actor&&h.length===2&&$('hand').animate&&!skipMotion()){
   drawTo($('hand'+h[1].id),stockBack(),0)
  }
@@ -3146,7 +3335,7 @@ const recipes={
  play:[.27,.059,o=>{rustle(o,.02,.09,1,500,5000,snap);ring(o,.02,165,.55,.03,-250);ring(o,.02,310,.2,.018)}],
  shield:[.34,.058,o=>{rustle(o,0,.16,.25,4000,9000,swell);for(const [f,v]of [[1175,.5],[1760,.4],[2637,.25],[3520,.12]])ring(o,.03,f,v,.075)}],
  loss:[.24,.04,o=>{rustle(o,.03,.07,1,1200,7000,snap);ring(o,.03,330,.45,.055,-700)}],
- coin:[.48,.035,o=>{for(const [at,v]of [[.03,1],[.3,.35]])for(const [f,w]of [[3950,.5],[5770,.4],[8300,.15]])ring(o,at,f,v*w,.05)}],
+ settle:[.14,.033,o=>{rustle(o,0,.035,.7,800,4200,snap);ring(o,0,530,.38,.022);ring(o,0,1740,.21,.011)}],
  dice:[.41,.03,o=>{for(const [at,v]of [[.01,1],[.085,.6],[.15,.7],[.22,.4],[.28,.25]]){rustle(o,at,.03,v,900,5000,snap);ring(o,at,520+at*300,v*.35,.012);ring(o,at,2330-at*900,v*.3,.007)}}],
  win:[1.8,.15,o=>[262,349,440,523].forEach((f,k)=>{ring(o,k*.11,f,.5,.42);ring(o,k*.11,f*2,.16,.25);ring(o,k*.11,f*3,.05,.14)})]
 }
@@ -3196,11 +3385,22 @@ function playClip(key,ms,level=1){
 window.addEventListener('pointerdown',wakeAudio,{passive:true})
 window.addEventListener('keydown',wakeAudio)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSounds()})
-function scoreSounds(e,drop,hit,verdict=hit,at=()=>hit){
- if(e.i&&!e.drawShown&&drop>0)playClip('draw',0,.62)
+function diceSounds(e,delay,drop){
+ if(delay)playClip('draw',0,.62)
  playClip('play',drop,.8)
- if(e.fx.die)playClip('dice',drop+205,.8)
- if(e.fx.coin)playClip('coin',drop+160,.65)
+ for(const [offset,volume] of [[110,.75],[480,.56],[870,.4]])playClip('dice',drop+diceLeadMs+offset,volume)
+ playClip('settle',drop+diceLeadMs+1360,.72)
+ playClip('settle',drop+diceLeadMs+diceRollMs-90,.53)
+}
+function scoreSounds(e,drop,hit,verdict=hit,at=()=>hit,rolled=false){
+ if(!rolled){
+  if(e.fx.die&&extraMotion())diceSounds(e,e.i&&!e.drawShown?540:0,drop)
+  else{
+   if(e.i&&!e.drawShown&&drop>0)playClip('draw',0,.62)
+   playClip('play',drop,.8)
+   if(e.fx.die)playClip('dice',drop+205,.8)
+  }
+ }
  if(e.fx.traded||e.fx.circle||e.fx.replaced||e.fx.cards.some(z=>z.nextUp))playClip('draw',at(e.fx.replaced===35?e.steps.length-1:e.fx.tradeAt),.68)
  if(e.delta.some(v=>v<0))playClip('loss',at(e.fx.lifeAt[e.delta.findIndex(v=>v<0)]),.57)
  if(e.fx.guard||e.delta.some(v=>v>0))playClip('shield',at(e.fx.guardAt??e.fx.lifeAt[e.i])+50,.43)
@@ -3219,22 +3419,28 @@ function ornament(host,cls){
 }
 function playChance(host,fx,time){
  const layer=ornament(host,'cueLayer')
- const sides=fx.coin?2:fx.sides
- const piece=ornament(layer,'cuePiece '+(sides===2?'coin':sides===8?'octa':'cube'))
- const faces=sides===2?[fx.coin,fx.coin==='表'?'裏':'表']:[fx.die,...Array.from({length:sides},(_,i)=>i+1).filter(n=>n!==fx.die)]
+ const sides=fx.sides
+ const piece=ornament(layer,'cuePiece '+(sides===8?'octa':'cube'))
+ const faces=[fx.die,...Array.from({length:sides},(_,i)=>i+1).filter(n=>n!==fx.die)]
  const cube=['','rotateY(90deg)','rotateX(90deg)','rotateX(-90deg)','rotateY(-90deg)','rotateY(180deg)']
  faces.forEach((n,j)=>{
   const side=document.createElement('i')
   side.textContent=n
-  side.style.transform=sides===2?'rotateX('+180*j+'deg) translateZ(1px)':sides===6?cube[j]+' translateZ(calc(var(--size) * .5))':'rotateY('+(j%4)*90+'deg) translateZ(calc(var(--size) * .5)) rotateX('+(j<4?35.264:144.736)+'deg)'
+  side.style.transform=sides===6?cube[j]+' translateZ(calc(var(--size) * .5))':'rotateY('+(j%4)*90+'deg) translateZ(calc(var(--size) * .5)) rotateX('+(j<4?35.264:144.736)+'deg)'
   piece.append(side)
  })
  const pose=(x,y,rx,ry,rz)=>'translate('+x+'%,'+y+'%) rotateZ('+rz+'deg) rotateX('+rx+'deg) rotateY('+ry+'deg)'
  const end=sides===8?-35.264:0
- const keys=sides===2?[[0,25,-1080,0,0],[0,-50,-640,0,0],[0,-32,-296,0,0],[0,9,-30,0,0],[0,-5,12,0,0],[0,0,0,0,0]]:[[-85,-24,end-280,-270,-60],[-40,13,end-186,-180,-28],[-13,-25,end-86,-85,6],[9,8,end-14,-12,12],[2,-5,end+7,3,-3],[0,0,end,0,0]]
- move(piece,keys.map((p,j)=>({transform:pose(...p),offset:[0,.33,.57,.78,.9,1][j]})),650,time)
- running.at(-1).effect.updateTiming({easing:'linear',fill:'both'})
- temporary(layer,[{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.82},{opacity:0}],1270,time,'linear')
+ // 大きく弾んだ後、縁で揺れて静止する。
+ const keys=[
+  [0,-84,-18,-820,-645,-88],[.10,-52,17,-640,-530,-61],
+  [.19,-25,-31,-497,-400,-36],[.31,5,15,-350,-286,-14],
+  [.40,22,-17,-262,-206,6],[.51,29,10,-173,-133,19],
+  [.61,20,-5,-119,-85,14],[.75,7,5,-53,-32,7],
+  [.84,-2,-2,13,9,-3],[.95,0,1,-4,-2,1],[1,0,0,0,0,0]
+ ]
+ move(piece,keys.map(([offset,x,y,rx,ry,rz])=>({transform:pose(x,y,end+rx,ry,rz),offset})),diceRollMs,time,{easing:'linear',fill:'both'})
+ temporary(layer,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.93},{opacity:0}],diceRollMs+diceHoldMs,time,'linear')
 }
 // Fracture in the seat's own coordinates, so even the short player plate
 // gets fine, undistorted cracks. Local noise keeps replays independent of the deck.
@@ -3314,7 +3520,6 @@ function breakGlass(seat,impact){
 }
 function flourish(e,el,start,impact,verdictTime,at){
  const art=el.querySelector('.art'),fx=e.fx
- if(fx.die||fx.coin)playChance(art,fx,start)
  if(fx.guess){
   const layer=ornament(art,'cueLayer')
   const stamp=ornament(layer,'cueStamp'+(fx.guess.ok?'':' miss'))
@@ -3467,14 +3672,14 @@ function pace(){
   return
  }
  const next=pending?pending.seat:phase==='ready'?actor:nextActor(),e=logs[0]
- const watch=phase==='ready'?1800:2800+e.steps.length*450+(e.fx.die||e.fx.coin?700:0)
+ const watch=phase==='ready'?1800:2800+e.steps.length*450+(e.fx.die?diceLeadMs+diceRollMs+diceHoldMs:0)
  net.timer=setTimeout(advance,isHuman(next)?Math.max(20000,watch):watch)
 }
-function askChoice(i,c,cards){
- if(!i)return offerCards(c,cards)
- net.offer={seat:i,card:c}
+function askChoice(i,c,cards,t=null){
+ if(!i)return offerCards(c,cards,t)
+ net.offer={seat:i,card:c,t}
  const m=memberAt(i)
- if(m)post(m.conn,{type:'offer',c:c.id,cards:cards.map(z=>z.id)})
+ if(m)post(m.conn,{type:'offer',c:c.id,t:t===null?null:(t-i+N)%N,cards:cards.map(z=>z.id)})
 }
 function lockTurn(){
  focusBack=readFocus();net.sent=true
@@ -3509,7 +3714,9 @@ function playFrom(m,msg){
  const t=whole(msg.t,0,N-1)?(msg.t+seat)%N:null,parity=c.mode==='parity',number=c.mode==='number'||c.id===57
  const g=parity||number?msg.g:null
  if((t!=null||c.id===57)&&(parity&&!whole(g,0,1)||number&&!whole(g,1,8)))return refuse()
- const choice=net.offer&&whole(msg.choice,0,1)?msg.choice:null
+ if(net.offer&&(net.offer.seat!==seat||!whole(msg.choice,0,1)))return refuse()
+ if(net.offer&&(c.id===35?!targets(c).includes(t)||msg.choice!==1:net.offer.t!==t))return refuse()
+ const choice=net.offer?msg.choice:null
  const count=logs.length
  resolve(c,t,parity||number?g??null:null,choice)
  if(logs.length===count&&!net.offer)refuse()
@@ -3590,7 +3797,7 @@ function guestReceive(raw){
  if(msg.type==='state'){
   try{applyView(msg)}catch(error){console.error('盤面を表示できませんでした',error)}
  }
- else if(msg.type==='offer')offerCards(deckpool[msg.c],msg.cards.map(id=>deckpool[id]))
+ else if(msg.type==='offer')offerCards(deckpool[msg.c],msg.cards.map(id=>deckpool[id]),msg.t)
  else if(msg.type==='draft')receiveDraft(msg)
  else if(msg.type==='ready'){if(match&&ending){match.waiting=msg.waiting;$('actions').innerHTML=actions()}}
  else if(msg.type==='room'){
